@@ -91,6 +91,20 @@ def main(argv: list[str] | None = None) -> int:
         for mod in report["modules"]:
             print(f"  模块 {mod['id']} ({mod['kind']}, {mod['roof']}) at {mod['at']} size {mod['size']}，顶部 y={mod['top_y']}")
         print(f"使用材料 {len(report['materials'])} 种：" + "、".join(f"{m['display']}×{m['count']}" for m in report["materials"][:8]))
+        navigation = report["navigation"]
+        if navigation["status"] == "passed":
+            for opening in navigation["openings"]:
+                print(
+                    f"  共享墙开口 {opening['id']}：{opening['from']} 与 {opening['to']}，"
+                    f"墙层 {opening['wall_range']}，跨距 {opening['span']}，"
+                    f"{opening['width']}×{opening['height']}，净空通过"
+                )
+            entrance = navigation["entrance"]
+            for route in navigation["routes"]:
+                reached = "、".join(
+                    f"{target['id']}（{target['steps']} 步）" for target in route["targets"] if target["reachable"]
+                )
+                print(f"  可达性 {route['id']}：从 {entrance['module']}.{entrance['side']} 门外出发 → {reached}")
         if args.preview:
             print(f"预览：{args.preview}")
         if args.showcase:

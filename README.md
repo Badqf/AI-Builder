@@ -8,22 +8,23 @@
 
 AI-Builder 是一个面向 Windows 的本地优先创意建筑工具。它把“需求整理、约束校验、方块蓝图、等轴预览、审美诊断、安全写盘”串成可复现的流水线：网页工坊适合从自然语言或参考图出发完成一次完整设计；Blueprint DSL v1 则用受约束的积木脚本描述多模块建筑，适合精确控制造型，也适合让本地模型在编译器反馈下迭代。
 
-![AI-Builder 展示例：赤枫礼拜堂·暮钟版的四向等轴预览](runtime/taste-check/twilight_wall_finish_views.png)
+![AI-Builder 展示例：赤枫礼拜堂·暮钟版的四向等轴预览](runtime/taste-check/twilight_navigation_views.png)
 
-> 上图由仓库中的手写范例 `examples/dsl/twilight_belltower.mcdsl` 经确定性编译器生成。当前版本产出 **70×47×60、36,392 个非空方块、13 种原版材料**，包含主厅、钟塔与低矮通长侧殿。
+> 上图由仓库中的手写范例 `examples/dsl/twilight_belltower.mcdsl` 经确定性编译器生成。当前版本产出 **70×47×60、36,232 个非空方块、13 种原版材料**，包含主厅、钟塔与低矮通长侧殿；侧殿与主堂、钟塔之间的共享墙各开了一座带石砖拱框的尖拱门，并由路线检查确认从主堂南门外可经侧廊走进钟塔。
 
 ## 两条使用路径
 
 | 路径 | 输入 | 适合做什么 |
 |---|---|---|
 | **网页工坊** | 中文描述，可选参考图 | 整理需求卡、生成模板化建筑预览、查看材料估算、确认后写入新存档，并在存档库里取回或管理成品 |
-| **Blueprint DSL v1** | `.mcdsl` 脚本，或本地模型生成的脚本 | 精确组合主厅、塔楼、屋顶、窗、门、装饰与室内陈设，输出蓝图、报告、预览、展板或新存档 |
+| **Blueprint DSL v1** | `.mcdsl` 脚本，或本地模型生成的脚本 | 精确组合主厅、塔楼、屋顶、窗、门、装饰与室内陈设，可在贴合模块间开共享墙拱门并检查入口可达性，输出蓝图、报告、预览、展板或新存档 |
 
 ## 主要能力
 
 - **从想法到落地有明确关卡**：网页路径先生成并允许修改需求卡，再生成方案预览，只有再次确认才会施工；默认拒绝覆盖已有存档目录。
 - **真正的方块蓝图与真实存档写入**：编译器输出逐格方块数据；写盘器生成 Minecraft Anvil 区域文件、`level.dat`，计算并保存天空光与方块光，可跨多个 512×512 区域写入。产物只包含 Minecraft Java 1.12.2 原版方块，不依赖任何额外加载器或扩展。
 - **丰富的建筑语汇**：主厅人字顶/平顶、塔楼穹顶/平顶、外挑屋檐、屋脊、封檐板、圆盘玫瑰窗、普通与主次老虎窗；门窗外框、窗棂、尖拱、圆窗、扶壁、隅石、落地柱脚、多层腰线、壁柱、窗顶山花、山墙石带/外凸圆环/盲拱/顶饰，以及书架、长椅、桌椅、吊灯、花槽、挂毯等室内陈设。
+- **真正打通的模块与入口可达性**：顶层 `opening` 可在直接贴合的 `hall`/`tower` 共享墙上贯穿整段合并墙层，开凿带可选结构拱框的矩形或尖拱门洞；`route` 从首个外部正门门外出发，以确定性的四向体素 BFS（两格净空、上跳 1 格、下落至多 3 格、全部非空气方块按实心处理）检查能否到达所列模块的室内。旧脚本不写这两类声明时保持原行为；这是蓝图层面的净空/路径验证，不是游戏内实机行走或完整物理模拟。
 - **可执行的柱体避让规则**：壁柱与扶壁会逐格避让同侧门窗、圆窗及其装饰轮廓并留出一格实墙；报告会给出保持材质与高度不变的安全间距/偏移建议，供模型或设计者重排。
 - **多视角预览与展板**：支持 `front / right / back / left` 四个真实旋转视角、带材料统计的展板，以及一次渲染四视图并合成的 2×2 对照板。
 - **本地模型实验闭环**：本地文本模型按 brief 写 DSL；编译失败时回喂带行号和修复提示的中文诊断，成功后继续做路径对齐、柱体避让等客观检查。达到次数上限会诚实降级到安全保底模板，而不是把保底伪装成模型成功。
@@ -104,7 +105,7 @@ git clone ssh://git@ssh.github.com:443/Badqf/AI-Builder.git
 
 ## 使用 Blueprint DSL v1
 
-Blueprint DSL 是声明式的受约束建筑语言：编译器解析并校验脚本，再确定性地展开为方块蓝图，**不执行脚本里的任意代码**。完整语法、数值范围、错误码与报告字段见 [Blueprint DSL v1 规范](docs/DSL_V1_SPEC.md)。
+Blueprint DSL 是声明式的受约束建筑语言：编译器解析并校验脚本，再确定性地展开为方块蓝图，**不执行脚本里的任意代码**。当前 WP1.1 支持共享墙 `opening` 与入口 `route` 可达性校验。完整语法、数值范围、错误码与报告字段见 [Blueprint DSL v1 规范](docs/DSL_V1_SPEC.md)。
 
 下面是一份可直接编译的完整示例 `examples/dsl/oak_chapel.mcdsl`：
 
@@ -155,23 +156,35 @@ module hall chapel at (5, 0, 6) size (32, 12, 40) {
 # 打印摘要
 & '.\tools\.venv\Scripts\python.exe' tools\dsl_compile.py examples\dsl\oak_chapel.mcdsl
 
-# 编译当前三模块展示例，并生成预览、展板与 JSON 报告
+# 编译当前带共享墙拱门的三模块展示例，并生成预览、展板与 JSON 报告
 & '.\tools\.venv\Scripts\python.exe' tools\dsl_compile.py examples\dsl\twilight_belltower.mcdsl `
-  --preview runtime\taste-check\twilight_demo.png `
-  --showcase runtime\taste-check\twilight_demo_showcase.png `
-  --report runtime\taste-check\twilight_demo_report.json
+  --preview runtime\taste-check\twilight_navigation.png `
+  --showcase runtime\taste-check\twilight_navigation_showcase.png `
+  --report runtime\taste-check\twilight_navigation_report.json
 ```
 
-`--view right|back|left` 可切换真实旋转后的视角；`--showcase` 生成带材料统计的展示板；`--json` 把完整报告打印到标准输出。
+`--view right|back|left` 可切换真实旋转后的视角；`--showcase` 生成带材料统计的展示板；`--json` 把完整报告打印到标准输出。成功摘要还会列出共享墙开口的模块对、墙层范围、跨度、宽高、净空结果，以及每条路线的入口和目标步数。存在连接或可达性诊断时返回退出码 `2`，不写产物。
 
 ### 生成四向等轴预览板
 
 ```powershell
 & '.\tools\.venv\Scripts\python.exe' tools\render_view_board.py examples\dsl\twilight_belltower.mcdsl `
-  --out-dir runtime\taste-check --stem twilight_wall_finish
+  --out-dir runtime\taste-check --stem twilight_navigation
 ```
 
 该命令只编译一次，从四个真实旋转后的视角分别渲染，再合成 1760×1560 的 2×2 对照板，同时保留四张独立视角图。
+
+### 共享墙拱门与入口可达性
+
+在顶层（模块花括号之外）声明共享墙开口和想验证的路线：
+
+```text
+opening gallery_chapel from gallery to chapel center 30 width 5 height 6 arch trim trim
+opening gallery_tower from gallery to belltower center 39 width 3 height 6 arch trim trim
+route procession from entrance to chapel gallery belltower
+```
+
+`from`/`to` 的模块必须网格外边界直接贴合且切向有重叠；`center` 是沿切向的世界坐标，`width` 为 3–9 的奇数，`arch` 顶部逐层收成尖拱，`trim` 只框合并墙层的最外两侧。编译器先完成所有模块、门窗、装饰和家具，再清空门洞；它不会自动绕开已有窗或柱，所以应把洞选在实墙段。`route` 的目标是模块的室内净空盒，不是任意占地格；任一目标不可达都会以 `DSL044` 拒绝编译。完整语义、限制与报告示例见 [规范第 8 节](docs/DSL_V1_SPEC.md)。
 
 ### 实验性本地模型生成
 
@@ -208,6 +221,7 @@ module hall chapel at (5, 0, 6) size (32, 12, 40) {
 AI-Builder/
 ├─ tools/                    # 编译器、DSL 生成器、预览渲染、写盘器、审美诊断、网页后端与测试
 │  ├─ blueprint_dsl.py       # 约束式蓝图编译器核心
+│  ├─ dsl_navigation.py      # 共享墙开口几何、净空复核与四向体素 BFS 可达性
 │  ├─ dsl_compile.py         # DSL 编译/预览/报告/写盘 CLI
 │  ├─ dsl_generate.py        # 本地模型生成与有限修复实验
 │  ├─ render_preview.py      # 等轴预览与展板
@@ -215,7 +229,7 @@ AI-Builder/
 │  ├─ world_writer.py        # Anvil 区域/光照/level.dat 写入
 │  ├─ taste_score.py         # 未校准的确定性审美诊断
 │  ├─ web_app.py             # 本地网页后端
-│  └─ test_*.py              # 11 个测试模块
+│  └─ test_*.py              # 12 个测试模块
 ├─ web/                      # 亮/暗主题前端
 ├─ examples/dsl/             # 白橡小礼堂、星港双塔图书馆、赤枫礼拜堂·暮钟版
 ├─ docs/                     # DSL 规范、迭代计划、审美规划与截图
@@ -236,13 +250,13 @@ $env:PYTHONPATH = (Resolve-Path '.\tools').Path
 & '.\tools\.venv\Scripts\python.exe' -X utf8 -m unittest discover -s tools -p 'test_*.py'
 ```
 
-当前快照在 Python 3.12.14 下 **11 个测试模块、207 项全部通过**，覆盖 DSL 语法与诊断、装饰几何、柱体留缝与重排建议、模型生成反馈闭环、多视角渲染、需求修订、存档库、审美诊断与验证、纯原版材料目录、Anvil 多区域写入和天光/方块光回归。
+当前快照在 Python 3.12.14 下 **12 个测试模块、233 项全部通过**，覆盖 DSL 语法与诊断、装饰几何、柱体留缝与重排建议、共享墙开口与可达性、模型生成反馈闭环、多视角渲染、需求修订、存档库、审美诊断与验证、纯原版材料目录、Anvil 多区域写入和天光/方块光回归。
 
 ## 已知边界
 
 - 这是**受约束的建筑生成器**，不是任意建筑设计器。外观、室内和地下墓室来自参数化模板与确定性积木规则，不是逐件定制的家具模型。
 - 网页工坊默认仍走原有模板化施工路径；Blueprint DSL 的本地模型自动生成目前是独立命令行实验，尚未接入网页自动出图。塔楼内部陈设也尚未实现。
-- DSL v1 目前不包含 `room`、`corridor`、`stair`、`crypt`、`courtyard` 等更细粒度的室内/地下积木，也没有循环、变量、条件、通用旋转/镜像或通用连通性验收。
+- DSL v1 目前不包含 `room`、`corridor`、`stair`、`crypt`、`courtyard` 等更细粒度的室内/地下积木，也没有循环、变量、条件、通用旋转/镜像或全建筑所有房间/楼层的通用连通性验收。`route` 只从首个外部正门检查到显式列出的模块室内；BFS 把半砖、楼梯、门板、家具等所有非空气方块都按实心处理，不模拟其游戏内特殊碰撞、实体宽度扫掠或跳跃弧线，结果不等同于实机行走验收。
 - 本地模型生成是有限次尝试的实验闭环，存在失败降级，不能据此推断稳定通过率或审美能力。
 - 审美诊断是未校准的启发式尺子，风格分桶只分组不排序，不应当作质量裁决。
 - 当前真实游戏内实拍与实机验收只覆盖经典精装范例与历史模板成品；较新的 DSL 预览、山墙浮雕、壁柱与模型生成样本主要完成了编译、出图与自动化测试，不应视为全部经过游戏内或独立视觉模型验收。

@@ -2058,7 +2058,7 @@ class ExamplesAndCliTests(unittest.TestCase):
         report = result.report
         self.assertEqual(report["script"]["name"], "赤枫礼拜堂·暮钟版")
         self.assertEqual(report["blueprint"]["size"], [70, 47, 60])
-        self.assertEqual(report["blueprint"]["non_air"], 36392)
+        self.assertEqual(report["blueprint"]["non_air"], 36232)
         self.assertEqual([m["kind"] for m in report["modules"]], ["hall", "tower", "hall"])
         self.assertEqual([m["roof"] for m in report["modules"]], ["gable", "dome", "gable"])
         self.assertEqual([m["top_y"] for m in report["modules"]], [37, 46, 16])
@@ -2192,8 +2192,10 @@ class ExamplesAndCliTests(unittest.TestCase):
         self.assertEqual(materials["glass_red"], 108)
         self.assertEqual(materials["glass_blue"], 1184)
         self.assertEqual(materials["planks_dark_oak"], 18666)
-        self.assertEqual(materials["smooth_sandstone"], 6288)
-        self.assertEqual(materials["stone_bricks"], 5304)
+        self.assertEqual(materials["smooth_sandstone"], 6176)
+        self.assertEqual(materials["stone_bricks"], 5256)
+        self.assertEqual(report["navigation"]["status"], "passed")
+        self.assertEqual(len(report["navigation"]["openings"]), 2)
 
     def test_cli_writes_report_and_returns_clean_error_codes(self) -> None:
         with tempfile.TemporaryDirectory() as td:

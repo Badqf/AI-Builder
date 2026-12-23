@@ -225,6 +225,24 @@ class GenerationLoopTests(unittest.TestCase):
         self.assertEqual(aisle["decor"]["chandeliers"], 0)
         self.assertFalse(aisle["ornaments"]["rose"])
 
+    def test_shared_wall_openings_and_routes_are_taught_in_prompt_and_reference(self):
+        self.assertIn("opening <名称> from <模块A> to <模块B>", SYSTEM_PROMPT)
+        self.assertIn("route <名称> from entrance to <模块名>", SYSTEM_PROMPT)
+        self.assertIn("x 方向相邻的模块取 z，z 方向相邻的模块取 x", SYSTEM_PROMPT)
+        self.assertIn("任一目标不可达都会编译失败", SYSTEM_PROMPT)
+        self.assertIn("单厅、没有贴墙的模块或不需要内部连通时省略 opening 与 route", SYSTEM_PROMPT)
+        fake = FakeChat([("```mcdsl\n" + VALID + "```", {"elapsed_s": 1.0})])
+        generate_dsl("一座带侧廊与钟塔的砂岩礼拜堂", chat_fn=fake, max_attempts=1)
+        reference = fake.calls[0][0][3]["content"]
+        self.assertIn("opening gallery_chapel from gallery to chapel center 30 width 5 height 6 arch trim trim", reference)
+        self.assertIn("opening gallery_tower from gallery to belltower center 39 width 3 height 6 arch trim trim", reference)
+        self.assertIn("route procession from entrance to chapel gallery belltower", reference)
+        compiled = compile_script(reference.split("```mcdsl\n", 1)[1].rsplit("```", 1)[0])
+        navigation = compiled.report["navigation"]
+        self.assertEqual(navigation["status"], "passed")
+        self.assertEqual([opening["id"] for opening in navigation["openings"]], ["gallery_chapel", "gallery_tower"])
+        self.assertTrue(all(target["reachable"] for target in navigation["routes"][0]["targets"]))
+
     def test_persistent_skipped_pillars_stay_compiled_with_notes_not_fallback(self):
         unsafe = VALID.replace(
             "buttresses along west east every 8 offset 9",

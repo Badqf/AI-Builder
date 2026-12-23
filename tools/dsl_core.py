@@ -63,6 +63,8 @@ class DSLBudgets:
     max_site_depth: int = 96
     max_modules: int = 8
     max_paths: int = 4
+    max_openings: int = 8
+    max_routes: int = 4
     max_non_air: int = 60_000
     max_hall_width: int = 64
     max_hall_depth: int = 64
@@ -151,6 +153,52 @@ class ModuleAST:
         }
 
 
+@dataclass(frozen=True)
+class OpeningAST:
+    """A high-level, traversable passage through a shared module wall."""
+
+    id: str
+    a: str
+    b: str
+    center: int | None
+    width: int | None
+    height: int | None
+    arch: bool
+    trim_role: str | None
+    line: int
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "id": self.id,
+            "from": self.a,
+            "to": self.b,
+            "center": self.center,
+            "width": self.width,
+            "height": self.height,
+            "arch": self.arch,
+            "trim": self.trim_role,
+            "line": self.line,
+        }
+
+
+@dataclass(frozen=True)
+class RouteAST:
+    """A declared reachability requirement from the exterior entrance."""
+
+    id: str
+    start: str
+    targets: tuple[str, ...]
+    line: int
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "id": self.id,
+            "from": self.start,
+            "targets": list(self.targets),
+            "line": self.line,
+        }
+
+
 @dataclass
 class ScriptAST:
     name: str
@@ -160,6 +208,8 @@ class ScriptAST:
     site: SiteAST
     modules: list[ModuleAST]
     line: int
+    openings: list[OpeningAST] = field(default_factory=list)
+    routes: list[RouteAST] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -186,6 +236,8 @@ class ScriptAST:
                 ],
             },
             "modules": [module.to_dict() for module in self.modules],
+            "openings": [opening.to_dict() for opening in self.openings],
+            "routes": [route.to_dict() for route in self.routes],
         }
 
 

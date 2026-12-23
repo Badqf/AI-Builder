@@ -13,8 +13,10 @@ from dsl_core import (
     DSLCompileError,
     Diagnostic,
     ModuleAST,
+    OpeningAST,
     PaletteEntry,
     PathAST,
+    RouteAST,
     ScriptAST,
     SiteAST,
     Statement,
@@ -349,6 +351,90 @@ def _parse_module(block: Statement) -> ModuleAST:
     return ModuleAST(kind, module_id, at, size, list(block.children or []), block.line)
 
 
+def _parse_opening(stmt: Statement) -> OpeningAST:
+    usage = (
+        "opening <名称> from <模块A> to <模块B> "
+        "[center <坐标>] [width <奇数>] [height <高>] [arch] [trim <结构角色>]"
+    )
+    args = stmt.args
+    if stmt.children is not None:
+        raise _diag("DSL001", f"opening 不能使用花括号；正确写法：{usage}", stmt.line)
+    try:
+        opening_id = _ident(args, 0, "开口名称", stmt.line)
+        if _ident(args, 1, "from", stmt.line) != "from":
+            raise _diag("DSL001", f"opening 写法错误；正确写法：{usage}", stmt.line)
+        a = _ident(args, 2, "共享墙一侧模块名", stmt.line)
+        if _ident(args, 3, "to", stmt.line) != "to":
+            raise _diag("DSL001", f"opening 写法错误；正确写法：{usage}", stmt.line)
+        b = _ident(args, 4, "共享墙另一侧模块名", stmt.line)
+        i = 5
+        center: int | None = None
+        width: int | None = None
+        height: int | None = None
+        arch = False
+        trim_role: str | None = None
+        if i < len(args) and args[i].kind == "IDENT" and args[i].value == "center":
+            center = _int(args, i + 1, "开口中心坐标", stmt.line)
+            i += 2
+        if i < len(args) and args[i].kind == "IDENT" and args[i].value == "width":
+            width = _int(args, i + 1, "开口宽度", stmt.line)
+            i += 2
+        if i < len(args) and args[i].kind == "IDENT" and args[i].value == "height":
+            height = _int(args, i + 1, "开口高度", stmt.line)
+            i += 2
+        if i < len(args) and args[i].kind == "IDENT" and args[i].value == "arch":
+            arch = True
+            i += 1
+        if i < len(args) and args[i].kind == "IDENT" and args[i].value == "trim":
+            trim_role = _ident(args, i + 1, "开口拱框结构角色", stmt.line)
+            i += 2
+        _end(args, i, stmt.line, usage)
+    except DSLCompileError:
+        raise
+    if len(opening_id) > 32:
+        raise _diag("DSL012", "开口名称最长 32 个字符", stmt.line)
+    if a == b:
+        raise _diag("DSL012", "opening 的两侧模块不能相同", stmt.line)
+    if width is not None and (width < 3 or width > 9 or width % 2 == 0):
+        raise _diag("DSL012", "opening 宽度必须是 3–9 的奇数", stmt.line)
+    if height is not None and not (1 <= height <= 32):
+        raise _diag("DSL012", "opening 高度必须在 1–32；低于 2 的高会被可达性校验拒绝", stmt.line)
+    effective_width = width if width is not None else 5
+    rise = (effective_width - 1) // 2
+    if arch and height is not None and height < max(3, rise + 2):
+        raise _diag(
+            "DSL012",
+            f"arch 开口高至少为 {max(3, rise + 2)}（宽 {effective_width} 的尖拱需要完整收分）",
+            stmt.line,
+        )
+    return OpeningAST(opening_id, a, b, center, width, height, arch, trim_role, stmt.line)
+
+
+def _parse_route(stmt: Statement) -> RouteAST:
+    usage = "route <名称> from entrance to <模块名> [<模块名> ...]"
+    args = stmt.args
+    if stmt.children is not None:
+        raise _diag("DSL001", f"route 不能使用花括号；正确写法：{usage}", stmt.line)
+    route_id = _ident(args, 0, "路线名称", stmt.line)
+    if _ident(args, 1, "from", stmt.line) != "from":
+        raise _diag("DSL001", f"route 写法错误；正确写法：{usage}", stmt.line)
+    start = _ident(args, 2, "路线起点", stmt.line)
+    if _ident(args, 3, "to", stmt.line) != "to":
+        raise _diag("DSL001", f"route 写法错误；正确写法：{usage}", stmt.line)
+    if len(args) < 5:
+        raise _diag("DSL001", "route 至少需要一个目标模块", stmt.line)
+    targets: list[str] = []
+    for i in range(4, len(args)):
+        targets.append(_ident(args, i, "路线目标模块名", stmt.line))
+    if len(route_id) > 32:
+        raise _diag("DSL012", "路线名称最长 32 个字符", stmt.line)
+    if start != "entrance":
+        raise _diag("DSL012", "route 当前只支持从 entrance（外部正门）出发", stmt.line)
+    if len(set(targets)) != len(targets):
+        raise _diag("DSL012", "route 的目标模块不能重复", stmt.line)
+    return RouteAST(route_id, start, tuple(targets), stmt.line)
+
+
 def parse_script(source: str, budgets: DSLBudgets | None = None) -> ScriptAST:
     """Parse DSL source into an AST, raising DSLCompileError with a location."""
     budgets = budgets or DSLBudgets()
@@ -364,6 +450,10 @@ def parse_script(source: str, budgets: DSLBudgets | None = None) -> ScriptAST:
     site: SiteAST | None = None
     modules: list[ModuleAST] = []
     module_ids: dict[str, int] = {}
+    openings: list[OpeningAST] = []
+    opening_ids: dict[str, int] = {}
+    routes: list[RouteAST] = []
+    route_ids: dict[str, int] = {}
     for node in nodes[1:]:
         if node.keyword == "script":
             raise _diag("DSL011", "script 只能声明一次且必须位于第一行", node.line)
@@ -397,9 +487,35 @@ def parse_script(source: str, budgets: DSLBudgets | None = None) -> ScriptAST:
             if len(modules) > budgets.max_modules:
                 raise _diag("DSL060", f"module 数量超过预算 {budgets.max_modules}", node.line)
             continue
+        if node.keyword == "opening":
+            opening = _parse_opening(node)
+            if opening.id in opening_ids:
+                raise _diag(
+                    "DSL011",
+                    f"开口名称 {opening.id!r} 已在第 {opening_ids[opening.id]} 行使用",
+                    node.line,
+                )
+            opening_ids[opening.id] = node.line
+            openings.append(opening)
+            if len(openings) > budgets.max_openings:
+                raise _diag("DSL060", f"opening 数量超过预算 {budgets.max_openings}", node.line)
+            continue
+        if node.keyword == "route":
+            route = _parse_route(node)
+            if route.id in route_ids:
+                raise _diag(
+                    "DSL011",
+                    f"路线名称 {route.id!r} 已在第 {route_ids[route.id]} 行使用",
+                    node.line,
+                )
+            route_ids[route.id] = node.line
+            routes.append(route)
+            if len(routes) > budgets.max_routes:
+                raise _diag("DSL060", f"route 数量超过预算 {budgets.max_routes}", node.line)
+            continue
         raise _diag(
             "DSL002",
-            f"未知顶层声明 {node.keyword!r}，只允许 palette、site、module",
+            f"未知顶层声明 {node.keyword!r}，只允许 palette、site、module、opening、route",
             node.line,
         )
     if palette is None:
@@ -408,7 +524,7 @@ def parse_script(source: str, budgets: DSLBudgets | None = None) -> ScriptAST:
         raise _diag("DSL010", "缺少 site 宽 x 深 { ... } 场地声明")
     if not modules:
         raise _diag("DSL010", "至少需要一个 module hall 或 module tower")
-    return ScriptAST(name, version, palette, palette_line, site, modules, first.line)
+    return ScriptAST(name, version, palette, palette_line, site, modules, first.line, openings, routes)
 
 
 def parse_script_file(path: str | Path, budgets: DSLBudgets | None = None) -> ScriptAST:

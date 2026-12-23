@@ -26,6 +26,8 @@ from dsl_core import (
     DSLCompileError,
     Diagnostic,
     ModuleAST,
+    OpeningAST,
+    RouteAST,
     ScriptAST,
     Statement,
     Token,
@@ -36,6 +38,13 @@ from dsl_materials import (
     MATERIAL_CATEGORIES,
     ROLE_CATEGORIES,
     material_category,
+)
+from dsl_navigation import (
+    JAVA_1_12_2,
+    EntrancePoint,
+    ModuleAccess,
+    OpeningGeometry,
+    validate_navigation,
 )
 from dsl_parser import parse_script
 
@@ -2995,6 +3004,197 @@ def _compile_tower(bp: Blueprint, spec: TowerSpec, ctx: _Collector) -> dict[str,
     }
 
 
+def _shared_wall_geometry(
+    a: ModuleAST, ta: int, b: ModuleAST, tb: int
+) -> tuple[str, int, int, int, int] | None:
+    """Return (axis, wall_min, wall_max, tangent_lo, tangent_hi) for a shared wall."""
+    ax0, _, az0 = a.at
+    ax1, az1 = ax0 + a.size[0] - 1, az0 + a.size[2] - 1
+    bx0, _, bz0 = b.at
+    bx1, bz1 = bx0 + b.size[0] - 1, bz0 + b.size[2] - 1
+    x_lo, x_hi = max(ax0, bx0), min(ax1, bx1)
+    z_lo, z_hi = max(az0, bz0), min(az1, bz1)
+    if ax1 + 1 == bx0 and z_lo <= z_hi:
+        return ("x", ax1 - ta + 1, bx0 + tb - 1, z_lo, z_hi)
+    if bx1 + 1 == ax0 and z_lo <= z_hi:
+        return ("x", bx1 - tb + 1, ax0 + ta - 1, z_lo, z_hi)
+    if az1 + 1 == bz0 and x_lo <= x_hi:
+        return ("z", az1 - ta + 1, bz0 + tb - 1, x_lo, x_hi)
+    if bz1 + 1 == az0 and x_lo <= x_hi:
+        return ("z", bz1 - tb + 1, az0 + ta - 1, x_lo, x_hi)
+    return None
+
+
+def _resolve_openings(
+    ast: ScriptAST, specs: list[ModuleSpec], ctx: _Collector
+) -> list[OpeningGeometry]:
+    by_id = {spec.module.id: spec for spec in specs}
+    result: list[OpeningGeometry] = []
+    for opening in ast.openings:
+        a = by_id.get(opening.a)
+        b = by_id.get(opening.b)
+        if a is None or b is None:
+            missing = opening.a if a is None else opening.b
+            ctx.fail(
+                "DSL041",
+                f"opening {opening.id!r} 引用了不存在的模块 {missing!r}",
+                opening.line,
+                hint="opening 的 from/to 必须是已声明的 hall 或 tower 模块名",
+            )
+        assert a is not None and b is not None
+        shared = _shared_wall_geometry(a.module, a.walls.thickness, b.module, b.walls.thickness)
+        if shared is None:
+            ctx.fail(
+                "DSL041",
+                f"opening {opening.id!r}（{opening.a} → {opening.b}）没有直接贴合的外墙："
+                "两个模块必须在 x 或 z 方向相邻且切向有重叠",
+                opening.line,
+                hint="把两栋模块的网格外边界对齐到相邻 1 格（如 A.x+A.w == B.x），并保留切向重叠",
+            )
+        assert shared is not None
+        axis, wall_min, wall_max, t_lo, t_hi = shared
+        usable = [
+            spec.module.size[1] - (spec.walls.cornice_height if spec.walls.cornice_role is not None else 0)
+            for spec in (a, b)
+        ]
+        max_height = min(usable)
+        width = opening.width if opening.width is not None else 5
+        rise = (width - 1) // 2
+        if opening.height is not None:
+            height = opening.height
+            if height > max_height:
+                ctx.fail(
+                    "DSL041",
+                    f"opening {opening.id!r} 的 height {height} 超过共享墙可用净高 {max_height}",
+                    opening.line,
+                    hint=f"共享墙至少一侧的墙身/檐口只允许最多 {max_height} 格高开口；减小 height 或调整 cornice",
+                )
+        else:
+            height = min(9, max_height)
+        if opening.arch and height < max(3, rise + 2):
+            ctx.fail(
+                "DSL041",
+                f"opening {opening.id!r} 宽 {width} 的拱形开口需要至少 {max(3, rise + 2)} 格高，当前为 {height}",
+                opening.line,
+                hint="增加 height，或取消 arch，或减小 width",
+            )
+        center = opening.center if opening.center is not None else (t_lo + t_hi) // 2
+        start = center - width // 2
+        end = center + width // 2
+        if start <= t_lo or end >= t_hi:
+            ctx.fail(
+                "DSL041",
+                f"opening {opening.id!r} 宽 {width} 无法放进共享墙重叠段 [{t_lo}, {t_hi}]："
+                f"当前占据 [{start}, {end}]，两侧各需保留至少 1 格实心墙垛",
+                opening.line,
+                hint=f"调整 center 到 [{t_lo + width // 2 + 1}, {t_hi - width // 2 - 1}]，或减小 width/增大模块重叠",
+            )
+        trim_role = None
+        if opening.trim_role is not None:
+            trim_role = ctx.role(opening.trim_role, "structural", f"opening {opening.id!r} 的 trim", opening.line)
+        result.append(
+            OpeningGeometry(
+                id=opening.id,
+                a=opening.a,
+                b=opening.b,
+                axis=axis,
+                wall_min=wall_min,
+                wall_max=wall_max,
+                start=start,
+                end=end,
+                base_y=1,
+                height=height,
+                arch=opening.arch,
+                trim_role=trim_role,
+                line=opening.line,
+            )
+        )
+    return result
+
+
+def _validate_routes(ast: ScriptAST, specs: list[ModuleSpec], ctx: _Collector) -> None:
+    module_ids = {spec.module.id for spec in specs}
+    for route in ast.routes:
+        for target in route.targets:
+            if target not in module_ids:
+                ctx.fail(
+                    "DSL041",
+                    f"route {route.id!r} 的目标模块 {target!r} 不存在",
+                    route.line,
+                    hint="route 的目标必须是已声明的 hall 或 tower 模块名",
+                )
+
+
+def _carve_opening(
+    bp: Blueprint,
+    opening: OpeningGeometry,
+    trim_packed: int | None,
+) -> int:
+    cleared = 0
+    rows = opening.rows()
+    for y, lo, hi in rows:
+        for tangent in range(lo, hi + 1):
+            for layer in range(opening.wall_min, opening.wall_max + 1):
+                cell = opening.cell(layer, tangent, y)
+                if bp.get(*cell) != 0:
+                    bp.set(*cell, None)
+                    cleared += 1
+    if trim_packed is not None:
+        faces = (opening.wall_min, opening.wall_max)
+        # Jamb strips, including the stepped edges of an arch.
+        for y, lo, hi in rows:
+            for tangent in (lo - 1, hi + 1):
+                for layer in faces:
+                    bp.set(*opening.cell(layer, tangent, y), trim_packed)
+        # Lintel cap sits on the row immediately above the opening.
+        top_y = opening.base_y + opening.height
+        _, top_lo, top_hi = rows[-1]
+        for tangent in range(top_lo - 1, top_hi + 2):
+            for layer in faces:
+                bp.set(*opening.cell(layer, tangent, top_y), trim_packed)
+    return cleared
+
+
+def _find_entrance(specs: list[ModuleSpec]) -> EntrancePoint | None:
+    for spec in specs:
+        door = spec.door
+        if door is None:
+            continue
+        m = spec.module
+        x, _, z = m.at
+        w, d = m.size[0], m.size[2]
+        # Doors are centred on their wall with the same floor-division rule as
+        # _carve_door, so the exterior approach cell is exactly outside it.
+        if door.side == "south":
+            feet = (x + (w - door.width) // 2 + door.width // 2, 1, z + d)
+        elif door.side == "north":
+            feet = (x + (w - door.width) // 2 + door.width // 2, 1, z - 1)
+        elif door.side == "east":
+            feet = (x + w, 1, z + (d - door.width) // 2 + door.width // 2)
+        else:
+            feet = (x - 1, 1, z + (d - door.width) // 2 + door.width // 2)
+        return EntrancePoint(module=m.id, side=door.side, feet=feet)
+    return None
+
+
+def _module_accesses(specs: list[ModuleSpec]) -> list[ModuleAccess]:
+    result: list[ModuleAccess] = []
+    for spec in specs:
+        m = spec.module
+        x, _, z = m.at
+        w, h, d = m.size
+        t = spec.walls.thickness
+        cornice = spec.walls.cornice_height if spec.walls.cornice_role is not None else 0
+        result.append(
+            ModuleAccess(
+                id=m.id,
+                kind="hall" if isinstance(spec, HallSpec) else "tower",
+                interior=(x + t, x + w - 1 - t, 1, h - 1 - cornice, z + t, z + d - 1 - t),
+            )
+        )
+    return result
+
+
 # ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
@@ -3017,6 +3217,9 @@ def compile_script(source: str, budgets: DSLBudgets | None = None) -> CompileRes
     max_top = max(s.top_y for s in specs)
     bp = Blueprint(ast.site.width, max_top + 1, ast.site.depth, y_min=0)
     module_reports: list[dict[str, Any]] = []
+    navigation_report: dict[str, Any] | None = None
+    nav_diags: list[Diagnostic] = []
+    cleared_by_opening: dict[str, int] = {}
     try:
         # Site ground and paths.
         bp.fill(0, 0, 0, ast.site.width - 1, 0, ast.site.depth - 1, ctx.packed(ast.site.ground_role))
@@ -3028,10 +3231,32 @@ def compile_script(source: str, budgets: DSLBudgets | None = None) -> CompileRes
                 module_reports.append(_compile_hall(bp, spec, ctx))
             else:
                 module_reports.append(_compile_tower(bp, spec, ctx))
+        # Shared-wall openings are a post-pass: both modules have already
+        # built their walls, windows, decorations and furniture.  The opening
+        # is authoritative for its voxel volume; the navigation check then
+        # verifies that the resulting passage and declared routes are usable.
+        opening_geoms = _resolve_openings(ast, specs, ctx)
+        _validate_routes(ast, specs, ctx)
+        for opening in opening_geoms:
+            trim_packed = ctx.packed(opening.trim_role) if opening.trim_role is not None else None
+            cleared_by_opening[opening.id] = _carve_opening(bp, opening, trim_packed)
+        navigation_report, nav_diags = validate_navigation(
+            bp,
+            JAVA_1_12_2,
+            _module_accesses(specs),
+            opening_geoms,
+            ast.routes,
+            _find_entrance(specs),
+        )
     except _Abort:
         pass
     if ctx.diags:
         raise DSLCompileError(ctx.diags)
+    if nav_diags:
+        raise DSLCompileError(nav_diags)
+    assert navigation_report is not None
+    for opening_report in navigation_report["openings"]:
+        opening_report["cleared_blocks"] = cleared_by_opening.get(opening_report["id"], 0)
     non_air = bp.non_air()
     if non_air > budgets.max_non_air:
         raise DSLCompileError(
@@ -3084,6 +3309,7 @@ def compile_script(source: str, budgets: DSLBudgets | None = None) -> CompileRes
         },
         "modules": module_reports,
         "materials": materials,
+        "navigation": navigation_report,
     }
     return CompileResult(bp, report, ast, [])
 

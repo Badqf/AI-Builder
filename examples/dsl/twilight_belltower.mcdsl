@@ -66,3 +66,11 @@ module hall gallery at (18, 0, 10) size (14, 10, 40) {
     windows along west every 11 width 3 height 5 material glass trim trim arch
     roof gable material roof height 6 axis x eaves 0
 }
+
+# 共享墙拱门：侧廊东接主堂、西接钟塔底层，墙体厚度自动贯穿并加石砖拱框。
+# 主堂侧开口避开巨窗与扶壁；钟塔侧窄拱门位于画廊窗与塔壁柱之间的实墙段。
+opening gallery_chapel from gallery to chapel center 30 width 5 height 6 arch trim trim
+opening gallery_tower from gallery to belltower center 39 width 3 height 6 arch trim trim
+
+# 从主堂南门外出发，经侧廊可依次到达主堂室内、侧廊室内与钟塔底层。
+route procession from entrance to chapel gallery belltower
