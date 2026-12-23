@@ -41,7 +41,9 @@ class PathAlignmentMeasurementTests(unittest.TestCase):
     def test_half_integer_door_center_suggestion_is_actually_aligned(self):
         script = _fallback_script().replace("site 32 x 44", "site 40 x 54").replace(
             "at (4, 0, 4) size (24, 10, 36)", "at (5, 0, 6) size (28, 11, 34)"
-        ).replace("path from (16, 0, 43) to (16, 0, 38)", "path from (20, 0, 53) to (20, 0, 46)")
+        ).replace(
+            "path from (16, 0, 43) to (16, 0, 38)", "path from (20, 0, 53) to (20, 0, 46)"
+        ).replace("staircase nave_stair at 22 14", "staircase nave_stair at 23 16")
         door, notes = self._door(script)
         self.assertEqual(door["door_center"], 18.5)
         self.assertFalse(door["aligned"])

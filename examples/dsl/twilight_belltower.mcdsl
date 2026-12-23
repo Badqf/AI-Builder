@@ -21,6 +21,7 @@ palette {
     bookshelf = bookshelf
     cloth = wool_red
     plant = leaves_oak
+    stair = stairs_stone_brick
 }
 
 site 70 x 60 {
@@ -40,6 +41,8 @@ module hall chapel at (32, 0, 10) size (32, 18, 40) {
     stringcourse roof at 13
     buttresses along west east every 12 offset 13 material trim width 1 height 12 cap accent
     pilasters along south every 12 offset 9 material trim width 1 height 15 base trim cap accent
+    # 东侧双跑宽度的直跑石梯：8 级升到 y=8 的观礼平台，避开长椅与吊灯。
+    staircase gallery_stair at 55 22 facing south rise 8 material stair width 2 landing 3
 
     bookshelves along east height 4 material bookshelf
     benches rows 4 length 11 material furniture
@@ -72,5 +75,5 @@ module hall gallery at (18, 0, 10) size (14, 10, 40) {
 opening gallery_chapel from gallery to chapel center 30 width 5 height 6 arch trim trim
 opening gallery_tower from gallery to belltower center 39 width 3 height 6 arch trim trim
 
-# 从主堂南门外出发，经侧廊可依次到达主堂室内、侧廊室内与钟塔底层。
-route procession from entrance to chapel gallery belltower
+# 从主堂南门外出发，经侧廊可依次到达主堂室内、侧廊室内、钟塔底层和主堂东侧观礼平台。
+route procession from entrance to chapel gallery belltower gallery_stair

@@ -153,7 +153,7 @@ class OpeningGeometryTests(unittest.TestCase):
                 "id": "minecraft-java-1.12.2-vanilla",
                 "minecraft_version": "1.12.2",
                 "scope": "vanilla",
-                "collision_model": "full_cube_blocks",
+                "collision_model": "full_cube_blocks_and_straight_stairs",
                 "player_width": 0.6,
                 "player_height": 1.8,
                 "required_headroom": 2,
@@ -380,8 +380,10 @@ class OpeningGeometryErrorTests(unittest.TestCase):
         self.assertEqual((second["wall_range"], second["span"]), ([16, 19], [38, 40]))
         self.assertTrue(all(opening["clearance"] == "passed" for opening in nav["openings"]))
         targets = {t["id"]: t for t in nav["routes"][0]["targets"]}
-        self.assertEqual(list(targets), ["chapel", "gallery", "belltower"])
+        self.assertEqual(list(targets), ["chapel", "gallery", "belltower", "gallery_stair"])
         self.assertTrue(all(target["reachable"] for target in targets.values()))
+        self.assertEqual(targets["gallery_stair"]["kind"], "staircase")
+        self.assertEqual(targets["gallery_stair"]["path"][-1], [55, 9, 30])
         self.assertTrue(any(16 <= x <= 19 for x, _, _ in targets["belltower"]["path"]))
         # The gallery is enclosed behind its own walls; without the opening it
         # cannot be reached from the chapel entrance even though the volumes touch.
@@ -409,6 +411,7 @@ class OpeningGeometryErrorTests(unittest.TestCase):
         self.assertIn("共享墙开口 gallery_tower", text)
         self.assertIn("可达性 procession", text)
         self.assertIn("belltower（56 步）", text)
+        self.assertIn("gallery_stair（上层平台，44 步）", text)
 
 
 if __name__ == "__main__":

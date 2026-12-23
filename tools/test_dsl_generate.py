@@ -136,6 +136,25 @@ class GenerationLoopTests(unittest.TestCase):
         self.assertEqual(gallery["specs"]["windows_groups"][1]["sides"], ["west"])
         self.assertEqual(gallery["specs"]["windows_groups"][1]["height"], 5)
 
+    def test_staircase_prompt_and_fallback_teach_uphill_routes(self):
+        self.assertIn("stair 必须是楼梯方块", SYSTEM_PROMPT)
+        self.assertIn("`staircase <名称> at <x> <z> facing <north|south|east|west>", SYSTEM_PROMPT)
+        self.assertIn("整份脚本最多 8 座", SYSTEM_PROMPT)
+        self.assertIn("吊灯、长椅、书架、花槽、桌柜会自动避开", SYSTEM_PROMPT)
+        self.assertIn("目标可为模块名或楼梯名", SYSTEM_PROMPT)
+        self.assertIn("每座楼梯的最上层平台", SYSTEM_PROMPT)
+        compiled = compile_script(VALID)
+        stairs = [stair for module in compiled.report["modules"] for stair in module["staircases"]]
+        self.assertEqual([(stair["id"], stair["module"]) for stair in stairs], [("nave_stair", "sanctuary")])
+        targets = [
+            target
+            for route in compiled.report["navigation"]["routes"]
+            for target in route["targets"]
+        ]
+        stair_target = next(target for target in targets if target["kind"] == "staircase")
+        self.assertEqual(stair_target["id"], "nave_stair")
+        self.assertTrue(stair_target["reachable"])
+
     def test_wall_relief_prompt_and_fallback_keep_pillars_clear_of_openings(self):
         self.assertIn("就整根跳过", SYSTEM_PROMPT)
         self.assertIn("编译器保证成品没有柱窗相撞", SYSTEM_PROMPT)
@@ -210,13 +229,13 @@ class GenerationLoopTests(unittest.TestCase):
         self.assertTrue(orn["gable_finial"])
 
     def test_optional_low_side_aisle_is_taught_without_forcing_it_on_small_briefs(self):
-        self.assertIn("可再沿主堂或塔后加一个低矮通长的 `hall` 作为侧殿/侧廊", SYSTEM_PROMPT)
-        self.assertIn("侧殿是可选的层次增强，不是每个设计都必须添加", SYSTEM_PROMPT)
-        self.assertIn("若 brief 明确只要单厅就绝不能照抄其中的 tower 或侧殿", SYSTEM_PROMPT)
+        self.assertIn("可再沿主堂或塔后加一个低矮通长的 `hall` 作为侧廊", SYSTEM_PROMPT)
+        self.assertIn("侧廊是可选的层次增强，不是每个设计都必须添加", SYSTEM_PROMPT)
+        self.assertIn("若 brief 明确只要单厅就绝不能照抄其中的 tower 或侧廊", SYSTEM_PROMPT)
         fake = FakeChat([("```mcdsl\n" + VALID + "```", {"elapsed_s": 1.0})])
         generate_dsl("一座带低矮通长侧廊的砂岩礼拜堂", chat_fn=fake, max_attempts=1)
         reference = fake.calls[0][0][3]["content"]
-        self.assertIn("可选的第三个低矮通长侧殿 hall", reference)
+        self.assertIn("可选的第三个低矮通长侧廊 hall", reference)
         self.assertIn("module hall gallery at (18, 0, 10) size (14, 10, 40)", reference)
         compiled = compile_script(reference.split("```mcdsl\n", 1)[1].rsplit("```", 1)[0])
         self.assertEqual([m["kind"] for m in compiled.report["modules"]], ["hall", "tower", "hall"])
@@ -227,7 +246,8 @@ class GenerationLoopTests(unittest.TestCase):
 
     def test_shared_wall_openings_and_routes_are_taught_in_prompt_and_reference(self):
         self.assertIn("opening <名称> from <模块A> to <模块B>", SYSTEM_PROMPT)
-        self.assertIn("route <名称> from entrance to <模块名>", SYSTEM_PROMPT)
+        self.assertIn("route <名称> from entrance to <目标> [<目标> ...]", SYSTEM_PROMPT)
+        self.assertIn("目标可为模块名或楼梯名", SYSTEM_PROMPT)
         self.assertIn("x 方向相邻的模块取 z，z 方向相邻的模块取 x", SYSTEM_PROMPT)
         self.assertIn("任一目标不可达都会编译失败", SYSTEM_PROMPT)
         self.assertIn("单厅、没有贴墙的模块或不需要内部连通时省略 opening 与 route", SYSTEM_PROMPT)

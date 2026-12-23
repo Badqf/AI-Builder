@@ -32,7 +32,7 @@ SYSTEM_PROMPT = """你是 MC-Builder 的蓝图脚本作者。你只写受约束�
 硬性语法（必须全部遵守）：
 1. 一行一句，无分号；# 开头是注释；关键字小写，材料名严格区分大小写；字符串只用双引号。
 2. 文件顺序：script "中文标题" version 1；一个 palette { ... }；一个 site W x D { ... }；至少一个 module。
-3. palette 每行 `角色 = 材料`，只能使用示例里的合法材料。角色只可为 ground,path,wall,trim,accent,floor,roof,glass,lamp,furniture,bookshelf,cloth,plant（可选 rose）。墙/屋顶等结构角色必须用实心方块；glass 必须玻璃；lamp 必须发光方块；cloth/plant/bookshelf 必须各自类别。
+3. palette 每行 `角色 = 材料`，只能使用示例里的合法材料。角色只可为 ground,path,wall,trim,accent,floor,roof,glass,lamp,furniture,bookshelf,cloth,plant,stair（可选 rose）。墙/屋顶等结构角色必须用实心方块；glass 必须玻璃；lamp 必须发光方块；cloth/plant/bookshelf 必须各自类别；stair 必须是楼梯方块：只接受原版 1.12.2 的 14 种完整楼梯方块名 `stairs_oak`、`stairs_cobblestone`、`stairs_brick`、`stairs_stone_brick`、`stairs_nether_brick`、`stairs_sandstone`、`stairs_spruce`、`stairs_birch`、`stairs_jungle`、`stairs_quartz`、`stairs_acacia`、`stairs_dark_oak`、`stairs_red_sandstone` 或 `stairs_purpur`（不能是实心方块、台阶或其他名字），只供 `staircase` 的 material 使用。
 4. site 必须写 `ground = ground`，可写一条 `path from (x, 0, z) to (x, 0, z) width 3 material path`。所有坐标 y=0。
 5. hall 示例必需形式：`module hall 名字 at (x, 0, z) size (宽, 墙高, 深) { ... }`。宽高深都是整数，宽深 12..64，墙高 6..24。
 6. hall 必需 `walls material 角色 thickness 1或2` 与 `roof gable material 角色 height 整数 [ridge 角色] [axis x或z] [eaves 0到3] [rose 角色] [bargeboard 角色] [dormers 1到3 material 结构角色 glass 玻璃角色 [crown]]`（或 `roof flat material 角色`）。人字顶的可选项必须按上述顺序写；`bargeboard`、`dormers` 与 `crown` 是屋顶轮廓积木，不要发明其他参数。
@@ -52,15 +52,16 @@ SYSTEM_PROMPT = """你是 MC-Builder 的蓝图脚本作者。你只写受约束�
    - 只要 brief 是 gable 厅且尺寸允许，最终脚本必须同时包含 `bargeboard`、`dormers` 与 `stringcourse` 三项，并应优先使用至少两条不同层的 `stringcourse`、至少一条放在实墙段的 `pilasters`、`arch ... hood` 窗顶山花，以及玫瑰山墙上的 `gable bands ...` 浮雕；它们和玫瑰窗、扶壁、尖拱窗可以共存。塔楼在尺寸允许时也应写 `pilasters` 与 `stringcourse`，避免钟塔大片素墙。优先在无开口朝向或按安全间距布置 pilasters/buttresses 以保留更多柱子；柱体必须与门窗轮廓至少隔 1 格实墙，紧贴窗框也会被整根跳过（跳过会记录在编译报告中，生成器会要求重排）。编译器保证不会破坏门窗，但不会自动挪柱。如果审查反馈给出“保持 width、height 与材质不变，把 every/offset 改为某值即可保留 N 根、跳过 0 根”的安全参数，请在下一版直接采用该 every/offset 重写对应柱行，不要继续盲目微调或删除整组装饰。
    - 如果 brief 要求玫瑰窗，roof 行还必须保留 `rose 角色`，并严格放在 `eaves` 之后、`bargeboard` 之前，例如 `roof gable material roof height 17 ridge accent axis z eaves 2 rose rose bargeboard accent dormers 3 material roof glass glass`。绝不可因为加入封檐板或老虎窗而删掉玫瑰窗。
 8. 不认识的命令/参数、缺失必需项、预算超限都会编译失败。不要输出伪代码、占位符、省略号或未在示例出现的语法。
-9. 用户明确说只要单厅、不要塔楼时，只写一个 hall，绝不添加 tower。若 brief 要礼拜堂/教堂/地标/建筑群而没有禁止塔楼，并且想要更强辨识度，应采用一主一从的双体量：主堂 hall 偏一侧，再加一座偏置的方形 tower，并用更大的 site 包住两者；绝不要在两座塔之间复制同一套窗户。若 brief 规模较大、强调侧廊/纵深或允许更丰富的轮廓，可再沿主堂或塔后加一个低矮通长的 `hall` 作为侧殿/侧廊（第三个普通 hall 模块，不是新关键字）：它只写简洁的 walls、成排小尖拱窗与低人字顶，无室内陈设、无玫瑰/老虎窗/山墙浮雕/柱体，屋脊方向垂直于高主堂的屋脊，墙高与屋顶高都明显低于主堂，并且不得与主堂或塔楼占地重叠。侧殿是可选的层次增强，不是每个设计都必须添加；小 brief 或明确只要单厅时不要加。tower 语法：`module tower 名字 at (x, 0, z) size (w, 墙高, w) { walls material 角色 thickness 2 plinth trim plinth_height 3 cornice trim cornice_height 2 quoins trim quoin_base trim; windows ... [hood 角色]; oculi ...; stringcourse trim at 4; stringcourse accent at 13; pilasters along north south east west every 10 offset 1 material trim width 1 height 32 base trim cap accent; roof dome material 屋顶角色 height 12 finial accent ribs accent eaves 1 }`。塔楼支持 walls/windows/oculi/door/roof/buttresses/stringcourse/pilasters，不支持室内陈设；方形宽深 8..24，墙高 10..32，dome height 4..20。完整可编译例子见后一条参考。只使用确实需要的命令。
+9. 用户明确说只要单厅、不要塔楼时，只写一个 hall，绝不添加 tower。若 brief 要礼拜堂/教堂/地标/建筑群而没有禁止塔楼，并且想要更强辨识度，应采用一主一从的双体量：主堂 hall 偏一侧，再加一座偏置的方形 tower，并用更大的 site 包住两者；绝不要在两座塔之间复制同一套窗户。若 brief 规模较大、强调侧廊/纵深或允许更丰富的轮廓，可再沿主堂或塔后加一个低矮通长的 `hall` 作为侧廊（第三个普通 hall 模块，不是新关键字）：它只写简洁的 walls、成排小尖拱窗与低人字顶，无室内陈设、无玫瑰/老虎窗/山墙浮雕/柱体，屋脊方向垂直于高主堂的屋脊，墙高与屋顶高都明显低于主堂，并且不得与主堂或塔楼占地重叠。侧廊是可选的层次增强，不是每个设计都必须添加；小 brief 或明确只要单厅时不要加。tower 语法：`module tower 名字 at (x, 0, z) size (w, 墙高, w) { walls material 角色 thickness 2 plinth trim plinth_height 3 cornice trim cornice_height 2 quoins trim quoin_base trim; windows ... [hood 角色]; oculi ...; stringcourse trim at 4; stringcourse accent at 13; pilasters along north south east west every 10 offset 1 material trim width 1 height 32 base trim cap accent; staircase 塔梯名 at x z facing east rise 8 material stair landing 3; roof dome material 屋顶角色 height 12 finial accent ribs accent eaves 1 }`。塔楼支持 walls/windows/oculi/door/roof/buttresses/stringcourse/pilasters/staircase，不支持普通室内陈设（楼梯除外）；方形宽深 8..24，墙高 10..32，dome height 4..20。完整可编译例子见后一条参考。只使用确实需要的命令。
 10. 反重复构图（这是设计质量的核心，不是可选装饰）：
    - 不要四面墙复制同一种窗。长墙（例如东西面）用少量巨幅带山花尖拱窗形成主节奏，例如 `windows along east west every 24 width 7 height 9 material glass trim trim mullions arch hood accent`；山墙或另一对墙面改用圆窗 `oculi`（它也算开窗，可满足 brief 的“开窗”要求）；南立面由玫瑰窗与尖拱门统领，北立面保持安静。每面的窗数、形状、尺寸应有主次差异。
    - 钟塔也不要四面同窗：例如南/西面用三层叠置的细长带山花尖拱窗 `windows along south west every 10 width 3 height 5 material glass tiers 3 tier_spacing 10 trim trim mullions arch hood accent`（三层山花最高到相对窗底+22，墙高 34 可容纳），东/北面高处改用红玻璃圆窗 `oculi along east north every 10 size 5 at 22 material rose trim trim`，既呼应主堂玫瑰窗又让相邻两面一纵一圆。
    - 通过“偏置高塔 + 较低主堂 + 放大主老虎窗”形成不等高轮廓；不要用镜像双塔或完全对称的立面。塔顶应高于主堂屋脊，塔身和主堂之间留出 1 格以上空气间隙，屋檐外挑后仍不得越出 site。
-11. 根据 brief 选择标题、配色、规模与装饰；不要原样照抄示例的标题与全部装饰。后面的钟塔范例用于学习新语法、圆盘玫瑰、山墙浮雕、主次构图与可选的低矮通长侧殿；若 brief 明确只要单厅就绝不能照抄其中的 tower 或侧殿，只吸收其不同立面不同窗型、主次老虎窗、山墙浮雕与配色节制的方法。
+11. 根据 brief 选择标题、配色、规模与装饰；不要原样照抄示例的标题与全部装饰。后面的钟塔范例用于学习新语法、圆盘玫瑰、山墙浮雕、主次构图与可选的低矮通长侧廊；若 brief 明确只要单厅就绝不能照抄其中的 tower 或侧廊，只吸收其不同立面不同窗型、主次老虎窗、山墙浮雕与配色节制的方法。
 12. 正门在南侧时，入口小径必须正对南门并通到南墙外：若 hall 为 `at (x, 0, z) size (W, H, D)`，则路径中线 x 取 `x + W // 2`，例如 `path from (x + W // 2, 0, 场地深 - 1) to (x + W // 2, 0, z + D) width 3 material path`（这里写的是具体整数，不是表达式）。不要随意放一条与建筑无关的斜径。
 13. 配色要克制：尽量让家具复用地面或屋面材料，减少互不相关的新材料；室内在 brief 允许时至少安排长椅与吊灯，并可沿墙搭配少量书架、花槽或挂毯，避免大厅空旷。
-14. 共享墙拱门与可达性（多体量可选增强）：只有两个模块在 x 或 z 方向直接贴合、外墙相邻且切向有足够重叠时，才能在模块外另起一行写 `opening <名称> from <模块A> to <模块B> [center <坐标>] [width <奇数>] [height <高>] [arch] [trim <结构角色>]`。选项顺序固定；width 为 3..9 的奇数（默认 5），height 为 1..32（默认取共享墙可用净高与 9 的较小值）；`arch` 要求 height 至少 max(3, (width-1)//2+2)；`trim` 必须是结构角色。`center` 是沿共享墙切向的坐标：x 方向相邻的模块取 z，z 方向相邻的模块取 x；默认取重叠段中点，开口两侧各需至少 1 格实心墙垛。开口从 y=1 起贯穿双方墙厚，建议只选无窗、无门、无壁柱/扶壁的实墙段，否则可能切开既有门窗或装饰。若写了 opening，应在模块外再写 `route <名称> from entrance to <模块名> [<模块名> ...]`（至少一个不重复目标，最多 8 个 opening、4 条 route）；路线从声明顺序中的第一个外部正门门外出发，逐格验证能否走到所列每个模块的室内，任一目标不可达都会编译失败。多体量若需要互相通行才使用这组声明；单厅、没有贴墙的模块或不需要内部连通时省略 opening 与 route，切勿编造不存在的模块名或坐标。范例末尾的 `opening gallery_chapel …`、`opening gallery_tower …` 与 `route procession …` 就是完整写法。
+14. 共享墙拱门与可达性（多体量可选增强）：只有两个模块在 x 或 z 方向直接贴合、外墙相邻且切向有足够重叠时，才能在模块外另起一行写 `opening <名称> from <模块A> to <模块B> [center <坐标>] [width <奇数>] [height <高>] [arch] [trim <结构角色>]`。选项顺序固定；width 为 3..9 的奇数（默认 5），height 为 1..32（默认取共享墙可用净高与 9 的较小值）；`arch` 要求 height 至少 max(3, (width-1)//2+2)；`trim` 必须是结构角色。`center` 是沿共享墙切向的坐标：x 方向相邻的模块取 z，z 方向相邻的模块取 x；默认取重叠段中点，开口两侧各需至少 1 格实心墙垛。开口从 y=1 起贯穿双方墙厚，建议只选无窗、无门、无壁柱/扶壁的实墙段，否则可能切开既有门窗或装饰。若写了 opening，应在模块外再写 `route <名称> from entrance to <目标> [<目标> ...]`（至少一个不重复目标，目标可为模块名或楼梯名，最多 8 个 opening、4 条 route）；路线从声明顺序中的第一个外部正门门外出发，逐格验证能否走到所列每个模块的室内或每座楼梯的最上层平台，任一目标不可达都会编译失败。多体量若需要互相通行才使用这组声明；单厅、没有贴墙的模块或不需要内部连通时省略 opening 与 route，切勿编造不存在的模块名或坐标。范例末尾的 `opening gallery_chapel …`、`opening gallery_tower …` 与 `route procession …` 就是完整写法。
+    - 室内直跑楼梯（可选，hall 与 tower 均可写多条，整份脚本最多 8 座）：在模块内另起一行写 `staircase <名称> at <x> <z> facing <north|south|east|west> rise <1..16> material <stair角色> [width <1..3>] [landing <1..8>]`。`at x z` 是最低一级踏步所在的水平格（绝对世界 x/z，脚踩在室内地面 y+1），`rise` 是踏步数量（升高格数），`facing` 指向上楼方向；`width` 默认 1、从 x/z 坐标向行进方向的右侧展开，`landing` 默认 3、是最高踏步之后同一高度的平台格数。踏步写入所选 `stair` 角色的原版楼梯方块并带真实朝向元数据；每一级与顶层平台下方都用所属模块 `floor` 角色的实心完整方块支撑，tower 未声明 floor 时回退墙材，最低踏步直接踩在地面 y+1 上。楼梯必须整座位于模块室内，登梯接近位必须可站且上方两格为空，各级踏步到平台上方必须留空；越界、越出可用高度、目标已有任何方块或与另一楼梯的实心/净空保留位重叠，都会以 DSL042 报出具体楼梯名与格子，不覆盖也不裁短。楼梯先占地再放家具，吊灯、长椅、书架、花槽、桌柜会自动避开，后续另一座楼梯也不能侵入已保留的实体与净空；不要把楼梯塞进已生成的墙、门窗等固定结构中，室内应在最低踏步前留出至少 2 格直走接近空间，并让 `route` 目标包含该楼梯名来证明能走到上层平台。没有主入口或不需要室内上楼时可以不写 staircase。
 """
 
 
@@ -141,7 +142,17 @@ def extract_dsl(text: str) -> str:
     lines = candidate.splitlines()
     closes = [i for i, line in enumerate(lines) if line.strip() == "}"]
     if closes:
-        candidate = "\n".join(lines[: closes[-1] + 1])
+        end = closes[-1] + 1
+        # Top-level opening/route clauses follow the last braced module and
+        # have no closing brace of their own. Keep those clauses when a raw
+        # script is surrounded by prose, without swallowing the prose.
+        while end < len(lines):
+            line = lines[end].strip()
+            if not line or re.match(r"^(?:opening|route)\b", line):
+                end += 1
+            else:
+                break
+        candidate = "\n".join(lines[:end])
     return candidate.strip() + "\n"
 
 
@@ -162,6 +173,7 @@ palette {
     furniture = planks_dark_oak
     cloth = wool_red
     plant = leaves_oak
+    stair = stairs_stone_brick
 }
 site 32 x 44 {
     ground = ground
@@ -177,7 +189,9 @@ module hall sanctuary at (4, 0, 4) size (24, 10, 36) {
     benches rows 3 length 9 material furniture
     chandeliers count 2 material lamp
     planters along west count 2 material plant
+    staircase nave_stair at 22 14 facing north rise 8 material stair landing 2
 }
+route worship from entrance to sanctuary nave_stair
 '''
 
 
@@ -371,7 +385,7 @@ def generate_dsl(
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": "下面是一个合法的完整参考示例，仅用于学习语法：\n```mcdsl\n" + example + "\n```"},
         {"role": "assistant", "content": "```mcdsl\n" + example + "\n```"},
-        {"role": "user", "content": "下面是另一份合法范例，学习它的新语法（crown 主次老虎窗、不同立面不同窗型、oculi 圆窗、圆盘玫瑰、gable 山墙浮雕、非对称 hall+dome tower，以及可选的第三个低矮通长侧殿 hall）。只学语法与构图方法，不要照抄标题、配色或尺寸；若 brief 明确只要单厅，绝不能添加 tower 或侧殿：\n```mcdsl\n" + belltower_example + "\n```"},
+        {"role": "user", "content": "下面是另一份合法范例，学习它的新语法（crown 主次老虎窗、不同立面不同窗型、oculi 圆窗、圆盘玫瑰、gable 山墙浮雕、非对称 hall+dome tower，以及可选的第三个低矮通长侧廊 hall）。只学语法与构图方法，不要照抄标题、配色或尺寸；若 brief 明确只要单厅，绝不能添加 tower 或侧廊：\n```mcdsl\n" + belltower_example + "\n```"},
         {"role": "assistant", "content": "```mcdsl\n" + belltower_example + "\n```"},
         {"role": "user", "content": "请按下面的 brief 写一份新的完整 DSL。只输出一个 ```mcdsl 代码块。\n\nbrief：" + brief},
     ]

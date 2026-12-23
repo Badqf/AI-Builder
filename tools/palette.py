@@ -135,6 +135,12 @@ def describe(packed: int) -> str:
     """Reverse lookup for reports."""
     if packed == 0:
         return "air"
+    block_id, meta = packed >> 4, packed & 15
+    if meta < 4:
+        for wood, stair_id in STAIRS.items():
+            if block_id == stair_id:
+                facing = ("east", "west", "south", "north")[meta]
+                return f"stairs_{wood}[{facing}]"
     for name, (i, m) in BLOCKS.items():
         if ((i << 4) | m) == packed:
             return name
@@ -289,6 +295,13 @@ _COLOR_ZH = {"white": "白色", "orange": "橙色", "magenta": "品红色", "lig
              "light_gray": "淡灰色", "cyan": "青色", "purple": "紫色", "blue": "蓝色",
              "brown": "棕色", "green": "绿色", "red": "红色", "black": "黑色"}
 _LEAF_ZH = {"oak": "橡树", "spruce": "云杉", "birch": "白桦", "jungle": "丛林"}
+_STAIR_BASE_ZH = {
+    "oak": "橡木", "cobblestone": "圆石", "brick": "红砖", "stone_brick": "石砖",
+    "nether_brick": "下界砖", "sandstone": "砂岩", "spruce": "云杉木",
+    "birch": "白桦木", "jungle": "丛林木", "quartz": "石英", "acacia": "金合欢木",
+    "dark_oak": "深色橡木", "red_sandstone": "红砂岩", "purpur": "紫珀",
+}
+_STAIR_FACING_ZH = {"east": "朝东", "west": "朝西", "south": "朝南", "north": "朝北"}
 
 
 def display_name(name: str) -> str:
@@ -305,4 +318,8 @@ def display_name(name: str) -> str:
         return f"{_COLOR_ZH[name[6:]]}染色玻璃"
     if name.startswith("carpet_") and name[7:] in _COLOR_ZH:
         return f"{_COLOR_ZH[name[7:]]}地毯"
+    if name.startswith("stairs_") and "[" in name and name.endswith("]"):
+        base, facing = name[7:-1].split("[", 1)
+        if base in _STAIR_BASE_ZH and facing in _STAIR_FACING_ZH:
+            return f"{_STAIR_BASE_ZH[base]}楼梯（{_STAIR_FACING_ZH[facing]}）"
     return name

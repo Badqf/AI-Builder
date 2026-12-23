@@ -2058,7 +2058,7 @@ class ExamplesAndCliTests(unittest.TestCase):
         report = result.report
         self.assertEqual(report["script"]["name"], "赤枫礼拜堂·暮钟版")
         self.assertEqual(report["blueprint"]["size"], [70, 47, 60])
-        self.assertEqual(report["blueprint"]["non_air"], 36232)
+        self.assertEqual(report["blueprint"]["non_air"], 36352)
         self.assertEqual([m["kind"] for m in report["modules"]], ["hall", "tower", "hall"])
         self.assertEqual([m["roof"] for m in report["modules"]], ["gable", "dome", "gable"])
         self.assertEqual([m["top_y"] for m in report["modules"]], [37, 46, 16])
@@ -2094,6 +2094,19 @@ class ExamplesAndCliTests(unittest.TestCase):
         self.assertEqual(hall["specs"]["roof"]["eaves"], 3)
         self.assertEqual(hall["specs"]["roof"]["bargeboard_role"], "trim")
         self.assertEqual(hall["specs"]["windows"]["hood_role"], "accent")
+        self.assertEqual(len(hall["staircases"]), 1)
+        stair = hall["staircases"][0]
+        self.assertEqual(stair["id"], "gallery_stair")
+        self.assertEqual((stair["module"], stair["facing"], stair["at"]), ("chapel", "south", [55, 22]))
+        self.assertEqual((stair["rise"], stair["width"], stair["landing"]), (8, 2, 3))
+        self.assertEqual(stair["material"], "stairs_stone_brick")
+        self.assertEqual(stair["first_tread"], [55, 1, 22])
+        self.assertEqual(stair["stairs"][0], [55, 1, 22])
+        self.assertEqual(stair["stairs"][-1], [56, 8, 29])
+        self.assertEqual(stair["landing_blocks"][0], [55, 8, 30])
+        self.assertEqual(stair["landing_blocks"][-1], [56, 8, 32])
+        self.assertEqual(stair["top_feet"][0], [55, 9, 30])
+        self.assertEqual(stair["block_count"], 120)
         self.assertEqual(
             hall["specs"]["walls"]["stringcourses"],
             [{"role": "trim", "level": 4}, {"role": "roof", "level": 13}],
@@ -2186,7 +2199,9 @@ class ExamplesAndCliTests(unittest.TestCase):
         )
         self.assertEqual(gallery["decor"]["benches_rows"], 0)
         self.assertEqual(gallery["decor"]["bookshelves_columns"], 0)
-        self.assertEqual(len(report["materials"]), 13)
+        self.assertEqual(tower["staircases"], [])
+        self.assertEqual(gallery["staircases"], [])
+        self.assertEqual(len(report["materials"]), 14)
         materials = {m["name"]: m["count"] for m in report["materials"]}
         self.assertEqual(materials["gold_block"], 486)
         self.assertEqual(materials["glass_red"], 108)
@@ -2194,8 +2209,21 @@ class ExamplesAndCliTests(unittest.TestCase):
         self.assertEqual(materials["planks_dark_oak"], 18666)
         self.assertEqual(materials["smooth_sandstone"], 6176)
         self.assertEqual(materials["stone_bricks"], 5256)
+        self.assertEqual(materials["planks_oak"], 2140)
+        self.assertEqual(materials["stairs_stone_brick[south]"], 16)
         self.assertEqual(report["navigation"]["status"], "passed")
         self.assertEqual(len(report["navigation"]["openings"]), 2)
+        targets = report["navigation"]["routes"][0]["targets"]
+        self.assertEqual(
+            [(target["id"], target["kind"], target["reachable"], target["steps"]) for target in targets],
+            [
+                ("chapel", "module", True, 3),
+                ("gallery", "module", True, 36),
+                ("belltower", "module", True, 56),
+                ("gallery_stair", "staircase", True, 44),
+            ],
+        )
+        self.assertEqual(targets[-1]["path"][-1], [55, 9, 30])
 
     def test_cli_writes_report_and_returns_clean_error_codes(self) -> None:
         with tempfile.TemporaryDirectory() as td:

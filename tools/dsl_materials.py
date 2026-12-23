@@ -5,7 +5,7 @@ already exist in :mod:`palette`; this module narrows them further by purpose.
 """
 from __future__ import annotations
 
-from palette import BLOCKS
+from palette import BLOCKS, STAIRS
 
 
 # Opaque, full-cube vanilla blocks that are safe as ordinary building blocks.
@@ -30,12 +30,14 @@ CLOTH_MATERIALS = frozenset(
 PLANT_MATERIALS = frozenset(
     name for name, (block_id, _meta) in BLOCKS.items() if block_id in {18, 31, 37, 38, 39, 40, 161, 175}
 )
+STAIR_MATERIALS = frozenset(f"stairs_{wood}" for wood in STAIRS)
 FURNITURE_MATERIALS = frozenset(set(STRUCTURAL_MATERIALS) | {"bookshelf"})
 
 MATERIAL_CATEGORIES: dict[str, frozenset[str]] = {
     "structural": STRUCTURAL_MATERIALS,
     "glass": GLASS_MATERIALS,
     "light": LIGHT_MATERIALS,
+    "stair": STAIR_MATERIALS,
     "furniture": FURNITURE_MATERIALS,
     "cloth": CLOTH_MATERIALS,
     "plant": PLANT_MATERIALS,
@@ -53,6 +55,7 @@ ROLE_CATEGORIES: dict[str, str] = {
     "glass": "glass",
     "rose": "glass",
     "lamp": "light",
+    "stair": "stair",
     "furniture": "furniture",
     "bookshelf": "furniture",
     "cloth": "cloth",
@@ -63,6 +66,7 @@ CATEGORY_LABELS = {
     "structural": "结构/实心建筑块",
     "glass": "玻璃类",
     "light": "光源类",
+    "stair": "楼梯类",
     "furniture": "家具类",
     "cloth": "布料/软装类",
     "plant": "植物类",

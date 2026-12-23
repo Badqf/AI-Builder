@@ -38,7 +38,7 @@
 | 本地视觉模型 | `models/Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf` + mmproj，`tools/vision.py` | 现成的看图能力 |
 | 本地文本模型 | `models/Ornith-1.5-9B-Q5_K_M.gguf`，`tools/ask_model.py` 封装 | 写 DSL 的候选 |
 | 需求卡链路 | `tools/requirements.py` + 网页工坊 | 审美偏好可从需求卡透传 |
-| 72 项 DSL 测试 + 207 项全量回归（纯原版公开版） | `tools/test_blueprint_dsl.py` 等 | 改动核心文件时有安全网 |
+| 72 项 DSL 测试 + 248 项全量回归（纯原版公开版，2026-12-23） | `tools/test_blueprint_dsl.py` 等 | 改动核心文件时有安全网 |
 
 ### 1.2 报告里到底有什么（决定评分器能算什么）
 

@@ -13,6 +13,7 @@
     "max_paths": 4,
     "max_openings": 8,
     "max_routes": 4,
+    "max_staircases": 8,
     "max_non_air": 60000,
     "max_hall_width": 64,
     "max_hall_depth": 64,
@@ -28,7 +29,7 @@
       60
     ],
     "y_min": 0,
-    "non_air": 36232,
+    "non_air": 36352,
     "bounds": [
       0,
       0,
@@ -129,6 +130,11 @@
       "material": "leaves_oak",
       "display": "橡树树叶",
       "category": "plant"
+    },
+    "stair": {
+      "material": "stairs_stone_brick",
+      "display": "stairs_stone_brick",
+      "category": "stair"
     }
   },
   "modules": [
@@ -162,6 +168,173 @@
           47
         ]
       },
+      "staircases": [
+        {
+          "id": "gallery_stair",
+          "module": "chapel",
+          "facing": "south",
+          "at": [
+            55,
+            22
+          ],
+          "rise": 8,
+          "width": 2,
+          "landing": 3,
+          "material": "stairs_stone_brick",
+          "first_tread": [
+            55,
+            1,
+            22
+          ],
+          "stairs": [
+            [
+              55,
+              1,
+              22
+            ],
+            [
+              55,
+              2,
+              23
+            ],
+            [
+              55,
+              3,
+              24
+            ],
+            [
+              55,
+              4,
+              25
+            ],
+            [
+              55,
+              5,
+              26
+            ],
+            [
+              55,
+              6,
+              27
+            ],
+            [
+              55,
+              7,
+              28
+            ],
+            [
+              55,
+              8,
+              29
+            ],
+            [
+              56,
+              1,
+              22
+            ],
+            [
+              56,
+              2,
+              23
+            ],
+            [
+              56,
+              3,
+              24
+            ],
+            [
+              56,
+              4,
+              25
+            ],
+            [
+              56,
+              5,
+              26
+            ],
+            [
+              56,
+              6,
+              27
+            ],
+            [
+              56,
+              7,
+              28
+            ],
+            [
+              56,
+              8,
+              29
+            ]
+          ],
+          "landing_blocks": [
+            [
+              55,
+              8,
+              30
+            ],
+            [
+              55,
+              8,
+              31
+            ],
+            [
+              55,
+              8,
+              32
+            ],
+            [
+              56,
+              8,
+              30
+            ],
+            [
+              56,
+              8,
+              31
+            ],
+            [
+              56,
+              8,
+              32
+            ]
+          ],
+          "top_feet": [
+            [
+              55,
+              9,
+              30
+            ],
+            [
+              55,
+              9,
+              31
+            ],
+            [
+              55,
+              9,
+              32
+            ],
+            [
+              56,
+              9,
+              30
+            ],
+            [
+              56,
+              9,
+              31
+            ],
+            [
+              56,
+              9,
+              32
+            ]
+          ],
+          "block_count": 120
+        }
+      ],
       "decor": {
         "bookshelves_columns": 36,
         "tables": 0,
@@ -406,6 +579,7 @@
       "roof": "dome",
       "roof_axis": null,
       "top_y": 46,
+      "staircases": [],
       "ornaments": {
         "buttresses": 0,
         "buttresses_skipped": 0,
@@ -584,6 +758,7 @@
           47
         ]
       },
+      "staircases": [],
       "decor": {
         "bookshelves_columns": 0,
         "tables": 0,
@@ -734,14 +909,14 @@
       "count": 5256
     },
     {
+      "name": "planks_oak",
+      "display": "橡木木板",
+      "count": 2140
+    },
+    {
       "name": "grass",
       "display": "草方块",
       "count": 2134
-    },
-    {
-      "name": "planks_oak",
-      "display": "橡木木板",
-      "count": 2036
     },
     {
       "name": "glass_blue",
@@ -769,6 +944,11 @@
       "count": 30
     },
     {
+      "name": "stairs_stone_brick[south]",
+      "display": "石砖楼梯（朝南）",
+      "count": 16
+    },
+    {
       "name": "wool_red",
       "display": "wool_red",
       "count": 6
@@ -790,7 +970,7 @@
       "id": "minecraft-java-1.12.2-vanilla",
       "minecraft_version": "1.12.2",
       "scope": "vanilla",
-      "collision_model": "full_cube_blocks",
+      "collision_model": "full_cube_blocks_and_straight_stairs",
       "player_width": 0.6,
       "player_height": 1.8,
       "required_headroom": 2,
@@ -861,6 +1041,7 @@
         "targets": [
           {
             "id": "chapel",
+            "kind": "module",
             "reachable": true,
             "steps": 3,
             "path": [
@@ -888,6 +1069,7 @@
           },
           {
             "id": "gallery",
+            "kind": "module",
             "reachable": true,
             "steps": 36,
             "path": [
@@ -1080,6 +1262,7 @@
           },
           {
             "id": "belltower",
+            "kind": "module",
             "reachable": true,
             "steps": 56,
             "path": [
@@ -1367,6 +1550,239 @@
                 15,
                 1,
                 38
+              ]
+            ]
+          },
+          {
+            "id": "gallery_stair",
+            "kind": "staircase",
+            "reachable": true,
+            "steps": 44,
+            "path": [
+              [
+                47,
+                1,
+                50
+              ],
+              [
+                48,
+                1,
+                50
+              ],
+              [
+                49,
+                1,
+                50
+              ],
+              [
+                50,
+                1,
+                50
+              ],
+              [
+                50,
+                1,
+                49
+              ],
+              [
+                50,
+                1,
+                48
+              ],
+              [
+                50,
+                1,
+                47
+              ],
+              [
+                51,
+                1,
+                47
+              ],
+              [
+                52,
+                1,
+                47
+              ],
+              [
+                53,
+                1,
+                47
+              ],
+              [
+                54,
+                1,
+                47
+              ],
+              [
+                54,
+                1,
+                46
+              ],
+              [
+                54,
+                1,
+                45
+              ],
+              [
+                54,
+                1,
+                44
+              ],
+              [
+                54,
+                1,
+                43
+              ],
+              [
+                54,
+                1,
+                42
+              ],
+              [
+                54,
+                1,
+                41
+              ],
+              [
+                54,
+                1,
+                40
+              ],
+              [
+                54,
+                1,
+                39
+              ],
+              [
+                54,
+                1,
+                38
+              ],
+              [
+                54,
+                1,
+                37
+              ],
+              [
+                54,
+                1,
+                36
+              ],
+              [
+                54,
+                1,
+                35
+              ],
+              [
+                54,
+                1,
+                34
+              ],
+              [
+                54,
+                1,
+                33
+              ],
+              [
+                54,
+                1,
+                32
+              ],
+              [
+                54,
+                1,
+                31
+              ],
+              [
+                54,
+                1,
+                30
+              ],
+              [
+                54,
+                1,
+                29
+              ],
+              [
+                54,
+                1,
+                28
+              ],
+              [
+                54,
+                1,
+                27
+              ],
+              [
+                54,
+                1,
+                26
+              ],
+              [
+                54,
+                1,
+                25
+              ],
+              [
+                54,
+                1,
+                24
+              ],
+              [
+                54,
+                1,
+                23
+              ],
+              [
+                54,
+                1,
+                22
+              ],
+              [
+                55,
+                2,
+                22
+              ],
+              [
+                55,
+                3,
+                23
+              ],
+              [
+                55,
+                4,
+                24
+              ],
+              [
+                55,
+                5,
+                25
+              ],
+              [
+                55,
+                6,
+                26
+              ],
+              [
+                55,
+                7,
+                27
+              ],
+              [
+                55,
+                8,
+                28
+              ],
+              [
+                55,
+                9,
+                29
+              ],
+              [
+                55,
+                9,
+                30
               ]
             ]
           }

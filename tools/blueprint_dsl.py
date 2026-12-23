@@ -35,7 +35,6 @@ from dsl_core import (
 from dsl_materials import (
     CATEGORY_LABELS,
     MATERIAL_CATEGORIES,
-    MATERIAL_CATEGORIES,
     ROLE_CATEGORIES,
     material_category,
 )
@@ -44,6 +43,7 @@ from dsl_navigation import (
     EntrancePoint,
     ModuleAccess,
     OpeningGeometry,
+    StaircaseAccess,
     validate_navigation,
 )
 from dsl_parser import parse_script
@@ -363,6 +363,27 @@ class TapestrySpec:
 
 
 @dataclass
+class StaircaseSpec:
+    """A straight flight of vanilla bottom stairs with a solid top landing.
+
+    ``x``/``z`` are world coordinates of the lowest tread.  The flight rises
+    along ``facing`` by one block per tread; ``width`` extends to the right
+    of that travel direction (positive x for north/south travel, positive z
+    for east/west travel).
+    """
+
+    id: str
+    x: int
+    z: int
+    facing: str
+    rise: int
+    role: str
+    line: int
+    width: int = 1
+    landing: int = 3
+
+
+@dataclass
 class HallSpec:
     module: ModuleAST
     walls: WallSpec | None = None
@@ -376,6 +397,7 @@ class HallSpec:
     chandeliers: ChandelierSpec | None = None
     planters: list[PlanterSpec] = field(default_factory=list)
     tapestries: list[TapestrySpec] = field(default_factory=list)
+    staircases: list[StaircaseSpec] = field(default_factory=list)
     buttresses: list[ButtressSpec] = field(default_factory=list)
     stringcourses: list[StringcourseSpec] = field(default_factory=list)
     pilasters: list[PilasterSpec] = field(default_factory=list)
@@ -396,6 +418,7 @@ class TowerSpec:
     oculi: OculusSpec | None = None
     door: DoorSpec | None = None
     roof: RoofSpec | None = None
+    staircases: list[StaircaseSpec] = field(default_factory=list)
     buttresses: list[ButtressSpec] = field(default_factory=list)
     stringcourses: list[StringcourseSpec] = field(default_factory=list)
     pilasters: list[PilasterSpec] = field(default_factory=list)
@@ -1258,6 +1281,34 @@ def _validate_wall_relief(spec: HallSpec | TowerSpec, ctx: _Collector) -> None:
             ctx.note("DSL050", f"{module.kind} {module.id!r} 的壁柱高度 {ps.height} 超过墙高 {h}", ps.line)
 
 
+def _parse_staircase(cmd: Statement, ctx: _Collector) -> StaircaseSpec:
+    usage = (
+        "staircase <名称> at <x> <z> facing <north|south|east|west> rise <级数> "
+        "material <楼梯角色> [width <1..3>] [landing <1..8>]"
+    )
+    a = _Args(cmd, ctx)
+    stair_id = str(a.ident("楼梯名称").value)
+    if len(stair_id) > 32:
+        ctx.fail("DSL012", "楼梯名称最长 32 个字符", cmd.line, hint=usage)
+    a.keyword("at")
+    stair_x = a.integer("最低一级踏步的 x 坐标")
+    stair_z = a.integer("最低一级踏步的 z 坐标")
+    a.keyword("facing")
+    facing = _side(a.ident("上楼朝向"), ctx, cmd.line)
+    a.keyword("rise")
+    rise = a.range(a.integer("上升高度"), 1, 16, "rise")
+    a.keyword("material")
+    role = a.role("stair", "material")
+    width = 1
+    landing = 3
+    if a.accept("width"):
+        width = a.range(a.integer("楼梯宽度"), 1, 3, "width")
+    if a.accept("landing"):
+        landing = a.range(a.integer("上层平台长度"), 1, 8, "landing")
+    a.end()
+    return StaircaseSpec(stair_id, stair_x, stair_z, facing, rise, role, cmd.line, width, landing)
+
+
 def _parse_hall(module: ModuleAST, ctx: _Collector, budgets: DSLBudgets) -> HallSpec:
     spec = HallSpec(module)
     seen: set[str] = set()
@@ -1299,6 +1350,8 @@ def _parse_hall(module: ModuleAST, ctx: _Collector, budgets: DSLBudgets) -> Hall
                 spec.planters.append(_parse_planters(cmd, ctx))
             elif kw == "tapestries":
                 spec.tapestries.append(_parse_tapestries(cmd, ctx))
+            elif kw == "staircase":
+                spec.staircases.append(_parse_staircase(cmd, ctx))
             elif kw == "buttresses":
                 spec.buttresses.append(_parse_buttresses(cmd, ctx))
             elif kw == "stringcourse":
@@ -1309,7 +1362,7 @@ def _parse_hall(module: ModuleAST, ctx: _Collector, budgets: DSLBudgets) -> Hall
                 once(kw)
                 spec.gable_relief = _parse_gable_relief(cmd, ctx)
             else:
-                ctx.fail("DSL002", f"hall 内未知命令 {kw!r}", cmd.line, hint="可用：walls/windows/oculi/door/roof/buttresses/stringcourse/pilasters/gable/bookshelves/tables/benches/chandeliers/planters/tapestries")
+                ctx.fail("DSL002", f"hall 内未知命令 {kw!r}", cmd.line, hint="可用：walls/windows/oculi/door/roof/buttresses/stringcourse/pilasters/gable/bookshelves/tables/benches/chandeliers/planters/tapestries/staircase")
         except _Abort:
             continue
     if spec.walls is None:
@@ -1388,8 +1441,8 @@ def _parse_tower(module: ModuleAST, ctx: _Collector, budgets: DSLBudgets) -> Tow
     for cmd in module.commands:
         kw = cmd.keyword
         try:
-            if kw in ("walls", "windows", "oculi", "door", "roof", "buttresses", "stringcourse", "pilasters"):
-                if kw in ("windows", "buttresses", "stringcourse", "pilasters"):
+            if kw in ("walls", "windows", "oculi", "door", "roof", "buttresses", "stringcourse", "pilasters", "staircase"):
+                if kw in ("windows", "buttresses", "stringcourse", "pilasters", "staircase"):
                     pass
                 elif kw in seen:
                     ctx.fail("DSL011", f"{module.id!r} 中 {kw} 已经声明过，不能重复", cmd.line)
@@ -1408,10 +1461,12 @@ def _parse_tower(module: ModuleAST, ctx: _Collector, budgets: DSLBudgets) -> Tow
                     spec.buttresses.append(_parse_buttresses(cmd, ctx))
                 elif kw == "stringcourse":
                     spec.stringcourses.append(_parse_stringcourse(cmd, ctx))
+                elif kw == "staircase":
+                    spec.staircases.append(_parse_staircase(cmd, ctx))
                 else:
                     spec.pilasters.append(_parse_pilasters(cmd, ctx))
             else:
-                ctx.fail("DSL002", f"tower 内不支持命令 {kw!r}；塔楼只支持 walls/windows/oculi/door/roof/buttresses/stringcourse/pilasters", cmd.line, hint="室内陈设命令目前只属于 hall")
+                ctx.fail("DSL002", f"tower 内不支持命令 {kw!r}；塔楼只支持 walls/windows/oculi/door/roof/buttresses/stringcourse/pilasters/staircase", cmd.line, hint="其它室内陈设命令目前只属于 hall")
         except _Abort:
             continue
     if spec.walls is None:
@@ -2742,6 +2797,186 @@ def _specs_report(spec: HallSpec | TowerSpec) -> dict[str, Any]:
     return data
 
 
+_STAIR_METADATA = {"east": 0, "west": 1, "south": 2, "north": 3}
+_STAIR_AXES = {
+    "east": (1, 0, 0, 1),
+    "west": (-1, 0, 0, 1),
+    "south": (0, 1, 1, 0),
+    "north": (0, -1, 1, 0),
+}
+
+
+def _stair_top_feet(module: ModuleAST, stair: StaircaseSpec) -> tuple[tuple[int, int, int], ...]:
+    """Feet cells on the upper landing, ordered by width lane then depth."""
+    _x, base_y, _z = module.at
+    dx, dz, px, pz = _STAIR_AXES[stair.facing]
+    return tuple(
+        (
+            stair.x + dx * (stair.rise + depth) + px * lane,
+            base_y + stair.rise + 1,
+            stair.z + dz * (stair.rise + depth) + pz * lane,
+        )
+        for lane in range(stair.width)
+        for depth in range(stair.landing)
+    )
+
+
+def _add_staircases(
+    bp: Blueprint,
+    module: ModuleAST,
+    walls: WallSpec,
+    staircases: list[StaircaseSpec],
+    ctx: _Collector,
+    floor_packed: int,
+) -> tuple[set[tuple[int, int, int]], list[dict[str, Any]]]:
+    """Validate and place opt-in straight staircases inside one module.
+
+    Geometry is atomic: every cell is checked before the first write.  Each
+    lowest tread sits one block above the floor; each next tread is one block
+    higher.  A raised solid landing at the last block level gives access to
+    the vertical rise without requiring a full upper storey.
+    """
+    x, y, z = module.at
+    w, wall_h, d = module.size
+    t = walls.thickness
+    xa, xb = x + t, x + w - 1 - t
+    za, zb = z + t, z + d - 1 - t
+    top_in = y + wall_h
+
+    pending: set[tuple[int, int, int]] = set()
+    layouts: list[tuple[StaircaseSpec, dict[tuple[int, int, int], int], list[list[int]], list[list[int]], list[tuple[int, int, int]]]] = []
+    for stair in staircases:
+        dx, dz, px, pz = _STAIR_AXES[stair.facing]
+        stair_mat = ctx.resolved[stair.role].packed | _STAIR_METADATA[stair.facing]
+        placements: dict[tuple[int, int, int], int] = {}
+        stair_blocks: list[list[int]] = []
+        landing_blocks: list[list[int]] = []
+        air_checks: list[tuple[int, int, int]] = []
+        count = 0
+
+        def require_interior(cell: tuple[int, int, int], what: str) -> None:
+            cx, cy, cz = cell
+            if not (xa <= cx <= xb and za <= cz <= zb and y + 1 <= cy <= top_in):
+                ctx.fail(
+                    "DSL042",
+                    f"staircase {stair.id!r} 的{what} {cell} 越出 {module.id!r} 室内范围 "
+                    f"x={xa}..{xb}, z={za}..{zb}, y={y + 1}..{top_in}",
+                    stair.line,
+                    hint="at 是最低一级踏步的绝对世界坐标；把梯段、平台、支撑和头顶净空全部移入室内",
+                )
+
+        def require_cell(cell: tuple[int, int, int], kind: str, packed: int | None) -> None:
+            require_interior(cell, kind)
+            if cell in pending or cell in placements:
+                ctx.fail(
+                    "DSL042",
+                    f"staircase {stair.id!r} 的{kind} {cell} 与其它楼梯几何重叠",
+                    stair.line,
+                    hint="给多条楼梯之间留出互不相交的梯段和平台，或减少宽度/级数",
+                )
+            if bp.get(*cell) != 0:
+                ctx.fail(
+                    "DSL042",
+                    f"staircase {stair.id!r} 的{kind} {cell} 已被占用或不是空气",
+                    stair.line,
+                    hint="为楼梯留出从地面到顶层净空的连续空位；必要时避开室内原有装饰或调整 at/朝向",
+                )
+            if packed is not None:
+                placements[cell] = packed
+
+        for lane in range(stair.width):
+            approach = (stair.x - dx + px * lane, y + 1, stair.z - dz + pz * lane)
+            if approach in pending:
+                ctx.fail("DSL042", f"staircase {stair.id!r} 的落脚位置 {approach} 与其它楼梯重叠", stair.line)
+            require_cell(approach, "落脚位置", None)
+            air_checks.append(approach)
+            air_checks.append((approach[0], approach[1] + 1, approach[2]))
+            # A one-block step up also needs the player's jump headroom clear.
+            air_checks.append((approach[0], approach[1] + 2, approach[2]))
+            # A supported ground-level approach is required for every lane.
+            support = (approach[0], y, approach[2])
+            if bp.get(*support) == 0:
+                ctx.fail("DSL042", f"staircase {stair.id!r} 的落脚位置 {approach} 下方没有地面支撑", stair.line)
+
+            for step in range(stair.rise):
+                cx = stair.x + dx * step + px * lane
+                cz = stair.z + dz * step + pz * lane
+                block_y = y + 1 + step
+                tread = (cx, block_y, cz)
+                require_cell(tread, "踏步", stair_mat)
+                stair_blocks.append([cx, block_y, cz])
+                count += 1
+                # Solid support under every riser, all the way to the floor.
+                for sy in range(y + 1, block_y):
+                    cell = (cx, sy, cz)
+                    require_cell(cell, "支撑", floor_packed)
+                # Standing on a straight bottom stair uses its high half at
+                # block_y + 1; leave the player's feet and head air above it.
+                for hy in range(block_y + 1, y + stair.rise + 3):
+                    air_checks.append((cx, hy, cz))
+
+            for depth in range(stair.landing):
+                cx = stair.x + dx * (stair.rise + depth) + px * lane
+                cz = stair.z + dz * (stair.rise + depth) + pz * lane
+                block_y = y + stair.rise
+                cell = (cx, block_y, cz)
+                require_cell(cell, "平台", floor_packed)
+                landing_blocks.append([cx, block_y, cz])
+                count += 1
+                for sy in range(y + 1, block_y):
+                    require_cell((cx, sy, cz), "平台支撑", floor_packed)
+                for hy in range(block_y + 1, y + stair.rise + 3):
+                    air_checks.append((cx, hy, cz))
+
+        for cell in air_checks:
+            if cell in pending or cell in placements:
+                ctx.fail(
+                    "DSL042",
+                    f"staircase {stair.id!r} 的净空 {cell} 被其它楼梯的实体占用",
+                    stair.line,
+                    hint="楼梯间需要从落脚点到平台上方连续留空；增大梯段间距或降低 rise",
+                )
+            require_interior(cell, "净空")
+            if bp.get(*cell) != 0:
+                ctx.fail(
+                    "DSL042",
+                    f"staircase {stair.id!r} 需要净空 {cell} 但该位置不是空气",
+                    stair.line,
+                    hint="楼梯脚、每级踏面与上层平台上方都需要连续空气；避开吊灯/既有实体并保证 rise+2 不超过室内高度",
+                )
+        # Reserve both the solid stair and its approach/headroom, so another
+        # staircase cannot occupy air this staircase needs to be climbable.
+        pending.update(placements)
+        pending.update(air_checks)
+        layouts.append((stair, placements, stair_blocks, landing_blocks, air_checks))
+
+    reports: list[dict[str, Any]] = []
+    reserved: set[tuple[int, int, int]] = set()
+    for stair, placements, stair_blocks, landing_blocks, air_checks in layouts:
+        for cell, packed in placements.items():
+            bp.set(*cell, packed)
+        reserved.update(placements)
+        reserved.update(air_checks)
+        reports.append(
+            {
+                "id": stair.id,
+                "module": module.id,
+                "facing": stair.facing,
+                "at": [stair.x, stair.z],
+                "rise": stair.rise,
+                "width": stair.width,
+                "landing": stair.landing,
+                "material": ctx.resolved[stair.role].material,
+                "first_tread": stair_blocks[0],
+                "stairs": stair_blocks,
+                "landing_blocks": landing_blocks,
+                "top_feet": [list(cell) for cell in _stair_top_feet(module, stair)],
+                "block_count": len(placements),
+            }
+        )
+    return reserved, reports
+
+
 def _compile_hall(bp: Blueprint, spec: HallSpec, ctx: _Collector) -> dict[str, Any]:
     m = spec.module
     assert spec.walls is not None and spec.roof is not None
@@ -2800,6 +3035,13 @@ def _compile_hall(bp: Blueprint, spec: HallSpec, ctx: _Collector) -> dict[str, A
 
     def side_length(side: str) -> int:
         return (zb - za + 1) if side in ("east", "west") else (xb - xa + 1)
+
+    # Explicit stairs claim their voxels before furniture is arranged, so all
+    # later interior placements stay clear instead of overwriting treads.
+    stair_cells, staircase_reports = _add_staircases(
+        bp, m, spec.walls, spec.staircases, ctx, floor_mat
+    )
+    occupied.update(stair_cells)
 
     # Boundary decorations first.
     shelf_columns = 0
@@ -2903,6 +3145,7 @@ def _compile_hall(bp: Blueprint, spec: HallSpec, ctx: _Collector) -> dict[str, A
         "roof_axis": spec.roof.axis or (("z" if d >= w else "x") if spec.roof.kind == "gable" else None),
         "top_y": top_y,
         "interior": {"x": [xa, xb], "y": [y + 1, top_in], "z": [za, zb]},
+        "staircases": staircase_reports,
         "decor": {
             "bookshelves_columns": shelf_columns,
             "tables": spec.tables.count if spec.tables is not None else 0,
@@ -2969,6 +3212,7 @@ def _compile_tower(bp: Blueprint, spec: TowerSpec, ctx: _Collector) -> dict[str,
     _carve_oculi(bp, m, spec.oculi, t, ctx)
     _carve_door(bp, m, spec.door, t, ctx)
     top_y = _compile_roof(bp, m, spec.roof, ctx, wall_mat)
+    _, staircase_reports = _add_staircases(bp, m, spec.walls, spec.staircases, ctx, floor_mat)
     return {
         "id": m.id,
         "kind": "tower",
@@ -2977,6 +3221,7 @@ def _compile_tower(bp: Blueprint, spec: TowerSpec, ctx: _Collector) -> dict[str,
         "roof": spec.roof.kind,
         "roof_axis": None,
         "top_y": top_y,
+        "staircases": staircase_reports,
         "ornaments": {
             "buttresses": buttress_count,
             "buttresses_skipped": buttresses_skipped,
@@ -3114,14 +3359,32 @@ def _resolve_openings(
 
 def _validate_routes(ast: ScriptAST, specs: list[ModuleSpec], ctx: _Collector) -> None:
     module_ids = {spec.module.id for spec in specs}
-    for route in ast.routes:
-        for target in route.targets:
-            if target not in module_ids:
+    stair_ids: set[str] = set()
+    for spec in specs:
+        for stair in spec.staircases:
+            if stair.id in module_ids:
                 ctx.fail(
                     "DSL041",
-                    f"route {route.id!r} 的目标模块 {target!r} 不存在",
+                    f"staircase {stair.id!r} 与已声明模块同名，route 目标会产生歧义",
+                    stair.line,
+                    hint="给楼梯换一个不与任何模块或其它楼梯重名的名称",
+                )
+            if stair.id in stair_ids:
+                ctx.fail(
+                    "DSL041",
+                    f"staircase 名称 {stair.id!r} 重复；每条楼梯必须有唯一名称",
+                    stair.line,
+                    hint="给每条 staircase 换一个唯一名称，route 通过该名称指向它的上层平台",
+                )
+            stair_ids.add(stair.id)
+    for route in ast.routes:
+        for target in route.targets:
+            if target not in module_ids and target not in stair_ids:
+                ctx.fail(
+                    "DSL041",
+                    f"route {route.id!r} 的目标 {target!r} 既不是已声明模块，也不是 staircase 名称",
                     route.line,
-                    hint="route 的目标必须是已声明的 hall 或 tower 模块名",
+                    hint="route 的目标必须是已声明的 hall/tower 模块名，或某条 staircase 的名称（验证可达其上层平台）",
                 )
 
 
@@ -3214,6 +3477,17 @@ def compile_script(source: str, budgets: DSLBudgets | None = None) -> CompileRes
         raise DSLCompileError(ctx.diags)
     if not specs or any(s.top_y == 0 for s in specs):
         raise DSLCompileError([Diagnostic("DSL010", "没有可编译的模块；请检查模块声明和必需命令")])
+    staircase_count = sum(len(spec.staircases) for spec in specs)
+    if staircase_count > budgets.max_staircases:
+        raise DSLCompileError(
+            [
+                Diagnostic(
+                    "DSL060",
+                    f"楼梯总数 {staircase_count} 超过当前档位预算 {budgets.max_staircases}",
+                    hint="减少楼梯数量，或等待后续更大预算档",
+                )
+            ]
+        )
     max_top = max(s.top_y for s in specs)
     bp = Blueprint(ast.site.width, max_top + 1, ast.site.depth, y_min=0)
     module_reports: list[dict[str, Any]] = []
@@ -3240,6 +3514,15 @@ def compile_script(source: str, budgets: DSLBudgets | None = None) -> CompileRes
         for opening in opening_geoms:
             trim_packed = ctx.packed(opening.trim_role) if opening.trim_role is not None else None
             cleared_by_opening[opening.id] = _carve_opening(bp, opening, trim_packed)
+        stair_accesses = [
+            StaircaseAccess(
+                id=stair.id,
+                module=spec.module.id,
+                top=_stair_top_feet(spec.module, stair),
+            )
+            for spec in specs
+            for stair in spec.staircases
+        ]
         navigation_report, nav_diags = validate_navigation(
             bp,
             JAVA_1_12_2,
@@ -3247,6 +3530,7 @@ def compile_script(source: str, budgets: DSLBudgets | None = None) -> CompileRes
             opening_geoms,
             ast.routes,
             _find_entrance(specs),
+            staircases=stair_accesses,
         )
     except _Abort:
         pass

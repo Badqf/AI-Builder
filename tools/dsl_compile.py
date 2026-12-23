@@ -90,6 +90,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"蓝图尺寸：{size[0]} × {size[1]} × {size[2]}，非空方块 {report['blueprint']['non_air']:,} 个")
         for mod in report["modules"]:
             print(f"  模块 {mod['id']} ({mod['kind']}, {mod['roof']}) at {mod['at']} size {mod['size']}，顶部 y={mod['top_y']}")
+            for stair in mod.get("staircases", []):
+                print(
+                    f"    楼梯 {stair['id']}：at {stair['at']} 朝 {stair['facing']}，"
+                    f"rise {stair['rise']}、宽 {stair['width']}、平台 {stair['landing']} 格，"
+                    f"共 {stair['block_count']} 方块，上层落脚 {stair['top_feet']}"
+                )
         print(f"使用材料 {len(report['materials'])} 种：" + "、".join(f"{m['display']}×{m['count']}" for m in report["materials"][:8]))
         navigation = report["navigation"]
         if navigation["status"] == "passed":
@@ -102,7 +108,9 @@ def main(argv: list[str] | None = None) -> int:
             entrance = navigation["entrance"]
             for route in navigation["routes"]:
                 reached = "、".join(
-                    f"{target['id']}（{target['steps']} 步）" for target in route["targets"] if target["reachable"]
+                    f"{target['id']}（{'上层平台，' if target.get('kind') == 'staircase' else ''}{target['steps']} 步）"
+                    for target in route["targets"]
+                    if target["reachable"]
                 )
                 print(f"  可达性 {route['id']}：从 {entrance['module']}.{entrance['side']} 门外出发 → {reached}")
         if args.preview:

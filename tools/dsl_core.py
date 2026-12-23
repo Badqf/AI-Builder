@@ -65,6 +65,7 @@ class DSLBudgets:
     max_paths: int = 4
     max_openings: int = 8
     max_routes: int = 4
+    max_staircases: int = 8
     max_non_air: int = 60_000
     max_hall_width: int = 64
     max_hall_depth: int = 64
