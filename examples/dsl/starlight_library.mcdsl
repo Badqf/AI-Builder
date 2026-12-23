@@ -1,0 +1,59 @@
+# 星港双塔图书馆 —— 象牙石墙、深板岩线脚、金饰与铜绿屋面的星辉宫殿式图书馆
+# 演示升级后的装饰原语：檐口、隅石、扶壁、带棂尖拱窗、玫瑰窗、穹顶金肋与出檐。
+script "星港双塔图书馆" version 1
+
+palette {
+    ground = grass
+    path = polished_andesite
+    wall = calcite
+    trim = deepslate_bricks
+    accent = gold_block
+    floor = cherry_planks
+    roof = oxidized_copper
+    glass = glass_cyan
+    rose = glass_red
+    lamp = sea_lantern
+    furniture = cherry_planks
+    bookshelf = bookshelf
+    cloth = wool_red
+    plant = leaves_oak
+}
+
+site 88 x 72 {
+    ground = ground
+    path from (43, 0, 71) to (43, 0, 54) width 7 material path
+}
+
+# 主阅览厅：高耸铜绿人字顶 + 金色玫瑰窗 + 五对尖拱长窗与深色石扶壁
+module hall main at (22, 0, 14) size (44, 16, 40) {
+    walls material wall thickness 2 plinth trim plinth_height 3 cornice trim cornice_height 2 quoins trim
+    windows along north east west every 8 width 3 height 8 material glass trim trim mullions arch
+    door south center width 7 height 12 material trim arch
+    roof gable material roof height 23 ridge accent axis z eaves 1 rose rose
+    buttresses along east west every 8 offset 7 material trim width 1 height 14 cap accent
+    buttresses along north every 8 offset 1 material trim width 1 height 14 cap accent
+
+    bookshelves along west height 5 material bookshelf
+    tables count 4 material furniture
+    chandeliers count 4 material lamp
+    planters along east count 4 material plant
+    tapestries along north count 3 material cloth
+}
+
+# 西塔：象牙石塔身、三层尖拱长窗、深石扶壁金冠与带金肋的铜绿穹顶
+module tower west at (3, 0, 26) size (16, 32, 16) {
+    walls material wall thickness 2 plinth trim plinth_height 3 cornice trim cornice_height 2 quoins trim
+    windows along north east west every 10 width 3 height 6 material glass tiers 3 tier_spacing 8 trim trim mullions arch
+    door south center width 5 height 9 material trim arch
+    roof dome material roof height 10 finial accent ribs accent eaves 1
+    buttresses along north east west every 9 offset 3 material trim width 1 height 24 cap accent
+}
+
+# 东塔：与西塔镜像对称
+module tower east at (69, 0, 26) size (16, 32, 16) {
+    walls material wall thickness 2 plinth trim plinth_height 3 cornice trim cornice_height 2 quoins trim
+    windows along north east west every 10 width 3 height 6 material glass tiers 3 tier_spacing 8 trim trim mullions arch
+    door south center width 5 height 9 material trim arch
+    roof dome material roof height 10 finial accent ribs accent eaves 1
+    buttresses along north east west every 9 offset 3 material trim width 1 height 24 cap accent
+}

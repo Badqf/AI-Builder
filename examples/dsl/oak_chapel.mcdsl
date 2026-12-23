@@ -1,0 +1,39 @@
+# 白橡小礼堂 —— 暖砂岩、深橡木屋面和金色玫瑰窗的哥特式小教堂
+# 演示厚墙、山墙、出檐、玫瑰窗、尖拱窗棂、拱门、隅石、檐口、扶壁与室内陈设。
+script "白橡小礼堂" version 1
+
+palette {
+    ground = grass
+    path = stone
+    wall = smooth_sandstone
+    trim = stone_bricks
+    accent = gold_block
+    floor = planks_oak
+    roof = planks_dark_oak
+    glass = glass_blue
+    rose = glass_red
+    lamp = glowstone
+    furniture = planks_dark_oak
+    bookshelf = bookshelf
+    cloth = wool_red
+    plant = leaves_oak
+}
+
+site 40 x 54 {
+    ground = ground
+    path from (20, 0, 53) to (20, 0, 46) width 3 material path
+}
+
+module hall chapel at (5, 0, 6) size (32, 12, 40) {
+    walls material wall thickness 2 plinth trim plinth_height 3 cornice trim cornice_height 2 quoins trim
+    windows along north east west every 9 width 3 height 6 material glass trim trim mullions arch
+    door south center width 7 height 11 material trim arch
+    roof gable material roof height 17 ridge accent axis z eaves 1 rose rose
+    buttresses along west east north every 9 offset 10 material trim width 1 height 10 cap accent
+
+    bookshelves along east height 4 material bookshelf
+    benches rows 4 length 11 material furniture
+    chandeliers count 3 material lamp
+    planters along west count 3 material plant
+    tapestries along north count 2 material cloth
+}

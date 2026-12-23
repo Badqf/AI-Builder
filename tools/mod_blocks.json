@@ -1,0 +1,4530 @@
+{
+ "modid": "teamytzbuildingblocks",
+ "mod_name": "异天庄的建筑方块",
+ "version": "0.2.4",
+ "mc": "1.12.2",
+ "blocks": [
+  {
+   "name": "bamboo_block",
+   "registry": "teamytzbuildingblocks:bamboo_block",
+   "numeric_id": 253,
+   "kind": "column",
+   "zh": "竹块",
+   "en": "Bamboo Block",
+   "texture": "bamboo_block",
+   "rgb": [
+    127,
+    144,
+    58
+   ]
+  },
+  {
+   "name": "bamboo_mosaic",
+   "registry": "teamytzbuildingblocks:bamboo_mosaic",
+   "numeric_id": 254,
+   "kind": "block",
+   "zh": "竹马赛克",
+   "en": "Bamboo Mosaic",
+   "texture": "bamboo_mosaic",
+   "rgb": [
+    190,
+    170,
+    78
+   ]
+  },
+  {
+   "name": "bamboo_planks",
+   "registry": "teamytzbuildingblocks:bamboo_planks",
+   "numeric_id": 256,
+   "kind": "block",
+   "zh": "竹木板",
+   "en": "Bamboo Planks",
+   "texture": "bamboo_planks",
+   "rgb": [
+    193,
+    173,
+    80
+   ]
+  },
+  {
+   "name": "basalt",
+   "registry": "teamytzbuildingblocks:basalt",
+   "numeric_id": 288,
+   "kind": "column",
+   "zh": "玄武岩",
+   "en": "Basalt",
+   "texture": "basalt_side",
+   "rgb": [
+    73,
+    73,
+    78
+   ]
+  },
+  {
+   "name": "blackstone",
+   "registry": "teamytzbuildingblocks:blackstone",
+   "numeric_id": 291,
+   "kind": "block",
+   "zh": "黑石",
+   "en": "Blackstone",
+   "texture": "blackstone",
+   "rgb": [
+    42,
+    36,
+    41
+   ]
+  },
+  {
+   "name": "calcite",
+   "registry": "teamytzbuildingblocks:calcite",
+   "numeric_id": 297,
+   "kind": "block",
+   "zh": "方解石",
+   "en": "Calcite",
+   "texture": "calcite",
+   "rgb": [
+    223,
+    224,
+    221
+   ]
+  },
+  {
+   "name": "cherry_log",
+   "registry": "teamytzbuildingblocks:cherry_log",
+   "numeric_id": 258,
+   "kind": "column",
+   "zh": "樱花木原木",
+   "en": "Cherry Log",
+   "texture": "cherry_log",
+   "rgb": [
+    55,
+    33,
+    44
+   ]
+  },
+  {
+   "name": "cherry_planks",
+   "registry": "teamytzbuildingblocks:cherry_planks",
+   "numeric_id": 259,
+   "kind": "block",
+   "zh": "樱花木木板",
+   "en": "Cherry Planks",
+   "texture": "cherry_planks",
+   "rgb": [
+    227,
+    179,
+    173
+   ]
+  },
+  {
+   "name": "cherry_wood",
+   "registry": "teamytzbuildingblocks:cherry_wood",
+   "numeric_id": 260,
+   "kind": "column",
+   "zh": "樱花木树皮块",
+   "en": "Cherry Wood",
+   "texture": "cherry_log",
+   "rgb": [
+    55,
+    33,
+    44
+   ]
+  },
+  {
+   "name": "chiseled_cinnabar",
+   "registry": "teamytzbuildingblocks:chiseled_cinnabar",
+   "numeric_id": 336,
+   "kind": "block",
+   "zh": "雕纹朱砂块",
+   "en": "Chiseled Cinnabar",
+   "texture": "chiseled_cinnabar",
+   "rgb": [
+    147,
+    55,
+    55
+   ]
+  },
+  {
+   "name": "chiseled_copper",
+   "registry": "teamytzbuildingblocks:chiseled_copper",
+   "numeric_id": 324,
+   "kind": "block",
+   "zh": "雕纹铜块",
+   "en": "Chiseled Copper",
+   "texture": "chiseled_copper",
+   "rgb": [
+    184,
+    101,
+    74
+   ]
+  },
+  {
+   "name": "chiseled_deepslate",
+   "registry": "teamytzbuildingblocks:chiseled_deepslate",
+   "numeric_id": 298,
+   "kind": "block",
+   "zh": "雕纹深板岩",
+   "en": "Chiseled Deepslate",
+   "texture": "chiseled_deepslate",
+   "rgb": [
+    54,
+    54,
+    55
+   ]
+  },
+  {
+   "name": "chiseled_nether_bricks",
+   "registry": "teamytzbuildingblocks:chiseled_nether_bricks",
+   "numeric_id": 310,
+   "kind": "block",
+   "zh": "雕纹下界砖",
+   "en": "Chiseled Nether Bricks",
+   "texture": "chiseled_nether_bricks",
+   "rgb": [
+    46,
+    23,
+    27
+   ]
+  },
+  {
+   "name": "chiseled_polished_blackstone",
+   "registry": "teamytzbuildingblocks:chiseled_polished_blackstone",
+   "numeric_id": 292,
+   "kind": "block",
+   "zh": "雕纹磨制黑石",
+   "en": "Chiseled Polished Blackstone",
+   "texture": "chiseled_polished_blackstone",
+   "rgb": [
+    54,
+    49,
+    57
+   ]
+  },
+  {
+   "name": "chiseled_resin_bricks",
+   "registry": "teamytzbuildingblocks:chiseled_resin_bricks",
+   "numeric_id": 314,
+   "kind": "block",
+   "zh": "雕纹树脂砖",
+   "en": "Chiseled Resin Bricks",
+   "texture": "chiseled_resin_bricks",
+   "rgb": [
+    201,
+    84,
+    25
+   ]
+  },
+  {
+   "name": "chiseled_sulfur",
+   "registry": "teamytzbuildingblocks:chiseled_sulfur",
+   "numeric_id": 340,
+   "kind": "block",
+   "zh": "雕纹硫磺块",
+   "en": "Chiseled Sulfur",
+   "texture": "chiseled_sulfur",
+   "rgb": [
+    187,
+    170,
+    91
+   ]
+  },
+  {
+   "name": "chiseled_tuff",
+   "registry": "teamytzbuildingblocks:chiseled_tuff",
+   "numeric_id": 319,
+   "kind": "block",
+   "zh": "雕纹凝灰岩",
+   "en": "Chiseled Tuff",
+   "texture": "chiseled_tuff",
+   "rgb": [
+    89,
+    94,
+    87
+   ]
+  },
+  {
+   "name": "chiseled_tuff_bricks",
+   "registry": "teamytzbuildingblocks:chiseled_tuff_bricks",
+   "numeric_id": 320,
+   "kind": "block",
+   "zh": "雕纹凝灰岩砖",
+   "en": "Chiseled Tuff Bricks",
+   "texture": "chiseled_tuff_bricks",
+   "rgb": [
+    99,
+    103,
+    96
+   ]
+  },
+  {
+   "name": "cinnabar",
+   "registry": "teamytzbuildingblocks:cinnabar",
+   "numeric_id": 337,
+   "kind": "block",
+   "zh": "朱砂块",
+   "en": "Block of Cinnabar",
+   "texture": "cinnabar",
+   "rgb": [
+    152,
+    83,
+    78
+   ]
+  },
+  {
+   "name": "cinnabar_bricks",
+   "registry": "teamytzbuildingblocks:cinnabar_bricks",
+   "numeric_id": 338,
+   "kind": "block",
+   "zh": "朱砂砖",
+   "en": "Cinnabar Bricks",
+   "texture": "cinnabar_bricks",
+   "rgb": [
+    148,
+    56,
+    54
+   ]
+  },
+  {
+   "name": "cobbled_deepslate",
+   "registry": "teamytzbuildingblocks:cobbled_deepslate",
+   "numeric_id": 299,
+   "kind": "block",
+   "zh": "深板岩圆石",
+   "en": "Cobbled Deepslate",
+   "texture": "cobbled_deepslate",
+   "rgb": [
+    77,
+    77,
+    81
+   ]
+  },
+  {
+   "name": "copper_block",
+   "registry": "teamytzbuildingblocks:copper_block",
+   "numeric_id": 325,
+   "kind": "block",
+   "zh": "铜块",
+   "en": "Copper",
+   "texture": "copper_block",
+   "rgb": [
+    192,
+    108,
+    80
+   ]
+  },
+  {
+   "name": "cracked_deepslate_bricks",
+   "registry": "teamytzbuildingblocks:cracked_deepslate_bricks",
+   "numeric_id": 300,
+   "kind": "block",
+   "zh": "裂纹深板岩砖",
+   "en": "Cracked Deepslate Bricks",
+   "texture": "cracked_deepslate_bricks",
+   "rgb": [
+    65,
+    65,
+    65
+   ]
+  },
+  {
+   "name": "cracked_deepslate_tiles",
+   "registry": "teamytzbuildingblocks:cracked_deepslate_tiles",
+   "numeric_id": 301,
+   "kind": "block",
+   "zh": "裂纹深板岩瓦",
+   "en": "Cracked Deepslate Tiles",
+   "texture": "cracked_deepslate_tiles",
+   "rgb": [
+    53,
+    53,
+    53
+   ]
+  },
+  {
+   "name": "cracked_nether_bricks",
+   "registry": "teamytzbuildingblocks:cracked_nether_bricks",
+   "numeric_id": 311,
+   "kind": "block",
+   "zh": "裂纹下界砖",
+   "en": "Cracked Nether Bricks",
+   "texture": "cracked_nether_bricks",
+   "rgb": [
+    40,
+    20,
+    24
+   ]
+  },
+  {
+   "name": "cracked_polished_blackstone_bricks",
+   "registry": "teamytzbuildingblocks:cracked_polished_blackstone_bricks",
+   "numeric_id": 293,
+   "kind": "block",
+   "zh": "裂纹磨制黑石砖",
+   "en": "Cracked Polished Blackstone Bricks",
+   "texture": "cracked_polished_blackstone_bricks",
+   "rgb": [
+    44,
+    38,
+    44
+   ]
+  },
+  {
+   "name": "crimson_hyphae",
+   "registry": "teamytzbuildingblocks:crimson_hyphae",
+   "numeric_id": 263,
+   "kind": "column",
+   "zh": "绯红菌木菌核",
+   "en": "Crimson Hyphae",
+   "texture": "crimson_stem",
+   "rgb": [
+    93,
+    26,
+    30
+   ]
+  },
+  {
+   "name": "crimson_planks",
+   "registry": "teamytzbuildingblocks:crimson_planks",
+   "numeric_id": 264,
+   "kind": "block",
+   "zh": "绯红菌木木板",
+   "en": "Crimson Planks",
+   "texture": "crimson_planks",
+   "rgb": [
+    101,
+    49,
+    71
+   ]
+  },
+  {
+   "name": "crimson_stem",
+   "registry": "teamytzbuildingblocks:crimson_stem",
+   "numeric_id": 265,
+   "kind": "column",
+   "zh": "绯红菌木菌柄",
+   "en": "Crimson Stem",
+   "texture": "crimson_stem",
+   "rgb": [
+    93,
+    26,
+    30
+   ]
+  },
+  {
+   "name": "cut_copper",
+   "registry": "teamytzbuildingblocks:cut_copper",
+   "numeric_id": 326,
+   "kind": "block",
+   "zh": "切制铜块",
+   "en": "Cut Copper",
+   "texture": "cut_copper",
+   "rgb": [
+    191,
+    107,
+    81
+   ]
+  },
+  {
+   "name": "cut_red_sandstone",
+   "registry": "teamytzbuildingblocks:cut_red_sandstone",
+   "numeric_id": 316,
+   "kind": "block",
+   "zh": "切制红砂岩",
+   "en": "Cut Red Sandstone",
+   "texture": "cut_red_sandstone",
+   "rgb": [
+    189,
+    102,
+    32
+   ]
+  },
+  {
+   "name": "cut_sandstone",
+   "registry": "teamytzbuildingblocks:cut_sandstone",
+   "numeric_id": 317,
+   "kind": "block",
+   "zh": "切制砂岩",
+   "en": "Cut Sandstone",
+   "texture": "cut_sandstone",
+   "rgb": [
+    218,
+    206,
+    160
+   ]
+  },
+  {
+   "name": "deepslate",
+   "registry": "teamytzbuildingblocks:deepslate",
+   "numeric_id": 302,
+   "kind": "column",
+   "zh": "深板岩",
+   "en": "Deepslate",
+   "texture": "deepslate",
+   "rgb": [
+    80,
+    80,
+    83
+   ]
+  },
+  {
+   "name": "deepslate_bricks",
+   "registry": "teamytzbuildingblocks:deepslate_bricks",
+   "numeric_id": 303,
+   "kind": "block",
+   "zh": "深板岩砖",
+   "en": "Deepslate Bricks",
+   "texture": "deepslate_bricks",
+   "rgb": [
+    71,
+    71,
+    71
+   ]
+  },
+  {
+   "name": "deepslate_tiles",
+   "registry": "teamytzbuildingblocks:deepslate_tiles",
+   "numeric_id": 304,
+   "kind": "block",
+   "zh": "深板岩瓦",
+   "en": "Deepslate Tiles",
+   "texture": "deepslate_tiles",
+   "rgb": [
+    55,
+    55,
+    55
+   ]
+  },
+  {
+   "name": "dripstone_block",
+   "registry": "teamytzbuildingblocks:dripstone_block",
+   "numeric_id": 307,
+   "kind": "block",
+   "zh": "滴水石块",
+   "en": "Dripstone Block",
+   "texture": "dripstone_block",
+   "rgb": [
+    134,
+    108,
+    93
+   ]
+  },
+  {
+   "name": "exposed_chiseled_copper",
+   "registry": "teamytzbuildingblocks:exposed_chiseled_copper",
+   "numeric_id": 327,
+   "kind": "block",
+   "zh": "雕纹斑驳的铜块",
+   "en": "Chiseled Exposed Copper",
+   "texture": "exposed_chiseled_copper",
+   "rgb": [
+    155,
+    119,
+    101
+   ]
+  },
+  {
+   "name": "exposed_copper",
+   "registry": "teamytzbuildingblocks:exposed_copper",
+   "numeric_id": 328,
+   "kind": "block",
+   "zh": "斑驳的铜块",
+   "en": "Exposed Copper",
+   "texture": "exposed_copper",
+   "rgb": [
+    161,
+    126,
+    104
+   ]
+  },
+  {
+   "name": "exposed_cut_copper",
+   "registry": "teamytzbuildingblocks:exposed_cut_copper",
+   "numeric_id": 329,
+   "kind": "block",
+   "zh": "切制斑驳的铜块",
+   "en": "Cut Exposed Copper",
+   "texture": "exposed_cut_copper",
+   "rgb": [
+    155,
+    122,
+    101
+   ]
+  },
+  {
+   "name": "gilded_blackstone",
+   "registry": "teamytzbuildingblocks:gilded_blackstone",
+   "numeric_id": 294,
+   "kind": "block",
+   "zh": "镶金黑石",
+   "en": "Gilded Blackstone",
+   "texture": "gilded_blackstone",
+   "rgb": [
+    56,
+    43,
+    38
+   ]
+  },
+  {
+   "name": "mangrove_log",
+   "registry": "teamytzbuildingblocks:mangrove_log",
+   "numeric_id": 268,
+   "kind": "column",
+   "zh": "红树木原木",
+   "en": "Mangrove Log",
+   "texture": "mangrove_log",
+   "rgb": [
+    84,
+    67,
+    41
+   ]
+  },
+  {
+   "name": "mangrove_planks",
+   "registry": "teamytzbuildingblocks:mangrove_planks",
+   "numeric_id": 269,
+   "kind": "block",
+   "zh": "红树木木板",
+   "en": "Mangrove Planks",
+   "texture": "mangrove_planks",
+   "rgb": [
+    118,
+    54,
+    49
+   ]
+  },
+  {
+   "name": "mangrove_wood",
+   "registry": "teamytzbuildingblocks:mangrove_wood",
+   "numeric_id": 270,
+   "kind": "column",
+   "zh": "红树木树皮块",
+   "en": "Mangrove Wood",
+   "texture": "mangrove_log",
+   "rgb": [
+    84,
+    67,
+    41
+   ]
+  },
+  {
+   "name": "mud_bricks",
+   "registry": "teamytzbuildingblocks:mud_bricks",
+   "numeric_id": 308,
+   "kind": "block",
+   "zh": "泥砖",
+   "en": "Mud Bricks",
+   "texture": "mud_bricks",
+   "rgb": [
+    137,
+    104,
+    79
+   ]
+  },
+  {
+   "name": "oxidized_chiseled_copper",
+   "registry": "teamytzbuildingblocks:oxidized_chiseled_copper",
+   "numeric_id": 330,
+   "kind": "block",
+   "zh": "雕纹氧化的铜块",
+   "en": "Chiseled Oxidized Copper",
+   "texture": "oxidized_chiseled_copper",
+   "rgb": [
+    84,
+    162,
+    132
+   ]
+  },
+  {
+   "name": "oxidized_copper",
+   "registry": "teamytzbuildingblocks:oxidized_copper",
+   "numeric_id": 331,
+   "kind": "block",
+   "zh": "氧化的铜块",
+   "en": "Oxidized Copper",
+   "texture": "oxidized_copper",
+   "rgb": [
+    82,
+    163,
+    133
+   ]
+  },
+  {
+   "name": "oxidized_cut_copper",
+   "registry": "teamytzbuildingblocks:oxidized_cut_copper",
+   "numeric_id": 332,
+   "kind": "block",
+   "zh": "切制氧化的铜块",
+   "en": "Cut Oxidized Copper",
+   "texture": "oxidized_cut_copper",
+   "rgb": [
+    80,
+    154,
+    126
+   ]
+  },
+  {
+   "name": "packed_mud",
+   "registry": "teamytzbuildingblocks:packed_mud",
+   "numeric_id": 309,
+   "kind": "block",
+   "zh": "压实泥",
+   "en": "Packed Mud",
+   "texture": "packed_mud",
+   "rgb": [
+    142,
+    107,
+    80
+   ]
+  },
+  {
+   "name": "pale_oak_log",
+   "registry": "teamytzbuildingblocks:pale_oak_log",
+   "numeric_id": 273,
+   "kind": "column",
+   "zh": "苍白橡木原木",
+   "en": "Pale Oak Log",
+   "texture": "pale_oak_log",
+   "rgb": [
+    88,
+    78,
+    75
+   ]
+  },
+  {
+   "name": "pale_oak_planks",
+   "registry": "teamytzbuildingblocks:pale_oak_planks",
+   "numeric_id": 274,
+   "kind": "block",
+   "zh": "苍白橡木木板",
+   "en": "Pale Oak Planks",
+   "texture": "pale_oak_planks",
+   "rgb": [
+    228,
+    218,
+    216
+   ]
+  },
+  {
+   "name": "pale_oak_wood",
+   "registry": "teamytzbuildingblocks:pale_oak_wood",
+   "numeric_id": 275,
+   "kind": "column",
+   "zh": "苍白橡木树皮块",
+   "en": "Pale Oak Wood",
+   "texture": "pale_oak_log",
+   "rgb": [
+    88,
+    78,
+    75
+   ]
+  },
+  {
+   "name": "polished_basalt",
+   "registry": "teamytzbuildingblocks:polished_basalt",
+   "numeric_id": 289,
+   "kind": "column",
+   "zh": "磨制玄武岩",
+   "en": "Polished Basalt",
+   "texture": "polished_basalt_side",
+   "rgb": [
+    89,
+    88,
+    92
+   ]
+  },
+  {
+   "name": "polished_blackstone",
+   "registry": "teamytzbuildingblocks:polished_blackstone",
+   "numeric_id": 295,
+   "kind": "block",
+   "zh": "磨制黑石",
+   "en": "Polished Blackstone",
+   "texture": "polished_blackstone",
+   "rgb": [
+    53,
+    49,
+    57
+   ]
+  },
+  {
+   "name": "polished_blackstone_bricks",
+   "registry": "teamytzbuildingblocks:polished_blackstone_bricks",
+   "numeric_id": 296,
+   "kind": "block",
+   "zh": "磨制黑石砖",
+   "en": "Polished Blackstone Bricks",
+   "texture": "polished_blackstone_bricks",
+   "rgb": [
+    48,
+    43,
+    50
+   ]
+  },
+  {
+   "name": "polished_cinnabar",
+   "registry": "teamytzbuildingblocks:polished_cinnabar",
+   "numeric_id": 339,
+   "kind": "block",
+   "zh": "磨制朱砂块",
+   "en": "Polished Cinnabar",
+   "texture": "polished_cinnabar",
+   "rgb": [
+    153,
+    58,
+    55
+   ]
+  },
+  {
+   "name": "polished_deepslate",
+   "registry": "teamytzbuildingblocks:polished_deepslate",
+   "numeric_id": 305,
+   "kind": "block",
+   "zh": "磨制深板岩",
+   "en": "Polished Deepslate",
+   "texture": "polished_deepslate",
+   "rgb": [
+    72,
+    73,
+    73
+   ]
+  },
+  {
+   "name": "polished_sulfur",
+   "registry": "teamytzbuildingblocks:polished_sulfur",
+   "numeric_id": 341,
+   "kind": "block",
+   "zh": "磨制硫磺块",
+   "en": "Polished Sulfur",
+   "texture": "polished_sulfur",
+   "rgb": [
+    188,
+    170,
+    91
+   ]
+  },
+  {
+   "name": "polished_tuff",
+   "registry": "teamytzbuildingblocks:polished_tuff",
+   "numeric_id": 321,
+   "kind": "block",
+   "zh": "磨制凝灰岩",
+   "en": "Polished Tuff",
+   "texture": "polished_tuff",
+   "rgb": [
+    98,
+    104,
+    100
+   ]
+  },
+  {
+   "name": "poplar_log",
+   "registry": "teamytzbuildingblocks:poplar_log",
+   "numeric_id": 278,
+   "kind": "column",
+   "zh": "杨木原木",
+   "en": "Poplar Log",
+   "texture": "poplar_log",
+   "rgb": [
+    79,
+    61,
+    43
+   ]
+  },
+  {
+   "name": "poplar_planks",
+   "registry": "teamytzbuildingblocks:poplar_planks",
+   "numeric_id": 279,
+   "kind": "block",
+   "zh": "杨木木板",
+   "en": "Poplar Planks",
+   "texture": "poplar_planks",
+   "rgb": [
+    150,
+    137,
+    127
+   ]
+  },
+  {
+   "name": "poplar_wood",
+   "registry": "teamytzbuildingblocks:poplar_wood",
+   "numeric_id": 280,
+   "kind": "column",
+   "zh": "杨木树皮块",
+   "en": "Poplar Wood",
+   "texture": "poplar_log",
+   "rgb": [
+    79,
+    61,
+    43
+   ]
+  },
+  {
+   "name": "potent_sulfur",
+   "registry": "teamytzbuildingblocks:potent_sulfur",
+   "numeric_id": 342,
+   "kind": "block",
+   "zh": "强硫磺块",
+   "en": "Potent Sulfur",
+   "texture": "potent_sulfur",
+   "rgb": [
+    211,
+    209,
+    97
+   ]
+  },
+  {
+   "name": "quartz_bricks",
+   "registry": "teamytzbuildingblocks:quartz_bricks",
+   "numeric_id": 312,
+   "kind": "block",
+   "zh": "石英砖",
+   "en": "Quartz Bricks",
+   "texture": "quartz_bricks",
+   "rgb": [
+    235,
+    229,
+    222
+   ]
+  },
+  {
+   "name": "reinforced_deepslate",
+   "registry": "teamytzbuildingblocks:reinforced_deepslate",
+   "numeric_id": 306,
+   "kind": "block",
+   "zh": "加固深板岩",
+   "en": "Reinforced Deepslate",
+   "texture": "reinforced_deepslate_side",
+   "rgb": [
+    102,
+    109,
+    101
+   ]
+  },
+  {
+   "name": "resin_bricks",
+   "registry": "teamytzbuildingblocks:resin_bricks",
+   "numeric_id": 315,
+   "kind": "block",
+   "zh": "树脂砖",
+   "en": "Resin Bricks",
+   "texture": "resin_bricks",
+   "rgb": [
+    206,
+    88,
+    24
+   ]
+  },
+  {
+   "name": "smooth_basalt",
+   "registry": "teamytzbuildingblocks:smooth_basalt",
+   "numeric_id": 290,
+   "kind": "block",
+   "zh": "平滑玄武岩",
+   "en": "Smooth Basalt",
+   "texture": "smooth_basalt",
+   "rgb": [
+    73,
+    72,
+    78
+   ]
+  },
+  {
+   "name": "smooth_quartz",
+   "registry": "teamytzbuildingblocks:smooth_quartz",
+   "numeric_id": 313,
+   "kind": "block",
+   "zh": "平滑石英块",
+   "en": "Smooth Quartz",
+   "texture": "quartz_block_bottom",
+   "rgb": [
+    237,
+    230,
+    224
+   ]
+  },
+  {
+   "name": "smooth_stone",
+   "registry": "teamytzbuildingblocks:smooth_stone",
+   "numeric_id": 318,
+   "kind": "block",
+   "zh": "平滑石头",
+   "en": "Smooth Stone",
+   "texture": "smooth_stone",
+   "rgb": [
+    159,
+    159,
+    159
+   ]
+  },
+  {
+   "name": "stripped_bamboo_block",
+   "registry": "teamytzbuildingblocks:stripped_bamboo_block",
+   "numeric_id": 257,
+   "kind": "column",
+   "zh": "去皮竹块",
+   "en": "Stripped Bamboo Block",
+   "texture": "stripped_bamboo_block",
+   "rgb": [
+    193,
+    173,
+    80
+   ]
+  },
+  {
+   "name": "stripped_cherry_log",
+   "registry": "teamytzbuildingblocks:stripped_cherry_log",
+   "numeric_id": 261,
+   "kind": "column",
+   "zh": "去皮樱花木原木",
+   "en": "Stripped Cherry Log",
+   "texture": "stripped_cherry_log",
+   "rgb": [
+    215,
+    145,
+    149
+   ]
+  },
+  {
+   "name": "stripped_cherry_wood",
+   "registry": "teamytzbuildingblocks:stripped_cherry_wood",
+   "numeric_id": 262,
+   "kind": "column",
+   "zh": "去皮樱花木树皮块",
+   "en": "Stripped Cherry Wood",
+   "texture": "stripped_cherry_log",
+   "rgb": [
+    215,
+    145,
+    149
+   ]
+  },
+  {
+   "name": "stripped_crimson_hyphae",
+   "registry": "teamytzbuildingblocks:stripped_crimson_hyphae",
+   "numeric_id": 266,
+   "kind": "column",
+   "zh": "去皮绯红菌木菌核",
+   "en": "Stripped Crimson Hyphae",
+   "texture": "stripped_crimson_stem",
+   "rgb": [
+    137,
+    57,
+    90
+   ]
+  },
+  {
+   "name": "stripped_crimson_stem",
+   "registry": "teamytzbuildingblocks:stripped_crimson_stem",
+   "numeric_id": 267,
+   "kind": "column",
+   "zh": "去皮绯红菌木菌柄",
+   "en": "Stripped Crimson Stem",
+   "texture": "stripped_crimson_stem",
+   "rgb": [
+    137,
+    57,
+    90
+   ]
+  },
+  {
+   "name": "stripped_mangrove_log",
+   "registry": "teamytzbuildingblocks:stripped_mangrove_log",
+   "numeric_id": 271,
+   "kind": "column",
+   "zh": "去皮红树木原木",
+   "en": "Stripped Mangrove Log",
+   "texture": "stripped_mangrove_log",
+   "rgb": [
+    120,
+    54,
+    48
+   ]
+  },
+  {
+   "name": "stripped_mangrove_wood",
+   "registry": "teamytzbuildingblocks:stripped_mangrove_wood",
+   "numeric_id": 272,
+   "kind": "column",
+   "zh": "去皮红树木树皮块",
+   "en": "Stripped Mangrove Wood",
+   "texture": "stripped_mangrove_log",
+   "rgb": [
+    120,
+    54,
+    48
+   ]
+  },
+  {
+   "name": "stripped_pale_oak_log",
+   "registry": "teamytzbuildingblocks:stripped_pale_oak_log",
+   "numeric_id": 276,
+   "kind": "column",
+   "zh": "去皮苍白橡木原木",
+   "en": "Stripped Pale Oak Log",
+   "texture": "stripped_pale_oak_log",
+   "rgb": [
+    246,
+    238,
+    237
+   ]
+  },
+  {
+   "name": "stripped_pale_oak_wood",
+   "registry": "teamytzbuildingblocks:stripped_pale_oak_wood",
+   "numeric_id": 277,
+   "kind": "column",
+   "zh": "去皮苍白橡木树皮块",
+   "en": "Stripped Pale Oak Wood",
+   "texture": "stripped_pale_oak_log",
+   "rgb": [
+    246,
+    238,
+    237
+   ]
+  },
+  {
+   "name": "stripped_poplar_log",
+   "registry": "teamytzbuildingblocks:stripped_poplar_log",
+   "numeric_id": 281,
+   "kind": "column",
+   "zh": "去皮杨木原木",
+   "en": "Stripped Poplar Log",
+   "texture": "stripped_poplar_log",
+   "rgb": [
+    165,
+    153,
+    140
+   ]
+  },
+  {
+   "name": "stripped_poplar_wood",
+   "registry": "teamytzbuildingblocks:stripped_poplar_wood",
+   "numeric_id": 282,
+   "kind": "column",
+   "zh": "去皮杨木树皮块",
+   "en": "Stripped Poplar Wood",
+   "texture": "stripped_poplar_log",
+   "rgb": [
+    165,
+    153,
+    140
+   ]
+  },
+  {
+   "name": "stripped_warped_hyphae",
+   "registry": "teamytzbuildingblocks:stripped_warped_hyphae",
+   "numeric_id": 283,
+   "kind": "column",
+   "zh": "去皮诡异菌木菌核",
+   "en": "Stripped Warped Hyphae",
+   "texture": "stripped_warped_stem",
+   "rgb": [
+    58,
+    151,
+    148
+   ]
+  },
+  {
+   "name": "stripped_warped_stem",
+   "registry": "teamytzbuildingblocks:stripped_warped_stem",
+   "numeric_id": 284,
+   "kind": "column",
+   "zh": "去皮诡异菌木菌柄",
+   "en": "Stripped Warped Stem",
+   "texture": "stripped_warped_stem",
+   "rgb": [
+    58,
+    151,
+    148
+   ]
+  },
+  {
+   "name": "sulfur",
+   "registry": "teamytzbuildingblocks:sulfur",
+   "numeric_id": 343,
+   "kind": "block",
+   "zh": "硫磺块",
+   "en": "Block of Sulfur",
+   "texture": "sulfur",
+   "rgb": [
+    190,
+    175,
+    102
+   ]
+  },
+  {
+   "name": "sulfur_bricks",
+   "registry": "teamytzbuildingblocks:sulfur_bricks",
+   "numeric_id": 344,
+   "kind": "block",
+   "zh": "硫磺砖",
+   "en": "Sulfur Bricks",
+   "texture": "sulfur_bricks",
+   "rgb": [
+    187,
+    168,
+    91
+   ]
+  },
+  {
+   "name": "tuff",
+   "registry": "teamytzbuildingblocks:tuff",
+   "numeric_id": 322,
+   "kind": "block",
+   "zh": "凝灰岩",
+   "en": "Tuff",
+   "texture": "tuff",
+   "rgb": [
+    108,
+    109,
+    103
+   ]
+  },
+  {
+   "name": "tuff_bricks",
+   "registry": "teamytzbuildingblocks:tuff_bricks",
+   "numeric_id": 323,
+   "kind": "block",
+   "zh": "凝灰岩砖",
+   "en": "Tuff Bricks",
+   "texture": "tuff_bricks",
+   "rgb": [
+    98,
+    103,
+    95
+   ]
+  },
+  {
+   "name": "warped_hyphae",
+   "registry": "teamytzbuildingblocks:warped_hyphae",
+   "numeric_id": 285,
+   "kind": "column",
+   "zh": "诡异菌木菌核",
+   "en": "Warped Hyphae",
+   "texture": "warped_stem",
+   "rgb": [
+    58,
+    59,
+    78
+   ]
+  },
+  {
+   "name": "warped_planks",
+   "registry": "teamytzbuildingblocks:warped_planks",
+   "numeric_id": 286,
+   "kind": "block",
+   "zh": "诡异菌木木板",
+   "en": "Warped Planks",
+   "texture": "warped_planks",
+   "rgb": [
+    43,
+    105,
+    99
+   ]
+  },
+  {
+   "name": "warped_stem",
+   "registry": "teamytzbuildingblocks:warped_stem",
+   "numeric_id": 287,
+   "kind": "column",
+   "zh": "诡异菌木菌柄",
+   "en": "Warped Stem",
+   "texture": "warped_stem",
+   "rgb": [
+    58,
+    59,
+    78
+   ]
+  },
+  {
+   "name": "weathered_chiseled_copper",
+   "registry": "teamytzbuildingblocks:weathered_chiseled_copper",
+   "numeric_id": 333,
+   "kind": "block",
+   "zh": "雕纹风化的铜块",
+   "en": "Chiseled Weathered Copper",
+   "texture": "weathered_chiseled_copper",
+   "rgb": [
+    105,
+    151,
+    111
+   ]
+  },
+  {
+   "name": "weathered_copper",
+   "registry": "teamytzbuildingblocks:weathered_copper",
+   "numeric_id": 334,
+   "kind": "block",
+   "zh": "风化的铜块",
+   "en": "Weathered Copper",
+   "texture": "weathered_copper",
+   "rgb": [
+    108,
+    153,
+    110
+   ]
+  },
+  {
+   "name": "weathered_cut_copper",
+   "registry": "teamytzbuildingblocks:weathered_cut_copper",
+   "numeric_id": 335,
+   "kind": "block",
+   "zh": "切制风化的铜块",
+   "en": "Cut Weathered Copper",
+   "texture": "weathered_cut_copper",
+   "rgb": [
+    109,
+    145,
+    108
+   ]
+  },
+  {
+   "name": "andesite_slab",
+   "registry": "teamytzbuildingblocks:andesite_slab",
+   "numeric_id": 413,
+   "kind": "slab",
+   "zh": "安山岩半砖",
+   "en": "Andesite Slab",
+   "texture": "andesite",
+   "rgb": [
+    136,
+    136,
+    137
+   ]
+  },
+  {
+   "name": "andesite_stairs",
+   "registry": "teamytzbuildingblocks:andesite_stairs",
+   "numeric_id": 411,
+   "kind": "stairs",
+   "zh": "安山岩台阶",
+   "en": "Andesite Stairs",
+   "texture": "andesite",
+   "rgb": [
+    136,
+    136,
+    137
+   ]
+  },
+  {
+   "name": "andesite_wall",
+   "registry": "teamytzbuildingblocks:andesite_wall",
+   "numeric_id": 417,
+   "kind": "wall",
+   "zh": "安山岩墙",
+   "en": "Andesite Wall",
+   "texture": "andesite",
+   "rgb": [
+    136,
+    136,
+    137
+   ]
+  },
+  {
+   "name": "bamboo_mosaic_slab",
+   "registry": "teamytzbuildingblocks:bamboo_mosaic_slab",
+   "numeric_id": 347,
+   "kind": "slab",
+   "zh": "竹马赛克半砖",
+   "en": "Bamboo Mosaic Slab",
+   "texture": "bamboo_mosaic",
+   "rgb": [
+    190,
+    170,
+    78
+   ]
+  },
+  {
+   "name": "bamboo_mosaic_stairs",
+   "registry": "teamytzbuildingblocks:bamboo_mosaic_stairs",
+   "numeric_id": 345,
+   "kind": "stairs",
+   "zh": "竹马赛克台阶",
+   "en": "Bamboo Mosaic Stairs",
+   "texture": "bamboo_mosaic",
+   "rgb": [
+    190,
+    170,
+    78
+   ]
+  },
+  {
+   "name": "bamboo_slab",
+   "registry": "teamytzbuildingblocks:bamboo_slab",
+   "numeric_id": 349,
+   "kind": "slab",
+   "zh": "竹半砖",
+   "en": "Bamboo Slab",
+   "texture": "bamboo_planks",
+   "rgb": [
+    193,
+    173,
+    80
+   ]
+  },
+  {
+   "name": "bamboo_stairs",
+   "registry": "teamytzbuildingblocks:bamboo_stairs",
+   "numeric_id": 346,
+   "kind": "stairs",
+   "zh": "竹台阶",
+   "en": "Bamboo Stairs",
+   "texture": "bamboo_planks",
+   "rgb": [
+    193,
+    173,
+    80
+   ]
+  },
+  {
+   "name": "black_concrete_slab",
+   "registry": "teamytzbuildingblocks:black_concrete_slab",
+   "numeric_id": 656,
+   "kind": "slab",
+   "zh": "黑色混凝土半砖",
+   "en": "Black Concrete Slab",
+   "texture": "black_concrete",
+   "rgb": [
+    8,
+    10,
+    15
+   ]
+  },
+  {
+   "name": "black_concrete_stairs",
+   "registry": "teamytzbuildingblocks:black_concrete_stairs",
+   "numeric_id": 655,
+   "kind": "stairs",
+   "zh": "黑色混凝土台阶",
+   "en": "Black Concrete Stairs",
+   "texture": "black_concrete",
+   "rgb": [
+    8,
+    10,
+    15
+   ]
+  },
+  {
+   "name": "black_wool_slab",
+   "registry": "teamytzbuildingblocks:black_wool_slab",
+   "numeric_id": 608,
+   "kind": "slab",
+   "zh": "黑色羊毛半砖",
+   "en": "Black Wool Slab",
+   "texture": "black_wool",
+   "rgb": [
+    21,
+    21,
+    26
+   ]
+  },
+  {
+   "name": "black_wool_stairs",
+   "registry": "teamytzbuildingblocks:black_wool_stairs",
+   "numeric_id": 607,
+   "kind": "stairs",
+   "zh": "黑色羊毛台阶",
+   "en": "Black Wool Stairs",
+   "texture": "black_wool",
+   "rgb": [
+    21,
+    21,
+    26
+   ]
+  },
+  {
+   "name": "blackstone_slab",
+   "registry": "teamytzbuildingblocks:blackstone_slab",
+   "numeric_id": 421,
+   "kind": "slab",
+   "zh": "黑石半砖",
+   "en": "Blackstone Slab",
+   "texture": "blackstone",
+   "rgb": [
+    42,
+    36,
+    41
+   ]
+  },
+  {
+   "name": "blackstone_stairs",
+   "registry": "teamytzbuildingblocks:blackstone_stairs",
+   "numeric_id": 418,
+   "kind": "stairs",
+   "zh": "黑石台阶",
+   "en": "Blackstone Stairs",
+   "texture": "blackstone",
+   "rgb": [
+    42,
+    36,
+    41
+   ]
+  },
+  {
+   "name": "blackstone_wall",
+   "registry": "teamytzbuildingblocks:blackstone_wall",
+   "numeric_id": 427,
+   "kind": "wall",
+   "zh": "黑石墙",
+   "en": "Blackstone Wall",
+   "texture": "blackstone",
+   "rgb": [
+    42,
+    36,
+    41
+   ]
+  },
+  {
+   "name": "blue_concrete_slab",
+   "registry": "teamytzbuildingblocks:blue_concrete_slab",
+   "numeric_id": 644,
+   "kind": "slab",
+   "zh": "蓝色混凝土半砖",
+   "en": "Blue Concrete Slab",
+   "texture": "blue_concrete",
+   "rgb": [
+    45,
+    47,
+    143
+   ]
+  },
+  {
+   "name": "blue_concrete_stairs",
+   "registry": "teamytzbuildingblocks:blue_concrete_stairs",
+   "numeric_id": 643,
+   "kind": "stairs",
+   "zh": "蓝色混凝土台阶",
+   "en": "Blue Concrete Stairs",
+   "texture": "blue_concrete",
+   "rgb": [
+    45,
+    47,
+    143
+   ]
+  },
+  {
+   "name": "blue_wool_slab",
+   "registry": "teamytzbuildingblocks:blue_wool_slab",
+   "numeric_id": 596,
+   "kind": "slab",
+   "zh": "蓝色羊毛半砖",
+   "en": "Blue Wool Slab",
+   "texture": "blue_wool",
+   "rgb": [
+    53,
+    57,
+    157
+   ]
+  },
+  {
+   "name": "blue_wool_stairs",
+   "registry": "teamytzbuildingblocks:blue_wool_stairs",
+   "numeric_id": 595,
+   "kind": "stairs",
+   "zh": "蓝色羊毛台阶",
+   "en": "Blue Wool Stairs",
+   "texture": "blue_wool",
+   "rgb": [
+    53,
+    57,
+    157
+   ]
+  },
+  {
+   "name": "brick_wall",
+   "registry": "teamytzbuildingblocks:brick_wall",
+   "numeric_id": 430,
+   "kind": "wall",
+   "zh": "砖块墙",
+   "en": "Brick Wall",
+   "texture": "bricks",
+   "rgb": [
+    151,
+    98,
+    83
+   ]
+  },
+  {
+   "name": "brown_concrete_slab",
+   "registry": "teamytzbuildingblocks:brown_concrete_slab",
+   "numeric_id": 647,
+   "kind": "slab",
+   "zh": "棕色混凝土半砖",
+   "en": "Brown Concrete Slab",
+   "texture": "brown_concrete",
+   "rgb": [
+    96,
+    60,
+    32
+   ]
+  },
+  {
+   "name": "brown_concrete_stairs",
+   "registry": "teamytzbuildingblocks:brown_concrete_stairs",
+   "numeric_id": 646,
+   "kind": "stairs",
+   "zh": "棕色混凝土台阶",
+   "en": "Brown Concrete Stairs",
+   "texture": "brown_concrete",
+   "rgb": [
+    96,
+    60,
+    32
+   ]
+  },
+  {
+   "name": "brown_wool_slab",
+   "registry": "teamytzbuildingblocks:brown_wool_slab",
+   "numeric_id": 599,
+   "kind": "slab",
+   "zh": "棕色羊毛半砖",
+   "en": "Brown Wool Slab",
+   "texture": "brown_wool",
+   "rgb": [
+    114,
+    72,
+    41
+   ]
+  },
+  {
+   "name": "brown_wool_stairs",
+   "registry": "teamytzbuildingblocks:brown_wool_stairs",
+   "numeric_id": 598,
+   "kind": "stairs",
+   "zh": "棕色羊毛台阶",
+   "en": "Brown Wool Stairs",
+   "texture": "brown_wool",
+   "rgb": [
+    114,
+    72,
+    41
+   ]
+  },
+  {
+   "name": "cherry_slab",
+   "registry": "teamytzbuildingblocks:cherry_slab",
+   "numeric_id": 358,
+   "kind": "slab",
+   "zh": "樱花木半砖",
+   "en": "Cherry Slab",
+   "texture": "cherry_planks",
+   "rgb": [
+    227,
+    179,
+    173
+   ]
+  },
+  {
+   "name": "cherry_stairs",
+   "registry": "teamytzbuildingblocks:cherry_stairs",
+   "numeric_id": 357,
+   "kind": "stairs",
+   "zh": "樱花木台阶",
+   "en": "Cherry Stairs",
+   "texture": "cherry_planks",
+   "rgb": [
+    227,
+    179,
+    173
+   ]
+  },
+  {
+   "name": "cinnabar_brick_slab",
+   "registry": "teamytzbuildingblocks:cinnabar_brick_slab",
+   "numeric_id": 543,
+   "kind": "slab",
+   "zh": "朱砂砖半砖",
+   "en": "Cinnabar Brick Slab",
+   "texture": "cinnabar_bricks",
+   "rgb": [
+    148,
+    56,
+    54
+   ]
+  },
+  {
+   "name": "cinnabar_brick_stairs",
+   "registry": "teamytzbuildingblocks:cinnabar_brick_stairs",
+   "numeric_id": 539,
+   "kind": "stairs",
+   "zh": "朱砂砖台阶",
+   "en": "Cinnabar Brick Stairs",
+   "texture": "cinnabar_bricks",
+   "rgb": [
+    148,
+    56,
+    54
+   ]
+  },
+  {
+   "name": "cinnabar_brick_wall",
+   "registry": "teamytzbuildingblocks:cinnabar_brick_wall",
+   "numeric_id": 548,
+   "kind": "wall",
+   "zh": "朱砂砖墙",
+   "en": "Cinnabar Brick Wall",
+   "texture": "cinnabar_bricks",
+   "rgb": [
+    148,
+    56,
+    54
+   ]
+  },
+  {
+   "name": "cinnabar_slab",
+   "registry": "teamytzbuildingblocks:cinnabar_slab",
+   "numeric_id": 541,
+   "kind": "slab",
+   "zh": "朱砂块半砖",
+   "en": "Cinnabar Slab",
+   "texture": "cinnabar",
+   "rgb": [
+    152,
+    83,
+    78
+   ]
+  },
+  {
+   "name": "cinnabar_stairs",
+   "registry": "teamytzbuildingblocks:cinnabar_stairs",
+   "numeric_id": 538,
+   "kind": "stairs",
+   "zh": "朱砂块台阶",
+   "en": "Cinnabar Stairs",
+   "texture": "cinnabar",
+   "rgb": [
+    152,
+    83,
+    78
+   ]
+  },
+  {
+   "name": "cinnabar_wall",
+   "registry": "teamytzbuildingblocks:cinnabar_wall",
+   "numeric_id": 547,
+   "kind": "wall",
+   "zh": "朱砂块墙",
+   "en": "Cinnabar Wall",
+   "texture": "cinnabar",
+   "rgb": [
+    152,
+    83,
+    78
+   ]
+  },
+  {
+   "name": "cobbled_deepslate_slab",
+   "registry": "teamytzbuildingblocks:cobbled_deepslate_slab",
+   "numeric_id": 439,
+   "kind": "slab",
+   "zh": "深板岩圆石半砖",
+   "en": "Cobbled Deepslate Slab",
+   "texture": "cobbled_deepslate",
+   "rgb": [
+    77,
+    77,
+    81
+   ]
+  },
+  {
+   "name": "cobbled_deepslate_stairs",
+   "registry": "teamytzbuildingblocks:cobbled_deepslate_stairs",
+   "numeric_id": 435,
+   "kind": "stairs",
+   "zh": "深板岩圆石台阶",
+   "en": "Cobbled Deepslate Stairs",
+   "texture": "cobbled_deepslate",
+   "rgb": [
+    77,
+    77,
+    81
+   ]
+  },
+  {
+   "name": "cobbled_deepslate_wall",
+   "registry": "teamytzbuildingblocks:cobbled_deepslate_wall",
+   "numeric_id": 447,
+   "kind": "wall",
+   "zh": "深板岩圆石墙",
+   "en": "Cobbled Deepslate Wall",
+   "texture": "cobbled_deepslate",
+   "rgb": [
+    77,
+    77,
+    81
+   ]
+  },
+  {
+   "name": "cobblestone_stairs",
+   "registry": "teamytzbuildingblocks:cobblestone_stairs",
+   "numeric_id": 431,
+   "kind": "stairs",
+   "zh": "圆石台阶",
+   "en": "Cobblestone Stairs",
+   "texture": "cobblestone",
+   "rgb": [
+    128,
+    127,
+    128
+   ]
+  },
+  {
+   "name": "crimson_slab",
+   "registry": "teamytzbuildingblocks:crimson_slab",
+   "numeric_id": 367,
+   "kind": "slab",
+   "zh": "绯红菌木半砖",
+   "en": "Crimson Slab",
+   "texture": "crimson_planks",
+   "rgb": [
+    101,
+    49,
+    71
+   ]
+  },
+  {
+   "name": "crimson_stairs",
+   "registry": "teamytzbuildingblocks:crimson_stairs",
+   "numeric_id": 366,
+   "kind": "stairs",
+   "zh": "绯红菌木台阶",
+   "en": "Crimson Stairs",
+   "texture": "crimson_planks",
+   "rgb": [
+    101,
+    49,
+    71
+   ]
+  },
+  {
+   "name": "cut_copper_slab",
+   "registry": "teamytzbuildingblocks:cut_copper_slab",
+   "numeric_id": 530,
+   "kind": "slab",
+   "zh": "切制铜块半砖",
+   "en": "Cut Copper Slab",
+   "texture": "cut_copper",
+   "rgb": [
+    191,
+    107,
+    81
+   ]
+  },
+  {
+   "name": "cut_copper_stairs",
+   "registry": "teamytzbuildingblocks:cut_copper_stairs",
+   "numeric_id": 526,
+   "kind": "stairs",
+   "zh": "切制铜块台阶",
+   "en": "Cut Copper Stairs",
+   "texture": "cut_copper",
+   "rgb": [
+    191,
+    107,
+    81
+   ]
+  },
+  {
+   "name": "cut_red_sandstone_slab",
+   "registry": "teamytzbuildingblocks:cut_red_sandstone_slab",
+   "numeric_id": 497,
+   "kind": "slab",
+   "zh": "切制红砂岩半砖",
+   "en": "Cut Red Sandstone Slab",
+   "texture": "cut_red_sandstone",
+   "rgb": [
+    189,
+    102,
+    32
+   ]
+  },
+  {
+   "name": "cut_sandstone_slab",
+   "registry": "teamytzbuildingblocks:cut_sandstone_slab",
+   "numeric_id": 499,
+   "kind": "slab",
+   "zh": "切制砂岩半砖",
+   "en": "Cut Sandstone Slab",
+   "texture": "cut_sandstone",
+   "rgb": [
+    218,
+    206,
+    160
+   ]
+  },
+  {
+   "name": "cyan_concrete_slab",
+   "registry": "teamytzbuildingblocks:cyan_concrete_slab",
+   "numeric_id": 638,
+   "kind": "slab",
+   "zh": "青色混凝土半砖",
+   "en": "Cyan Concrete Slab",
+   "texture": "cyan_concrete",
+   "rgb": [
+    21,
+    119,
+    136
+   ]
+  },
+  {
+   "name": "cyan_concrete_stairs",
+   "registry": "teamytzbuildingblocks:cyan_concrete_stairs",
+   "numeric_id": 637,
+   "kind": "stairs",
+   "zh": "青色混凝土台阶",
+   "en": "Cyan Concrete Stairs",
+   "texture": "cyan_concrete",
+   "rgb": [
+    21,
+    119,
+    136
+   ]
+  },
+  {
+   "name": "cyan_wool_slab",
+   "registry": "teamytzbuildingblocks:cyan_wool_slab",
+   "numeric_id": 590,
+   "kind": "slab",
+   "zh": "青色羊毛半砖",
+   "en": "Cyan Wool Slab",
+   "texture": "cyan_wool",
+   "rgb": [
+    21,
+    138,
+    145
+   ]
+  },
+  {
+   "name": "cyan_wool_stairs",
+   "registry": "teamytzbuildingblocks:cyan_wool_stairs",
+   "numeric_id": 589,
+   "kind": "stairs",
+   "zh": "青色羊毛台阶",
+   "en": "Cyan Wool Stairs",
+   "texture": "cyan_wool",
+   "rgb": [
+    21,
+    138,
+    145
+   ]
+  },
+  {
+   "name": "dark_prismarine_slab",
+   "registry": "teamytzbuildingblocks:dark_prismarine_slab",
+   "numeric_id": 481,
+   "kind": "slab",
+   "zh": "暗海晶石半砖",
+   "en": "Dark Prismarine Slab",
+   "texture": "dark_prismarine",
+   "rgb": [
+    52,
+    92,
+    76
+   ]
+  },
+  {
+   "name": "dark_prismarine_stairs",
+   "registry": "teamytzbuildingblocks:dark_prismarine_stairs",
+   "numeric_id": 478,
+   "kind": "stairs",
+   "zh": "暗海晶石台阶",
+   "en": "Dark Prismarine Stairs",
+   "texture": "dark_prismarine",
+   "rgb": [
+    52,
+    92,
+    76
+   ]
+  },
+  {
+   "name": "deepslate_brick_slab",
+   "registry": "teamytzbuildingblocks:deepslate_brick_slab",
+   "numeric_id": 441,
+   "kind": "slab",
+   "zh": "深板岩砖半砖",
+   "en": "Deepslate Brick Slab",
+   "texture": "deepslate_bricks",
+   "rgb": [
+    71,
+    71,
+    71
+   ]
+  },
+  {
+   "name": "deepslate_brick_stairs",
+   "registry": "teamytzbuildingblocks:deepslate_brick_stairs",
+   "numeric_id": 436,
+   "kind": "stairs",
+   "zh": "深板岩砖台阶",
+   "en": "Deepslate Brick Stairs",
+   "texture": "deepslate_bricks",
+   "rgb": [
+    71,
+    71,
+    71
+   ]
+  },
+  {
+   "name": "deepslate_brick_wall",
+   "registry": "teamytzbuildingblocks:deepslate_brick_wall",
+   "numeric_id": 448,
+   "kind": "wall",
+   "zh": "深板岩砖墙",
+   "en": "Deepslate Brick Wall",
+   "texture": "deepslate_bricks",
+   "rgb": [
+    71,
+    71,
+    71
+   ]
+  },
+  {
+   "name": "deepslate_tile_slab",
+   "registry": "teamytzbuildingblocks:deepslate_tile_slab",
+   "numeric_id": 443,
+   "kind": "slab",
+   "zh": "深板岩瓦半砖",
+   "en": "Deepslate Tile Slab",
+   "texture": "deepslate_tiles",
+   "rgb": [
+    55,
+    55,
+    55
+   ]
+  },
+  {
+   "name": "deepslate_tile_stairs",
+   "registry": "teamytzbuildingblocks:deepslate_tile_stairs",
+   "numeric_id": 437,
+   "kind": "stairs",
+   "zh": "深板岩瓦台阶",
+   "en": "Deepslate Tile Stairs",
+   "texture": "deepslate_tiles",
+   "rgb": [
+    55,
+    55,
+    55
+   ]
+  },
+  {
+   "name": "deepslate_tile_wall",
+   "registry": "teamytzbuildingblocks:deepslate_tile_wall",
+   "numeric_id": 449,
+   "kind": "wall",
+   "zh": "深板岩瓦墙",
+   "en": "Deepslate Tile Wall",
+   "texture": "deepslate_tiles",
+   "rgb": [
+    55,
+    55,
+    55
+   ]
+  },
+  {
+   "name": "diorite_slab",
+   "registry": "teamytzbuildingblocks:diorite_slab",
+   "numeric_id": 453,
+   "kind": "slab",
+   "zh": "闪长岩半砖",
+   "en": "Diorite Slab",
+   "texture": "diorite",
+   "rgb": [
+    189,
+    188,
+    189
+   ]
+  },
+  {
+   "name": "diorite_stairs",
+   "registry": "teamytzbuildingblocks:diorite_stairs",
+   "numeric_id": 451,
+   "kind": "stairs",
+   "zh": "闪长岩台阶",
+   "en": "Diorite Stairs",
+   "texture": "diorite",
+   "rgb": [
+    189,
+    188,
+    189
+   ]
+  },
+  {
+   "name": "diorite_wall",
+   "registry": "teamytzbuildingblocks:diorite_wall",
+   "numeric_id": 457,
+   "kind": "wall",
+   "zh": "闪长岩墙",
+   "en": "Diorite Wall",
+   "texture": "diorite",
+   "rgb": [
+    189,
+    188,
+    189
+   ]
+  },
+  {
+   "name": "end_stone_brick_slab",
+   "registry": "teamytzbuildingblocks:end_stone_brick_slab",
+   "numeric_id": 459,
+   "kind": "slab",
+   "zh": "末地石砖半砖",
+   "en": "End Stone Brick Slab",
+   "texture": "end_stone_bricks",
+   "rgb": [
+    218,
+    224,
+    162
+   ]
+  },
+  {
+   "name": "end_stone_brick_stairs",
+   "registry": "teamytzbuildingblocks:end_stone_brick_stairs",
+   "numeric_id": 458,
+   "kind": "stairs",
+   "zh": "末地石砖台阶",
+   "en": "End Stone Brick Stairs",
+   "texture": "end_stone_bricks",
+   "rgb": [
+    218,
+    224,
+    162
+   ]
+  },
+  {
+   "name": "end_stone_brick_wall",
+   "registry": "teamytzbuildingblocks:end_stone_brick_wall",
+   "numeric_id": 461,
+   "kind": "wall",
+   "zh": "末地石砖墙",
+   "en": "End Stone Brick Wall",
+   "texture": "end_stone_bricks",
+   "rgb": [
+    218,
+    224,
+    162
+   ]
+  },
+  {
+   "name": "exposed_cut_copper_slab",
+   "registry": "teamytzbuildingblocks:exposed_cut_copper_slab",
+   "numeric_id": 532,
+   "kind": "slab",
+   "zh": "切制斑驳的铜块半砖",
+   "en": "Cut Exposed Copper Slab",
+   "texture": "exposed_cut_copper",
+   "rgb": [
+    155,
+    122,
+    101
+   ]
+  },
+  {
+   "name": "exposed_cut_copper_stairs",
+   "registry": "teamytzbuildingblocks:exposed_cut_copper_stairs",
+   "numeric_id": 527,
+   "kind": "stairs",
+   "zh": "切制斑驳的铜块台阶",
+   "en": "Cut Exposed Copper Stairs",
+   "texture": "exposed_cut_copper",
+   "rgb": [
+    155,
+    122,
+    101
+   ]
+  },
+  {
+   "name": "granite_slab",
+   "registry": "teamytzbuildingblocks:granite_slab",
+   "numeric_id": 464,
+   "kind": "slab",
+   "zh": "花岗岩半砖",
+   "en": "Granite Slab",
+   "texture": "granite",
+   "rgb": [
+    149,
+    103,
+    86
+   ]
+  },
+  {
+   "name": "granite_stairs",
+   "registry": "teamytzbuildingblocks:granite_stairs",
+   "numeric_id": 462,
+   "kind": "stairs",
+   "zh": "花岗岩台阶",
+   "en": "Granite Stairs",
+   "texture": "granite",
+   "rgb": [
+    149,
+    103,
+    86
+   ]
+  },
+  {
+   "name": "granite_wall",
+   "registry": "teamytzbuildingblocks:granite_wall",
+   "numeric_id": 468,
+   "kind": "wall",
+   "zh": "花岗岩墙",
+   "en": "Granite Wall",
+   "texture": "granite",
+   "rgb": [
+    149,
+    103,
+    86
+   ]
+  },
+  {
+   "name": "gray_concrete_slab",
+   "registry": "teamytzbuildingblocks:gray_concrete_slab",
+   "numeric_id": 632,
+   "kind": "slab",
+   "zh": "灰色混凝土半砖",
+   "en": "Gray Concrete Slab",
+   "texture": "gray_concrete",
+   "rgb": [
+    55,
+    58,
+    62
+   ]
+  },
+  {
+   "name": "gray_concrete_stairs",
+   "registry": "teamytzbuildingblocks:gray_concrete_stairs",
+   "numeric_id": 631,
+   "kind": "stairs",
+   "zh": "灰色混凝土台阶",
+   "en": "Gray Concrete Stairs",
+   "texture": "gray_concrete",
+   "rgb": [
+    55,
+    58,
+    62
+   ]
+  },
+  {
+   "name": "gray_wool_slab",
+   "registry": "teamytzbuildingblocks:gray_wool_slab",
+   "numeric_id": 584,
+   "kind": "slab",
+   "zh": "灰色羊毛半砖",
+   "en": "Gray Wool Slab",
+   "texture": "gray_wool",
+   "rgb": [
+    63,
+    68,
+    72
+   ]
+  },
+  {
+   "name": "gray_wool_stairs",
+   "registry": "teamytzbuildingblocks:gray_wool_stairs",
+   "numeric_id": 583,
+   "kind": "stairs",
+   "zh": "灰色羊毛台阶",
+   "en": "Gray Wool Stairs",
+   "texture": "gray_wool",
+   "rgb": [
+    63,
+    68,
+    72
+   ]
+  },
+  {
+   "name": "green_concrete_slab",
+   "registry": "teamytzbuildingblocks:green_concrete_slab",
+   "numeric_id": 650,
+   "kind": "slab",
+   "zh": "绿色混凝土半砖",
+   "en": "Green Concrete Slab",
+   "texture": "green_concrete",
+   "rgb": [
+    73,
+    91,
+    36
+   ]
+  },
+  {
+   "name": "green_concrete_stairs",
+   "registry": "teamytzbuildingblocks:green_concrete_stairs",
+   "numeric_id": 649,
+   "kind": "stairs",
+   "zh": "绿色混凝土台阶",
+   "en": "Green Concrete Stairs",
+   "texture": "green_concrete",
+   "rgb": [
+    73,
+    91,
+    36
+   ]
+  },
+  {
+   "name": "green_wool_slab",
+   "registry": "teamytzbuildingblocks:green_wool_slab",
+   "numeric_id": 602,
+   "kind": "slab",
+   "zh": "绿色羊毛半砖",
+   "en": "Green Wool Slab",
+   "texture": "green_wool",
+   "rgb": [
+    85,
+    110,
+    28
+   ]
+  },
+  {
+   "name": "green_wool_stairs",
+   "registry": "teamytzbuildingblocks:green_wool_stairs",
+   "numeric_id": 601,
+   "kind": "stairs",
+   "zh": "绿色羊毛台阶",
+   "en": "Green Wool Stairs",
+   "texture": "green_wool",
+   "rgb": [
+    85,
+    110,
+    28
+   ]
+  },
+  {
+   "name": "light_blue_concrete_slab",
+   "registry": "teamytzbuildingblocks:light_blue_concrete_slab",
+   "numeric_id": 620,
+   "kind": "slab",
+   "zh": "淡蓝色混凝土半砖",
+   "en": "Light Blue Concrete Slab",
+   "texture": "light_blue_concrete",
+   "rgb": [
+    36,
+    137,
+    199
+   ]
+  },
+  {
+   "name": "light_blue_concrete_stairs",
+   "registry": "teamytzbuildingblocks:light_blue_concrete_stairs",
+   "numeric_id": 619,
+   "kind": "stairs",
+   "zh": "淡蓝色混凝土台阶",
+   "en": "Light Blue Concrete Stairs",
+   "texture": "light_blue_concrete",
+   "rgb": [
+    36,
+    137,
+    199
+   ]
+  },
+  {
+   "name": "light_blue_wool_slab",
+   "registry": "teamytzbuildingblocks:light_blue_wool_slab",
+   "numeric_id": 572,
+   "kind": "slab",
+   "zh": "淡蓝色羊毛半砖",
+   "en": "Light Blue Wool Slab",
+   "texture": "light_blue_wool",
+   "rgb": [
+    58,
+    175,
+    217
+   ]
+  },
+  {
+   "name": "light_blue_wool_stairs",
+   "registry": "teamytzbuildingblocks:light_blue_wool_stairs",
+   "numeric_id": 571,
+   "kind": "stairs",
+   "zh": "淡蓝色羊毛台阶",
+   "en": "Light Blue Wool Stairs",
+   "texture": "light_blue_wool",
+   "rgb": [
+    58,
+    175,
+    217
+   ]
+  },
+  {
+   "name": "light_gray_concrete_slab",
+   "registry": "teamytzbuildingblocks:light_gray_concrete_slab",
+   "numeric_id": 635,
+   "kind": "slab",
+   "zh": "淡灰色混凝土半砖",
+   "en": "Light Gray Concrete Slab",
+   "texture": "light_gray_concrete",
+   "rgb": [
+    125,
+    125,
+    115
+   ]
+  },
+  {
+   "name": "light_gray_concrete_stairs",
+   "registry": "teamytzbuildingblocks:light_gray_concrete_stairs",
+   "numeric_id": 634,
+   "kind": "stairs",
+   "zh": "淡灰色混凝土台阶",
+   "en": "Light Gray Concrete Stairs",
+   "texture": "light_gray_concrete",
+   "rgb": [
+    125,
+    125,
+    115
+   ]
+  },
+  {
+   "name": "light_gray_wool_slab",
+   "registry": "teamytzbuildingblocks:light_gray_wool_slab",
+   "numeric_id": 587,
+   "kind": "slab",
+   "zh": "淡灰色羊毛半砖",
+   "en": "Light Gray Wool Slab",
+   "texture": "light_gray_wool",
+   "rgb": [
+    142,
+    142,
+    135
+   ]
+  },
+  {
+   "name": "light_gray_wool_stairs",
+   "registry": "teamytzbuildingblocks:light_gray_wool_stairs",
+   "numeric_id": 586,
+   "kind": "stairs",
+   "zh": "淡灰色羊毛台阶",
+   "en": "Light Gray Wool Stairs",
+   "texture": "light_gray_wool",
+   "rgb": [
+    142,
+    142,
+    135
+   ]
+  },
+  {
+   "name": "lime_concrete_slab",
+   "registry": "teamytzbuildingblocks:lime_concrete_slab",
+   "numeric_id": 626,
+   "kind": "slab",
+   "zh": "黄绿色混凝土半砖",
+   "en": "Lime Concrete Slab",
+   "texture": "lime_concrete",
+   "rgb": [
+    94,
+    169,
+    24
+   ]
+  },
+  {
+   "name": "lime_concrete_stairs",
+   "registry": "teamytzbuildingblocks:lime_concrete_stairs",
+   "numeric_id": 625,
+   "kind": "stairs",
+   "zh": "黄绿色混凝土台阶",
+   "en": "Lime Concrete Stairs",
+   "texture": "lime_concrete",
+   "rgb": [
+    94,
+    169,
+    24
+   ]
+  },
+  {
+   "name": "lime_wool_slab",
+   "registry": "teamytzbuildingblocks:lime_wool_slab",
+   "numeric_id": 578,
+   "kind": "slab",
+   "zh": "黄绿色羊毛半砖",
+   "en": "Lime Wool Slab",
+   "texture": "lime_wool",
+   "rgb": [
+    112,
+    185,
+    26
+   ]
+  },
+  {
+   "name": "lime_wool_stairs",
+   "registry": "teamytzbuildingblocks:lime_wool_stairs",
+   "numeric_id": 577,
+   "kind": "stairs",
+   "zh": "黄绿色羊毛台阶",
+   "en": "Lime Wool Stairs",
+   "texture": "lime_wool",
+   "rgb": [
+    112,
+    185,
+    26
+   ]
+  },
+  {
+   "name": "magenta_concrete_slab",
+   "registry": "teamytzbuildingblocks:magenta_concrete_slab",
+   "numeric_id": 617,
+   "kind": "slab",
+   "zh": "品红色混凝土半砖",
+   "en": "Magenta Concrete Slab",
+   "texture": "magenta_concrete",
+   "rgb": [
+    169,
+    48,
+    159
+   ]
+  },
+  {
+   "name": "magenta_concrete_stairs",
+   "registry": "teamytzbuildingblocks:magenta_concrete_stairs",
+   "numeric_id": 616,
+   "kind": "stairs",
+   "zh": "品红色混凝土台阶",
+   "en": "Magenta Concrete Stairs",
+   "texture": "magenta_concrete",
+   "rgb": [
+    169,
+    48,
+    159
+   ]
+  },
+  {
+   "name": "magenta_wool_slab",
+   "registry": "teamytzbuildingblocks:magenta_wool_slab",
+   "numeric_id": 569,
+   "kind": "slab",
+   "zh": "品红色羊毛半砖",
+   "en": "Magenta Wool Slab",
+   "texture": "magenta_wool",
+   "rgb": [
+    190,
+    69,
+    180
+   ]
+  },
+  {
+   "name": "magenta_wool_stairs",
+   "registry": "teamytzbuildingblocks:magenta_wool_stairs",
+   "numeric_id": 568,
+   "kind": "stairs",
+   "zh": "品红色羊毛台阶",
+   "en": "Magenta Wool Stairs",
+   "texture": "magenta_wool",
+   "rgb": [
+    190,
+    69,
+    180
+   ]
+  },
+  {
+   "name": "mangrove_slab",
+   "registry": "teamytzbuildingblocks:mangrove_slab",
+   "numeric_id": 376,
+   "kind": "slab",
+   "zh": "红树木半砖",
+   "en": "Mangrove Slab",
+   "texture": "mangrove_planks",
+   "rgb": [
+    118,
+    54,
+    49
+   ]
+  },
+  {
+   "name": "mangrove_stairs",
+   "registry": "teamytzbuildingblocks:mangrove_stairs",
+   "numeric_id": 375,
+   "kind": "stairs",
+   "zh": "红树木台阶",
+   "en": "Mangrove Stairs",
+   "texture": "mangrove_planks",
+   "rgb": [
+    118,
+    54,
+    49
+   ]
+  },
+  {
+   "name": "mossy_cobblestone_slab",
+   "registry": "teamytzbuildingblocks:mossy_cobblestone_slab",
+   "numeric_id": 433,
+   "kind": "slab",
+   "zh": "苔石半砖",
+   "en": "Mossy Cobblestone Slab",
+   "texture": "mossy_cobblestone",
+   "rgb": [
+    110,
+    118,
+    95
+   ]
+  },
+  {
+   "name": "mossy_cobblestone_stairs",
+   "registry": "teamytzbuildingblocks:mossy_cobblestone_stairs",
+   "numeric_id": 432,
+   "kind": "stairs",
+   "zh": "苔石台阶",
+   "en": "Mossy Cobblestone Stairs",
+   "texture": "mossy_cobblestone",
+   "rgb": [
+    110,
+    118,
+    95
+   ]
+  },
+  {
+   "name": "mossy_stone_brick_slab",
+   "registry": "teamytzbuildingblocks:mossy_stone_brick_slab",
+   "numeric_id": 508,
+   "kind": "slab",
+   "zh": "苔石砖半砖",
+   "en": "Mossy Stone Brick Slab",
+   "texture": "mossy_stone_bricks",
+   "rgb": [
+    115,
+    121,
+    105
+   ]
+  },
+  {
+   "name": "mossy_stone_brick_stairs",
+   "registry": "teamytzbuildingblocks:mossy_stone_brick_stairs",
+   "numeric_id": 507,
+   "kind": "stairs",
+   "zh": "苔石砖台阶",
+   "en": "Mossy Stone Brick Stairs",
+   "texture": "mossy_stone_bricks",
+   "rgb": [
+    115,
+    121,
+    105
+   ]
+  },
+  {
+   "name": "mossy_stone_brick_wall",
+   "registry": "teamytzbuildingblocks:mossy_stone_brick_wall",
+   "numeric_id": 512,
+   "kind": "wall",
+   "zh": "苔石砖墙",
+   "en": "Mossy Stone Brick Wall",
+   "texture": "mossy_stone_bricks",
+   "rgb": [
+    115,
+    121,
+    105
+   ]
+  },
+  {
+   "name": "mud_brick_slab",
+   "registry": "teamytzbuildingblocks:mud_brick_slab",
+   "numeric_id": 470,
+   "kind": "slab",
+   "zh": "泥砖半砖",
+   "en": "Mud Brick Slab",
+   "texture": "mud_bricks",
+   "rgb": [
+    137,
+    104,
+    79
+   ]
+  },
+  {
+   "name": "mud_brick_stairs",
+   "registry": "teamytzbuildingblocks:mud_brick_stairs",
+   "numeric_id": 469,
+   "kind": "stairs",
+   "zh": "泥砖台阶",
+   "en": "Mud Brick Stairs",
+   "texture": "mud_bricks",
+   "rgb": [
+    137,
+    104,
+    79
+   ]
+  },
+  {
+   "name": "mud_brick_wall",
+   "registry": "teamytzbuildingblocks:mud_brick_wall",
+   "numeric_id": 472,
+   "kind": "wall",
+   "zh": "泥砖墙",
+   "en": "Mud Brick Wall",
+   "texture": "mud_bricks",
+   "rgb": [
+    137,
+    104,
+    79
+   ]
+  },
+  {
+   "name": "nether_brick_wall",
+   "registry": "teamytzbuildingblocks:nether_brick_wall",
+   "numeric_id": 476,
+   "kind": "wall",
+   "zh": "下界砖墙",
+   "en": "Nether Brick Wall",
+   "texture": "nether_bricks",
+   "rgb": [
+    44,
+    22,
+    26
+   ]
+  },
+  {
+   "name": "orange_concrete_slab",
+   "registry": "teamytzbuildingblocks:orange_concrete_slab",
+   "numeric_id": 614,
+   "kind": "slab",
+   "zh": "橙色混凝土半砖",
+   "en": "Orange Concrete Slab",
+   "texture": "orange_concrete",
+   "rgb": [
+    224,
+    97,
+    1
+   ]
+  },
+  {
+   "name": "orange_concrete_stairs",
+   "registry": "teamytzbuildingblocks:orange_concrete_stairs",
+   "numeric_id": 613,
+   "kind": "stairs",
+   "zh": "橙色混凝土台阶",
+   "en": "Orange Concrete Stairs",
+   "texture": "orange_concrete",
+   "rgb": [
+    224,
+    97,
+    1
+   ]
+  },
+  {
+   "name": "orange_wool_slab",
+   "registry": "teamytzbuildingblocks:orange_wool_slab",
+   "numeric_id": 566,
+   "kind": "slab",
+   "zh": "橙色羊毛半砖",
+   "en": "Orange Wool Slab",
+   "texture": "orange_wool",
+   "rgb": [
+    241,
+    118,
+    20
+   ]
+  },
+  {
+   "name": "orange_wool_stairs",
+   "registry": "teamytzbuildingblocks:orange_wool_stairs",
+   "numeric_id": 565,
+   "kind": "stairs",
+   "zh": "橙色羊毛台阶",
+   "en": "Orange Wool Stairs",
+   "texture": "orange_wool",
+   "rgb": [
+    241,
+    118,
+    20
+   ]
+  },
+  {
+   "name": "oxidized_cut_copper_slab",
+   "registry": "teamytzbuildingblocks:oxidized_cut_copper_slab",
+   "numeric_id": 534,
+   "kind": "slab",
+   "zh": "切制氧化的铜块半砖",
+   "en": "Cut Oxidized Copper Slab",
+   "texture": "oxidized_cut_copper",
+   "rgb": [
+    80,
+    154,
+    126
+   ]
+  },
+  {
+   "name": "oxidized_cut_copper_stairs",
+   "registry": "teamytzbuildingblocks:oxidized_cut_copper_stairs",
+   "numeric_id": 528,
+   "kind": "stairs",
+   "zh": "切制氧化的铜块台阶",
+   "en": "Cut Oxidized Copper Stairs",
+   "texture": "oxidized_cut_copper",
+   "rgb": [
+    80,
+    154,
+    126
+   ]
+  },
+  {
+   "name": "pale_oak_slab",
+   "registry": "teamytzbuildingblocks:pale_oak_slab",
+   "numeric_id": 385,
+   "kind": "slab",
+   "zh": "苍白橡木半砖",
+   "en": "Pale Oak Slab",
+   "texture": "pale_oak_planks",
+   "rgb": [
+    228,
+    218,
+    216
+   ]
+  },
+  {
+   "name": "pale_oak_stairs",
+   "registry": "teamytzbuildingblocks:pale_oak_stairs",
+   "numeric_id": 384,
+   "kind": "stairs",
+   "zh": "苍白橡木台阶",
+   "en": "Pale Oak Stairs",
+   "texture": "pale_oak_planks",
+   "rgb": [
+    228,
+    218,
+    216
+   ]
+  },
+  {
+   "name": "pink_concrete_slab",
+   "registry": "teamytzbuildingblocks:pink_concrete_slab",
+   "numeric_id": 629,
+   "kind": "slab",
+   "zh": "粉红色混凝土半砖",
+   "en": "Pink Concrete Slab",
+   "texture": "pink_concrete",
+   "rgb": [
+    214,
+    101,
+    143
+   ]
+  },
+  {
+   "name": "pink_concrete_stairs",
+   "registry": "teamytzbuildingblocks:pink_concrete_stairs",
+   "numeric_id": 628,
+   "kind": "stairs",
+   "zh": "粉红色混凝土台阶",
+   "en": "Pink Concrete Stairs",
+   "texture": "pink_concrete",
+   "rgb": [
+    214,
+    101,
+    143
+   ]
+  },
+  {
+   "name": "pink_wool_slab",
+   "registry": "teamytzbuildingblocks:pink_wool_slab",
+   "numeric_id": 581,
+   "kind": "slab",
+   "zh": "粉红色羊毛半砖",
+   "en": "Pink Wool Slab",
+   "texture": "pink_wool",
+   "rgb": [
+    238,
+    141,
+    172
+   ]
+  },
+  {
+   "name": "pink_wool_stairs",
+   "registry": "teamytzbuildingblocks:pink_wool_stairs",
+   "numeric_id": 580,
+   "kind": "stairs",
+   "zh": "粉红色羊毛台阶",
+   "en": "Pink Wool Stairs",
+   "texture": "pink_wool",
+   "rgb": [
+    238,
+    141,
+    172
+   ]
+  },
+  {
+   "name": "polished_andesite_slab",
+   "registry": "teamytzbuildingblocks:polished_andesite_slab",
+   "numeric_id": 415,
+   "kind": "slab",
+   "zh": "磨制安山岩半砖",
+   "en": "Polished Andesite Slab",
+   "texture": "polished_andesite",
+   "rgb": [
+    132,
+    135,
+    134
+   ]
+  },
+  {
+   "name": "polished_andesite_stairs",
+   "registry": "teamytzbuildingblocks:polished_andesite_stairs",
+   "numeric_id": 412,
+   "kind": "stairs",
+   "zh": "磨制安山岩台阶",
+   "en": "Polished Andesite Stairs",
+   "texture": "polished_andesite",
+   "rgb": [
+    132,
+    135,
+    134
+   ]
+  },
+  {
+   "name": "polished_blackstone_brick_slab",
+   "registry": "teamytzbuildingblocks:polished_blackstone_brick_slab",
+   "numeric_id": 425,
+   "kind": "slab",
+   "zh": "磨制黑石砖半砖",
+   "en": "Polished Blackstone Brick Slab",
+   "texture": "polished_blackstone_bricks",
+   "rgb": [
+    48,
+    43,
+    50
+   ]
+  },
+  {
+   "name": "polished_blackstone_brick_stairs",
+   "registry": "teamytzbuildingblocks:polished_blackstone_brick_stairs",
+   "numeric_id": 420,
+   "kind": "stairs",
+   "zh": "磨制黑石砖台阶",
+   "en": "Polished Blackstone Brick Stairs",
+   "texture": "polished_blackstone_bricks",
+   "rgb": [
+    48,
+    43,
+    50
+   ]
+  },
+  {
+   "name": "polished_blackstone_brick_wall",
+   "registry": "teamytzbuildingblocks:polished_blackstone_brick_wall",
+   "numeric_id": 429,
+   "kind": "wall",
+   "zh": "磨制黑石砖墙",
+   "en": "Polished Blackstone Brick Wall",
+   "texture": "polished_blackstone_bricks",
+   "rgb": [
+    48,
+    43,
+    50
+   ]
+  },
+  {
+   "name": "polished_blackstone_slab",
+   "registry": "teamytzbuildingblocks:polished_blackstone_slab",
+   "numeric_id": 423,
+   "kind": "slab",
+   "zh": "磨制黑石半砖",
+   "en": "Polished Blackstone Slab",
+   "texture": "polished_blackstone",
+   "rgb": [
+    53,
+    49,
+    57
+   ]
+  },
+  {
+   "name": "polished_blackstone_stairs",
+   "registry": "teamytzbuildingblocks:polished_blackstone_stairs",
+   "numeric_id": 419,
+   "kind": "stairs",
+   "zh": "磨制黑石台阶",
+   "en": "Polished Blackstone Stairs",
+   "texture": "polished_blackstone",
+   "rgb": [
+    53,
+    49,
+    57
+   ]
+  },
+  {
+   "name": "polished_blackstone_wall",
+   "registry": "teamytzbuildingblocks:polished_blackstone_wall",
+   "numeric_id": 428,
+   "kind": "wall",
+   "zh": "磨制黑石墙",
+   "en": "Polished Blackstone Wall",
+   "texture": "polished_blackstone",
+   "rgb": [
+    53,
+    49,
+    57
+   ]
+  },
+  {
+   "name": "polished_cinnabar_slab",
+   "registry": "teamytzbuildingblocks:polished_cinnabar_slab",
+   "numeric_id": 545,
+   "kind": "slab",
+   "zh": "磨制朱砂块半砖",
+   "en": "Polished Cinnabar Slab",
+   "texture": "polished_cinnabar",
+   "rgb": [
+    153,
+    58,
+    55
+   ]
+  },
+  {
+   "name": "polished_cinnabar_stairs",
+   "registry": "teamytzbuildingblocks:polished_cinnabar_stairs",
+   "numeric_id": 540,
+   "kind": "stairs",
+   "zh": "磨制朱砂块台阶",
+   "en": "Polished Cinnabar Stairs",
+   "texture": "polished_cinnabar",
+   "rgb": [
+    153,
+    58,
+    55
+   ]
+  },
+  {
+   "name": "polished_cinnabar_wall",
+   "registry": "teamytzbuildingblocks:polished_cinnabar_wall",
+   "numeric_id": 549,
+   "kind": "wall",
+   "zh": "磨制朱砂块墙",
+   "en": "Polished Cinnabar Wall",
+   "texture": "polished_cinnabar",
+   "rgb": [
+    153,
+    58,
+    55
+   ]
+  },
+  {
+   "name": "polished_deepslate_slab",
+   "registry": "teamytzbuildingblocks:polished_deepslate_slab",
+   "numeric_id": 445,
+   "kind": "slab",
+   "zh": "磨制深板岩半砖",
+   "en": "Polished Deepslate Slab",
+   "texture": "polished_deepslate",
+   "rgb": [
+    72,
+    73,
+    73
+   ]
+  },
+  {
+   "name": "polished_deepslate_stairs",
+   "registry": "teamytzbuildingblocks:polished_deepslate_stairs",
+   "numeric_id": 438,
+   "kind": "stairs",
+   "zh": "磨制深板岩台阶",
+   "en": "Polished Deepslate Stairs",
+   "texture": "polished_deepslate",
+   "rgb": [
+    72,
+    73,
+    73
+   ]
+  },
+  {
+   "name": "polished_deepslate_wall",
+   "registry": "teamytzbuildingblocks:polished_deepslate_wall",
+   "numeric_id": 450,
+   "kind": "wall",
+   "zh": "磨制深板岩墙",
+   "en": "Polished Deepslate Wall",
+   "texture": "polished_deepslate",
+   "rgb": [
+    72,
+    73,
+    73
+   ]
+  },
+  {
+   "name": "polished_diorite_slab",
+   "registry": "teamytzbuildingblocks:polished_diorite_slab",
+   "numeric_id": 455,
+   "kind": "slab",
+   "zh": "磨制闪长岩半砖",
+   "en": "Polished Diorite Slab",
+   "texture": "polished_diorite",
+   "rgb": [
+    193,
+    193,
+    195
+   ]
+  },
+  {
+   "name": "polished_diorite_stairs",
+   "registry": "teamytzbuildingblocks:polished_diorite_stairs",
+   "numeric_id": 452,
+   "kind": "stairs",
+   "zh": "磨制闪长岩台阶",
+   "en": "Polished Diorite Stairs",
+   "texture": "polished_diorite",
+   "rgb": [
+    193,
+    193,
+    195
+   ]
+  },
+  {
+   "name": "polished_granite_slab",
+   "registry": "teamytzbuildingblocks:polished_granite_slab",
+   "numeric_id": 466,
+   "kind": "slab",
+   "zh": "磨制花岗岩半砖",
+   "en": "Polished Granite Slab",
+   "texture": "polished_granite",
+   "rgb": [
+    154,
+    107,
+    89
+   ]
+  },
+  {
+   "name": "polished_granite_stairs",
+   "registry": "teamytzbuildingblocks:polished_granite_stairs",
+   "numeric_id": 463,
+   "kind": "stairs",
+   "zh": "磨制花岗岩台阶",
+   "en": "Polished Granite Stairs",
+   "texture": "polished_granite",
+   "rgb": [
+    154,
+    107,
+    89
+   ]
+  },
+  {
+   "name": "polished_sulfur_slab",
+   "registry": "teamytzbuildingblocks:polished_sulfur_slab",
+   "numeric_id": 553,
+   "kind": "slab",
+   "zh": "磨制硫磺块半砖",
+   "en": "Polished Sulfur Slab",
+   "texture": "polished_sulfur",
+   "rgb": [
+    188,
+    170,
+    91
+   ]
+  },
+  {
+   "name": "polished_sulfur_stairs",
+   "registry": "teamytzbuildingblocks:polished_sulfur_stairs",
+   "numeric_id": 550,
+   "kind": "stairs",
+   "zh": "磨制硫磺块台阶",
+   "en": "Polished Sulfur Stairs",
+   "texture": "polished_sulfur",
+   "rgb": [
+    188,
+    170,
+    91
+   ]
+  },
+  {
+   "name": "polished_sulfur_wall",
+   "registry": "teamytzbuildingblocks:polished_sulfur_wall",
+   "numeric_id": 559,
+   "kind": "wall",
+   "zh": "磨制硫磺块墙",
+   "en": "Polished Sulfur Wall",
+   "texture": "polished_sulfur",
+   "rgb": [
+    188,
+    170,
+    91
+   ]
+  },
+  {
+   "name": "polished_tuff_slab",
+   "registry": "teamytzbuildingblocks:polished_tuff_slab",
+   "numeric_id": 517,
+   "kind": "slab",
+   "zh": "磨制凝灰岩半砖",
+   "en": "Polished Tuff Slab",
+   "texture": "polished_tuff",
+   "rgb": [
+    98,
+    104,
+    100
+   ]
+  },
+  {
+   "name": "polished_tuff_stairs",
+   "registry": "teamytzbuildingblocks:polished_tuff_stairs",
+   "numeric_id": 514,
+   "kind": "stairs",
+   "zh": "磨制凝灰岩台阶",
+   "en": "Polished Tuff Stairs",
+   "texture": "polished_tuff",
+   "rgb": [
+    98,
+    104,
+    100
+   ]
+  },
+  {
+   "name": "polished_tuff_wall",
+   "registry": "teamytzbuildingblocks:polished_tuff_wall",
+   "numeric_id": 523,
+   "kind": "wall",
+   "zh": "磨制凝灰岩墙",
+   "en": "Polished Tuff Wall",
+   "texture": "polished_tuff",
+   "rgb": [
+    98,
+    104,
+    100
+   ]
+  },
+  {
+   "name": "poplar_slab",
+   "registry": "teamytzbuildingblocks:poplar_slab",
+   "numeric_id": 394,
+   "kind": "slab",
+   "zh": "杨木半砖",
+   "en": "Poplar Slab",
+   "texture": "poplar_planks",
+   "rgb": [
+    150,
+    137,
+    127
+   ]
+  },
+  {
+   "name": "poplar_stairs",
+   "registry": "teamytzbuildingblocks:poplar_stairs",
+   "numeric_id": 393,
+   "kind": "stairs",
+   "zh": "杨木台阶",
+   "en": "Poplar Stairs",
+   "texture": "poplar_planks",
+   "rgb": [
+    150,
+    137,
+    127
+   ]
+  },
+  {
+   "name": "prismarine_brick_slab",
+   "registry": "teamytzbuildingblocks:prismarine_brick_slab",
+   "numeric_id": 485,
+   "kind": "slab",
+   "zh": "海晶石砖半砖",
+   "en": "Prismarine Brick Slab",
+   "texture": "prismarine_bricks",
+   "rgb": [
+    99,
+    172,
+    158
+   ]
+  },
+  {
+   "name": "prismarine_brick_stairs",
+   "registry": "teamytzbuildingblocks:prismarine_brick_stairs",
+   "numeric_id": 480,
+   "kind": "stairs",
+   "zh": "海晶石砖台阶",
+   "en": "Prismarine Brick Stairs",
+   "texture": "prismarine_bricks",
+   "rgb": [
+    99,
+    172,
+    158
+   ]
+  },
+  {
+   "name": "prismarine_slab",
+   "registry": "teamytzbuildingblocks:prismarine_slab",
+   "numeric_id": 483,
+   "kind": "slab",
+   "zh": "海晶石半砖",
+   "en": "Prismarine Slab",
+   "texture": "prismarine",
+   "rgb": [
+    99,
+    156,
+    151
+   ]
+  },
+  {
+   "name": "prismarine_stairs",
+   "registry": "teamytzbuildingblocks:prismarine_stairs",
+   "numeric_id": 479,
+   "kind": "stairs",
+   "zh": "海晶石台阶",
+   "en": "Prismarine Stairs",
+   "texture": "prismarine",
+   "rgb": [
+    99,
+    156,
+    151
+   ]
+  },
+  {
+   "name": "prismarine_wall",
+   "registry": "teamytzbuildingblocks:prismarine_wall",
+   "numeric_id": 487,
+   "kind": "wall",
+   "zh": "海晶石墙",
+   "en": "Prismarine Wall",
+   "texture": "prismarine",
+   "rgb": [
+    99,
+    156,
+    151
+   ]
+  },
+  {
+   "name": "purple_concrete_slab",
+   "registry": "teamytzbuildingblocks:purple_concrete_slab",
+   "numeric_id": 641,
+   "kind": "slab",
+   "zh": "紫色混凝土半砖",
+   "en": "Purple Concrete Slab",
+   "texture": "purple_concrete",
+   "rgb": [
+    100,
+    32,
+    156
+   ]
+  },
+  {
+   "name": "purple_concrete_stairs",
+   "registry": "teamytzbuildingblocks:purple_concrete_stairs",
+   "numeric_id": 640,
+   "kind": "stairs",
+   "zh": "紫色混凝土台阶",
+   "en": "Purple Concrete Stairs",
+   "texture": "purple_concrete",
+   "rgb": [
+    100,
+    32,
+    156
+   ]
+  },
+  {
+   "name": "purple_wool_slab",
+   "registry": "teamytzbuildingblocks:purple_wool_slab",
+   "numeric_id": 593,
+   "kind": "slab",
+   "zh": "紫色羊毛半砖",
+   "en": "Purple Wool Slab",
+   "texture": "purple_wool",
+   "rgb": [
+    122,
+    42,
+    173
+   ]
+  },
+  {
+   "name": "purple_wool_stairs",
+   "registry": "teamytzbuildingblocks:purple_wool_stairs",
+   "numeric_id": 592,
+   "kind": "stairs",
+   "zh": "紫色羊毛台阶",
+   "en": "Purple Wool Stairs",
+   "texture": "purple_wool",
+   "rgb": [
+    122,
+    42,
+    173
+   ]
+  },
+  {
+   "name": "red_concrete_slab",
+   "registry": "teamytzbuildingblocks:red_concrete_slab",
+   "numeric_id": 653,
+   "kind": "slab",
+   "zh": "红色混凝土半砖",
+   "en": "Red Concrete Slab",
+   "texture": "red_concrete",
+   "rgb": [
+    142,
+    33,
+    33
+   ]
+  },
+  {
+   "name": "red_concrete_stairs",
+   "registry": "teamytzbuildingblocks:red_concrete_stairs",
+   "numeric_id": 652,
+   "kind": "stairs",
+   "zh": "红色混凝土台阶",
+   "en": "Red Concrete Stairs",
+   "texture": "red_concrete",
+   "rgb": [
+    142,
+    33,
+    33
+   ]
+  },
+  {
+   "name": "red_nether_brick_slab",
+   "registry": "teamytzbuildingblocks:red_nether_brick_slab",
+   "numeric_id": 474,
+   "kind": "slab",
+   "zh": "红色下界砖半砖",
+   "en": "Red Nether Brick Slab",
+   "texture": "red_nether_bricks",
+   "rgb": [
+    70,
+    7,
+    9
+   ]
+  },
+  {
+   "name": "red_nether_brick_stairs",
+   "registry": "teamytzbuildingblocks:red_nether_brick_stairs",
+   "numeric_id": 473,
+   "kind": "stairs",
+   "zh": "红色下界砖台阶",
+   "en": "Red Nether Brick Stairs",
+   "texture": "red_nether_bricks",
+   "rgb": [
+    70,
+    7,
+    9
+   ]
+  },
+  {
+   "name": "red_nether_brick_wall",
+   "registry": "teamytzbuildingblocks:red_nether_brick_wall",
+   "numeric_id": 477,
+   "kind": "wall",
+   "zh": "红色下界砖墙",
+   "en": "Red Nether Brick Wall",
+   "texture": "red_nether_bricks",
+   "rgb": [
+    70,
+    7,
+    9
+   ]
+  },
+  {
+   "name": "red_sandstone_wall",
+   "registry": "teamytzbuildingblocks:red_sandstone_wall",
+   "numeric_id": 505,
+   "kind": "wall",
+   "zh": "红砂岩墙",
+   "en": "Red Sandstone Wall",
+   "texture": "red_sandstone",
+   "rgb": [
+    187,
+    99,
+    29
+   ]
+  },
+  {
+   "name": "red_wool_slab",
+   "registry": "teamytzbuildingblocks:red_wool_slab",
+   "numeric_id": 605,
+   "kind": "slab",
+   "zh": "红色羊毛半砖",
+   "en": "Red Wool Slab",
+   "texture": "red_wool",
+   "rgb": [
+    161,
+    39,
+    35
+   ]
+  },
+  {
+   "name": "red_wool_stairs",
+   "registry": "teamytzbuildingblocks:red_wool_stairs",
+   "numeric_id": 604,
+   "kind": "stairs",
+   "zh": "红色羊毛台阶",
+   "en": "Red Wool Stairs",
+   "texture": "red_wool",
+   "rgb": [
+    161,
+    39,
+    35
+   ]
+  },
+  {
+   "name": "resin_brick_slab",
+   "registry": "teamytzbuildingblocks:resin_brick_slab",
+   "numeric_id": 492,
+   "kind": "slab",
+   "zh": "树脂砖半砖",
+   "en": "Resin Brick Slab",
+   "texture": "resin_bricks",
+   "rgb": [
+    206,
+    88,
+    24
+   ]
+  },
+  {
+   "name": "resin_brick_stairs",
+   "registry": "teamytzbuildingblocks:resin_brick_stairs",
+   "numeric_id": 491,
+   "kind": "stairs",
+   "zh": "树脂砖台阶",
+   "en": "Resin Brick Stairs",
+   "texture": "resin_bricks",
+   "rgb": [
+    206,
+    88,
+    24
+   ]
+  },
+  {
+   "name": "resin_brick_wall",
+   "registry": "teamytzbuildingblocks:resin_brick_wall",
+   "numeric_id": 494,
+   "kind": "wall",
+   "zh": "树脂砖墙",
+   "en": "Resin Brick Wall",
+   "texture": "resin_bricks",
+   "rgb": [
+    206,
+    88,
+    24
+   ]
+  },
+  {
+   "name": "sandstone_wall",
+   "registry": "teamytzbuildingblocks:sandstone_wall",
+   "numeric_id": 506,
+   "kind": "wall",
+   "zh": "砂岩墙",
+   "en": "Sandstone Wall",
+   "texture": "sandstone",
+   "rgb": [
+    216,
+    203,
+    156
+   ]
+  },
+  {
+   "name": "smooth_quartz_slab",
+   "registry": "teamytzbuildingblocks:smooth_quartz_slab",
+   "numeric_id": 489,
+   "kind": "slab",
+   "zh": "平滑石英块半砖",
+   "en": "Smooth Quartz Slab",
+   "texture": "quartz_block_bottom",
+   "rgb": [
+    237,
+    230,
+    224
+   ]
+  },
+  {
+   "name": "smooth_quartz_stairs",
+   "registry": "teamytzbuildingblocks:smooth_quartz_stairs",
+   "numeric_id": 488,
+   "kind": "stairs",
+   "zh": "平滑石英块台阶",
+   "en": "Smooth Quartz Stairs",
+   "texture": "quartz_block_bottom",
+   "rgb": [
+    237,
+    230,
+    224
+   ]
+  },
+  {
+   "name": "smooth_red_sandstone_slab",
+   "registry": "teamytzbuildingblocks:smooth_red_sandstone_slab",
+   "numeric_id": 501,
+   "kind": "slab",
+   "zh": "Smooth红砂岩半砖",
+   "en": "Smooth Red Sandstone Slab",
+   "texture": "red_sandstone_top",
+   "rgb": [
+    181,
+    98,
+    31
+   ]
+  },
+  {
+   "name": "smooth_red_sandstone_stairs",
+   "registry": "teamytzbuildingblocks:smooth_red_sandstone_stairs",
+   "numeric_id": 495,
+   "kind": "stairs",
+   "zh": "Smooth红砂岩台阶",
+   "en": "Smooth Red Sandstone Stairs",
+   "texture": "red_sandstone_top",
+   "rgb": [
+    181,
+    98,
+    31
+   ]
+  },
+  {
+   "name": "smooth_sandstone_slab",
+   "registry": "teamytzbuildingblocks:smooth_sandstone_slab",
+   "numeric_id": 503,
+   "kind": "slab",
+   "zh": "平滑砂岩半砖",
+   "en": "Smooth Sandstone Slab",
+   "texture": "sandstone_top",
+   "rgb": [
+    224,
+    214,
+    170
+   ]
+  },
+  {
+   "name": "smooth_sandstone_stairs",
+   "registry": "teamytzbuildingblocks:smooth_sandstone_stairs",
+   "numeric_id": 496,
+   "kind": "stairs",
+   "zh": "平滑砂岩台阶",
+   "en": "Smooth Sandstone Stairs",
+   "texture": "sandstone_top",
+   "rgb": [
+    224,
+    214,
+    170
+   ]
+  },
+  {
+   "name": "smooth_stone_slab",
+   "registry": "teamytzbuildingblocks:smooth_stone_slab",
+   "numeric_id": 510,
+   "kind": "slab",
+   "zh": "平滑石头半砖",
+   "en": "Smooth Stone Slab",
+   "texture": "smooth_stone_slab_side",
+   "rgb": [
+    168,
+    168,
+    168
+   ]
+  },
+  {
+   "name": "stone_brick_wall",
+   "registry": "teamytzbuildingblocks:stone_brick_wall",
+   "numeric_id": 513,
+   "kind": "wall",
+   "zh": "石砖墙",
+   "en": "Stone Brick Wall",
+   "texture": "stone_bricks",
+   "rgb": [
+    122,
+    122,
+    122
+   ]
+  },
+  {
+   "name": "sulfur_brick_slab",
+   "registry": "teamytzbuildingblocks:sulfur_brick_slab",
+   "numeric_id": 557,
+   "kind": "slab",
+   "zh": "硫磺砖半砖",
+   "en": "Sulfur Brick Slab",
+   "texture": "sulfur_bricks",
+   "rgb": [
+    187,
+    168,
+    91
+   ]
+  },
+  {
+   "name": "sulfur_brick_stairs",
+   "registry": "teamytzbuildingblocks:sulfur_brick_stairs",
+   "numeric_id": 552,
+   "kind": "stairs",
+   "zh": "硫磺砖台阶",
+   "en": "Sulfur Brick Stairs",
+   "texture": "sulfur_bricks",
+   "rgb": [
+    187,
+    168,
+    91
+   ]
+  },
+  {
+   "name": "sulfur_brick_wall",
+   "registry": "teamytzbuildingblocks:sulfur_brick_wall",
+   "numeric_id": 561,
+   "kind": "wall",
+   "zh": "硫磺砖墙",
+   "en": "Sulfur Brick Wall",
+   "texture": "sulfur_bricks",
+   "rgb": [
+    187,
+    168,
+    91
+   ]
+  },
+  {
+   "name": "sulfur_slab",
+   "registry": "teamytzbuildingblocks:sulfur_slab",
+   "numeric_id": 555,
+   "kind": "slab",
+   "zh": "硫磺块半砖",
+   "en": "Sulfur Slab",
+   "texture": "sulfur",
+   "rgb": [
+    190,
+    175,
+    102
+   ]
+  },
+  {
+   "name": "sulfur_stairs",
+   "registry": "teamytzbuildingblocks:sulfur_stairs",
+   "numeric_id": 551,
+   "kind": "stairs",
+   "zh": "硫磺块台阶",
+   "en": "Sulfur Stairs",
+   "texture": "sulfur",
+   "rgb": [
+    190,
+    175,
+    102
+   ]
+  },
+  {
+   "name": "sulfur_wall",
+   "registry": "teamytzbuildingblocks:sulfur_wall",
+   "numeric_id": 560,
+   "kind": "wall",
+   "zh": "硫磺块墙",
+   "en": "Sulfur Wall",
+   "texture": "sulfur",
+   "rgb": [
+    190,
+    175,
+    102
+   ]
+  },
+  {
+   "name": "tuff_brick_slab",
+   "registry": "teamytzbuildingblocks:tuff_brick_slab",
+   "numeric_id": 521,
+   "kind": "slab",
+   "zh": "凝灰岩砖半砖",
+   "en": "Tuff Brick Slab",
+   "texture": "tuff_bricks",
+   "rgb": [
+    98,
+    103,
+    95
+   ]
+  },
+  {
+   "name": "tuff_brick_stairs",
+   "registry": "teamytzbuildingblocks:tuff_brick_stairs",
+   "numeric_id": 516,
+   "kind": "stairs",
+   "zh": "凝灰岩砖台阶",
+   "en": "Tuff Brick Stairs",
+   "texture": "tuff_bricks",
+   "rgb": [
+    98,
+    103,
+    95
+   ]
+  },
+  {
+   "name": "tuff_brick_wall",
+   "registry": "teamytzbuildingblocks:tuff_brick_wall",
+   "numeric_id": 525,
+   "kind": "wall",
+   "zh": "凝灰岩砖墙",
+   "en": "Tuff Brick Wall",
+   "texture": "tuff_bricks",
+   "rgb": [
+    98,
+    103,
+    95
+   ]
+  },
+  {
+   "name": "tuff_slab",
+   "registry": "teamytzbuildingblocks:tuff_slab",
+   "numeric_id": 519,
+   "kind": "slab",
+   "zh": "凝灰岩半砖",
+   "en": "Tuff Slab",
+   "texture": "tuff",
+   "rgb": [
+    108,
+    109,
+    103
+   ]
+  },
+  {
+   "name": "tuff_stairs",
+   "registry": "teamytzbuildingblocks:tuff_stairs",
+   "numeric_id": 515,
+   "kind": "stairs",
+   "zh": "凝灰岩台阶",
+   "en": "Tuff Stairs",
+   "texture": "tuff",
+   "rgb": [
+    108,
+    109,
+    103
+   ]
+  },
+  {
+   "name": "tuff_wall",
+   "registry": "teamytzbuildingblocks:tuff_wall",
+   "numeric_id": 524,
+   "kind": "wall",
+   "zh": "凝灰岩墙",
+   "en": "Tuff Wall",
+   "texture": "tuff",
+   "rgb": [
+    108,
+    109,
+    103
+   ]
+  },
+  {
+   "name": "warped_slab",
+   "registry": "teamytzbuildingblocks:warped_slab",
+   "numeric_id": 403,
+   "kind": "slab",
+   "zh": "诡异菌木半砖",
+   "en": "Warped Slab",
+   "texture": "warped_planks",
+   "rgb": [
+    43,
+    105,
+    99
+   ]
+  },
+  {
+   "name": "warped_stairs",
+   "registry": "teamytzbuildingblocks:warped_stairs",
+   "numeric_id": 402,
+   "kind": "stairs",
+   "zh": "诡异菌木台阶",
+   "en": "Warped Stairs",
+   "texture": "warped_planks",
+   "rgb": [
+    43,
+    105,
+    99
+   ]
+  },
+  {
+   "name": "weathered_cut_copper_slab",
+   "registry": "teamytzbuildingblocks:weathered_cut_copper_slab",
+   "numeric_id": 536,
+   "kind": "slab",
+   "zh": "切制风化的铜块半砖",
+   "en": "Cut Weathered Copper Slab",
+   "texture": "weathered_cut_copper",
+   "rgb": [
+    109,
+    145,
+    108
+   ]
+  },
+  {
+   "name": "weathered_cut_copper_stairs",
+   "registry": "teamytzbuildingblocks:weathered_cut_copper_stairs",
+   "numeric_id": 529,
+   "kind": "stairs",
+   "zh": "切制风化的铜块台阶",
+   "en": "Cut Weathered Copper Stairs",
+   "texture": "weathered_cut_copper",
+   "rgb": [
+    109,
+    145,
+    108
+   ]
+  },
+  {
+   "name": "white_concrete_slab",
+   "registry": "teamytzbuildingblocks:white_concrete_slab",
+   "numeric_id": 611,
+   "kind": "slab",
+   "zh": "白色混凝土半砖",
+   "en": "White Concrete Slab",
+   "texture": "white_concrete",
+   "rgb": [
+    207,
+    213,
+    214
+   ]
+  },
+  {
+   "name": "white_concrete_stairs",
+   "registry": "teamytzbuildingblocks:white_concrete_stairs",
+   "numeric_id": 610,
+   "kind": "stairs",
+   "zh": "白色混凝土台阶",
+   "en": "White Concrete Stairs",
+   "texture": "white_concrete",
+   "rgb": [
+    207,
+    213,
+    214
+   ]
+  },
+  {
+   "name": "white_wool_slab",
+   "registry": "teamytzbuildingblocks:white_wool_slab",
+   "numeric_id": 563,
+   "kind": "slab",
+   "zh": "白色羊毛半砖",
+   "en": "White Wool Slab",
+   "texture": "white_wool",
+   "rgb": [
+    234,
+    236,
+    237
+   ]
+  },
+  {
+   "name": "white_wool_stairs",
+   "registry": "teamytzbuildingblocks:white_wool_stairs",
+   "numeric_id": 562,
+   "kind": "stairs",
+   "zh": "白色羊毛台阶",
+   "en": "White Wool Stairs",
+   "texture": "white_wool",
+   "rgb": [
+    234,
+    236,
+    237
+   ]
+  },
+  {
+   "name": "yellow_concrete_slab",
+   "registry": "teamytzbuildingblocks:yellow_concrete_slab",
+   "numeric_id": 623,
+   "kind": "slab",
+   "zh": "黄色混凝土半砖",
+   "en": "Yellow Concrete Slab",
+   "texture": "yellow_concrete",
+   "rgb": [
+    241,
+    175,
+    21
+   ]
+  },
+  {
+   "name": "yellow_concrete_stairs",
+   "registry": "teamytzbuildingblocks:yellow_concrete_stairs",
+   "numeric_id": 622,
+   "kind": "stairs",
+   "zh": "黄色混凝土台阶",
+   "en": "Yellow Concrete Stairs",
+   "texture": "yellow_concrete",
+   "rgb": [
+    241,
+    175,
+    21
+   ]
+  },
+  {
+   "name": "yellow_wool_slab",
+   "registry": "teamytzbuildingblocks:yellow_wool_slab",
+   "numeric_id": 575,
+   "kind": "slab",
+   "zh": "黄色羊毛半砖",
+   "en": "Yellow Wool Slab",
+   "texture": "yellow_wool",
+   "rgb": [
+    249,
+    198,
+    40
+   ]
+  },
+  {
+   "name": "yellow_wool_stairs",
+   "registry": "teamytzbuildingblocks:yellow_wool_stairs",
+   "numeric_id": 574,
+   "kind": "stairs",
+   "zh": "黄色羊毛台阶",
+   "en": "Yellow Wool Stairs",
+   "texture": "yellow_wool",
+   "rgb": [
+    249,
+    198,
+    40
+   ]
+  },
+  {
+   "name": "bamboo_button",
+   "registry": "teamytzbuildingblocks:bamboo_button",
+   "numeric_id": 355,
+   "kind": "button",
+   "zh": "竹按钮",
+   "en": "Bamboo Button",
+   "texture": "bamboo_planks",
+   "rgb": [
+    193,
+    173,
+    80
+   ]
+  },
+  {
+   "name": "bamboo_door",
+   "registry": "teamytzbuildingblocks:bamboo_door",
+   "numeric_id": 353,
+   "kind": "door",
+   "zh": "竹门",
+   "en": "Bamboo Door",
+   "texture": "bamboo_planks",
+   "rgb": [
+    193,
+    173,
+    80
+   ]
+  },
+  {
+   "name": "bamboo_fence",
+   "registry": "teamytzbuildingblocks:bamboo_fence",
+   "numeric_id": 351,
+   "kind": "fence",
+   "zh": "竹栅栏",
+   "en": "Bamboo Fence",
+   "texture": "bamboo_planks",
+   "rgb": [
+    193,
+    173,
+    80
+   ]
+  },
+  {
+   "name": "bamboo_fence_gate",
+   "registry": "teamytzbuildingblocks:bamboo_fence_gate",
+   "numeric_id": 352,
+   "kind": "fence_gate",
+   "zh": "竹栅栏门",
+   "en": "Bamboo Fence Gate",
+   "texture": "bamboo_planks",
+   "rgb": [
+    193,
+    173,
+    80
+   ]
+  },
+  {
+   "name": "bamboo_pressure_plate",
+   "registry": "teamytzbuildingblocks:bamboo_pressure_plate",
+   "numeric_id": 356,
+   "kind": "pressure_plate",
+   "zh": "竹压力板",
+   "en": "Bamboo Pressure Plate",
+   "texture": "bamboo_planks",
+   "rgb": [
+    193,
+    173,
+    80
+   ]
+  },
+  {
+   "name": "bamboo_trapdoor",
+   "registry": "teamytzbuildingblocks:bamboo_trapdoor",
+   "numeric_id": 354,
+   "kind": "trapdoor",
+   "zh": "竹活板门",
+   "en": "Bamboo Trapdoor",
+   "texture": "bamboo_planks",
+   "rgb": [
+    193,
+    173,
+    80
+   ]
+  },
+  {
+   "name": "cherry_button",
+   "registry": "teamytzbuildingblocks:cherry_button",
+   "numeric_id": 364,
+   "kind": "button",
+   "zh": "樱花木按钮",
+   "en": "Cherry Button",
+   "texture": "cherry_planks",
+   "rgb": [
+    227,
+    179,
+    173
+   ]
+  },
+  {
+   "name": "cherry_door",
+   "registry": "teamytzbuildingblocks:cherry_door",
+   "numeric_id": 362,
+   "kind": "door",
+   "zh": "樱花木门",
+   "en": "Cherry Door",
+   "texture": "cherry_planks",
+   "rgb": [
+    227,
+    179,
+    173
+   ]
+  },
+  {
+   "name": "cherry_fence",
+   "registry": "teamytzbuildingblocks:cherry_fence",
+   "numeric_id": 360,
+   "kind": "fence",
+   "zh": "樱花木栅栏",
+   "en": "Cherry Fence",
+   "texture": "cherry_planks",
+   "rgb": [
+    227,
+    179,
+    173
+   ]
+  },
+  {
+   "name": "cherry_fence_gate",
+   "registry": "teamytzbuildingblocks:cherry_fence_gate",
+   "numeric_id": 361,
+   "kind": "fence_gate",
+   "zh": "樱花木栅栏门",
+   "en": "Cherry Fence Gate",
+   "texture": "cherry_planks",
+   "rgb": [
+    227,
+    179,
+    173
+   ]
+  },
+  {
+   "name": "cherry_pressure_plate",
+   "registry": "teamytzbuildingblocks:cherry_pressure_plate",
+   "numeric_id": 365,
+   "kind": "pressure_plate",
+   "zh": "樱花木压力板",
+   "en": "Cherry Pressure Plate",
+   "texture": "cherry_planks",
+   "rgb": [
+    227,
+    179,
+    173
+   ]
+  },
+  {
+   "name": "cherry_trapdoor",
+   "registry": "teamytzbuildingblocks:cherry_trapdoor",
+   "numeric_id": 363,
+   "kind": "trapdoor",
+   "zh": "樱花木活板门",
+   "en": "Cherry Trapdoor",
+   "texture": "cherry_planks",
+   "rgb": [
+    227,
+    179,
+    173
+   ]
+  },
+  {
+   "name": "crimson_button",
+   "registry": "teamytzbuildingblocks:crimson_button",
+   "numeric_id": 373,
+   "kind": "button",
+   "zh": "绯红菌木按钮",
+   "en": "Crimson Button",
+   "texture": "crimson_planks",
+   "rgb": [
+    101,
+    49,
+    71
+   ]
+  },
+  {
+   "name": "crimson_door",
+   "registry": "teamytzbuildingblocks:crimson_door",
+   "numeric_id": 371,
+   "kind": "door",
+   "zh": "绯红菌木门",
+   "en": "Crimson Door",
+   "texture": "crimson_planks",
+   "rgb": [
+    101,
+    49,
+    71
+   ]
+  },
+  {
+   "name": "crimson_fence",
+   "registry": "teamytzbuildingblocks:crimson_fence",
+   "numeric_id": 369,
+   "kind": "fence",
+   "zh": "绯红菌木栅栏",
+   "en": "Crimson Fence",
+   "texture": "crimson_planks",
+   "rgb": [
+    101,
+    49,
+    71
+   ]
+  },
+  {
+   "name": "crimson_fence_gate",
+   "registry": "teamytzbuildingblocks:crimson_fence_gate",
+   "numeric_id": 370,
+   "kind": "fence_gate",
+   "zh": "绯红菌木栅栏门",
+   "en": "Crimson Fence Gate",
+   "texture": "crimson_planks",
+   "rgb": [
+    101,
+    49,
+    71
+   ]
+  },
+  {
+   "name": "crimson_pressure_plate",
+   "registry": "teamytzbuildingblocks:crimson_pressure_plate",
+   "numeric_id": 374,
+   "kind": "pressure_plate",
+   "zh": "绯红菌木压力板",
+   "en": "Crimson Pressure Plate",
+   "texture": "crimson_planks",
+   "rgb": [
+    101,
+    49,
+    71
+   ]
+  },
+  {
+   "name": "crimson_trapdoor",
+   "registry": "teamytzbuildingblocks:crimson_trapdoor",
+   "numeric_id": 372,
+   "kind": "trapdoor",
+   "zh": "绯红菌木活板门",
+   "en": "Crimson Trapdoor",
+   "texture": "crimson_planks",
+   "rgb": [
+    101,
+    49,
+    71
+   ]
+  },
+  {
+   "name": "mangrove_button",
+   "registry": "teamytzbuildingblocks:mangrove_button",
+   "numeric_id": 382,
+   "kind": "button",
+   "zh": "红树木按钮",
+   "en": "Mangrove Button",
+   "texture": "mangrove_planks",
+   "rgb": [
+    118,
+    54,
+    49
+   ]
+  },
+  {
+   "name": "mangrove_door",
+   "registry": "teamytzbuildingblocks:mangrove_door",
+   "numeric_id": 380,
+   "kind": "door",
+   "zh": "红树木门",
+   "en": "Mangrove Door",
+   "texture": "mangrove_planks",
+   "rgb": [
+    118,
+    54,
+    49
+   ]
+  },
+  {
+   "name": "mangrove_fence",
+   "registry": "teamytzbuildingblocks:mangrove_fence",
+   "numeric_id": 378,
+   "kind": "fence",
+   "zh": "红树木栅栏",
+   "en": "Mangrove Fence",
+   "texture": "mangrove_planks",
+   "rgb": [
+    118,
+    54,
+    49
+   ]
+  },
+  {
+   "name": "mangrove_fence_gate",
+   "registry": "teamytzbuildingblocks:mangrove_fence_gate",
+   "numeric_id": 379,
+   "kind": "fence_gate",
+   "zh": "红树木栅栏门",
+   "en": "Mangrove Fence Gate",
+   "texture": "mangrove_planks",
+   "rgb": [
+    118,
+    54,
+    49
+   ]
+  },
+  {
+   "name": "mangrove_pressure_plate",
+   "registry": "teamytzbuildingblocks:mangrove_pressure_plate",
+   "numeric_id": 383,
+   "kind": "pressure_plate",
+   "zh": "红树木压力板",
+   "en": "Mangrove Pressure Plate",
+   "texture": "mangrove_planks",
+   "rgb": [
+    118,
+    54,
+    49
+   ]
+  },
+  {
+   "name": "mangrove_trapdoor",
+   "registry": "teamytzbuildingblocks:mangrove_trapdoor",
+   "numeric_id": 381,
+   "kind": "trapdoor",
+   "zh": "红树木活板门",
+   "en": "Mangrove Trapdoor",
+   "texture": "mangrove_planks",
+   "rgb": [
+    118,
+    54,
+    49
+   ]
+  },
+  {
+   "name": "pale_oak_button",
+   "registry": "teamytzbuildingblocks:pale_oak_button",
+   "numeric_id": 391,
+   "kind": "button",
+   "zh": "苍白橡木按钮",
+   "en": "Pale Oak Button",
+   "texture": "pale_oak_planks",
+   "rgb": [
+    228,
+    218,
+    216
+   ]
+  },
+  {
+   "name": "pale_oak_door",
+   "registry": "teamytzbuildingblocks:pale_oak_door",
+   "numeric_id": 389,
+   "kind": "door",
+   "zh": "苍白橡木门",
+   "en": "Pale Oak Door",
+   "texture": "pale_oak_planks",
+   "rgb": [
+    228,
+    218,
+    216
+   ]
+  },
+  {
+   "name": "pale_oak_fence",
+   "registry": "teamytzbuildingblocks:pale_oak_fence",
+   "numeric_id": 387,
+   "kind": "fence",
+   "zh": "苍白橡木栅栏",
+   "en": "Pale Oak Fence",
+   "texture": "pale_oak_planks",
+   "rgb": [
+    228,
+    218,
+    216
+   ]
+  },
+  {
+   "name": "pale_oak_fence_gate",
+   "registry": "teamytzbuildingblocks:pale_oak_fence_gate",
+   "numeric_id": 388,
+   "kind": "fence_gate",
+   "zh": "苍白橡木栅栏门",
+   "en": "Pale Oak Fence Gate",
+   "texture": "pale_oak_planks",
+   "rgb": [
+    228,
+    218,
+    216
+   ]
+  },
+  {
+   "name": "pale_oak_pressure_plate",
+   "registry": "teamytzbuildingblocks:pale_oak_pressure_plate",
+   "numeric_id": 392,
+   "kind": "pressure_plate",
+   "zh": "苍白橡木压力板",
+   "en": "Pale Oak Pressure Plate",
+   "texture": "pale_oak_planks",
+   "rgb": [
+    228,
+    218,
+    216
+   ]
+  },
+  {
+   "name": "pale_oak_trapdoor",
+   "registry": "teamytzbuildingblocks:pale_oak_trapdoor",
+   "numeric_id": 390,
+   "kind": "trapdoor",
+   "zh": "苍白橡木活板门",
+   "en": "Pale Oak Trapdoor",
+   "texture": "pale_oak_planks",
+   "rgb": [
+    228,
+    218,
+    216
+   ]
+  },
+  {
+   "name": "poplar_button",
+   "registry": "teamytzbuildingblocks:poplar_button",
+   "numeric_id": 400,
+   "kind": "button",
+   "zh": "杨木按钮",
+   "en": "Poplar Button",
+   "texture": "poplar_planks",
+   "rgb": [
+    150,
+    137,
+    127
+   ]
+  },
+  {
+   "name": "poplar_door",
+   "registry": "teamytzbuildingblocks:poplar_door",
+   "numeric_id": 398,
+   "kind": "door",
+   "zh": "杨木门",
+   "en": "Poplar Door",
+   "texture": "poplar_planks",
+   "rgb": [
+    150,
+    137,
+    127
+   ]
+  },
+  {
+   "name": "poplar_fence",
+   "registry": "teamytzbuildingblocks:poplar_fence",
+   "numeric_id": 396,
+   "kind": "fence",
+   "zh": "杨木栅栏",
+   "en": "Poplar Fence",
+   "texture": "poplar_planks",
+   "rgb": [
+    150,
+    137,
+    127
+   ]
+  },
+  {
+   "name": "poplar_fence_gate",
+   "registry": "teamytzbuildingblocks:poplar_fence_gate",
+   "numeric_id": 397,
+   "kind": "fence_gate",
+   "zh": "杨木栅栏门",
+   "en": "Poplar Fence Gate",
+   "texture": "poplar_planks",
+   "rgb": [
+    150,
+    137,
+    127
+   ]
+  },
+  {
+   "name": "poplar_pressure_plate",
+   "registry": "teamytzbuildingblocks:poplar_pressure_plate",
+   "numeric_id": 401,
+   "kind": "pressure_plate",
+   "zh": "杨木压力板",
+   "en": "Poplar Pressure Plate",
+   "texture": "poplar_planks",
+   "rgb": [
+    150,
+    137,
+    127
+   ]
+  },
+  {
+   "name": "poplar_trapdoor",
+   "registry": "teamytzbuildingblocks:poplar_trapdoor",
+   "numeric_id": 399,
+   "kind": "trapdoor",
+   "zh": "杨木活板门",
+   "en": "Poplar Trapdoor",
+   "texture": "poplar_planks",
+   "rgb": [
+    150,
+    137,
+    127
+   ]
+  },
+  {
+   "name": "warped_button",
+   "registry": "teamytzbuildingblocks:warped_button",
+   "numeric_id": 409,
+   "kind": "button",
+   "zh": "诡异菌木按钮",
+   "en": "Warped Button",
+   "texture": "warped_planks",
+   "rgb": [
+    43,
+    105,
+    99
+   ]
+  },
+  {
+   "name": "warped_door",
+   "registry": "teamytzbuildingblocks:warped_door",
+   "numeric_id": 407,
+   "kind": "door",
+   "zh": "诡异菌木门",
+   "en": "Warped Door",
+   "texture": "warped_planks",
+   "rgb": [
+    43,
+    105,
+    99
+   ]
+  },
+  {
+   "name": "warped_fence",
+   "registry": "teamytzbuildingblocks:warped_fence",
+   "numeric_id": 405,
+   "kind": "fence",
+   "zh": "诡异菌木栅栏",
+   "en": "Warped Fence",
+   "texture": "warped_planks",
+   "rgb": [
+    43,
+    105,
+    99
+   ]
+  },
+  {
+   "name": "warped_fence_gate",
+   "registry": "teamytzbuildingblocks:warped_fence_gate",
+   "numeric_id": 406,
+   "kind": "fence_gate",
+   "zh": "诡异菌木栅栏门",
+   "en": "Warped Fence Gate",
+   "texture": "warped_planks",
+   "rgb": [
+    43,
+    105,
+    99
+   ]
+  },
+  {
+   "name": "warped_pressure_plate",
+   "registry": "teamytzbuildingblocks:warped_pressure_plate",
+   "numeric_id": 410,
+   "kind": "pressure_plate",
+   "zh": "诡异菌木压力板",
+   "en": "Warped Pressure Plate",
+   "texture": "warped_planks",
+   "rgb": [
+    43,
+    105,
+    99
+   ]
+  },
+  {
+   "name": "warped_trapdoor",
+   "registry": "teamytzbuildingblocks:warped_trapdoor",
+   "numeric_id": 408,
+   "kind": "trapdoor",
+   "zh": "诡异菌木活板门",
+   "en": "Warped Trapdoor",
+   "texture": "warped_planks",
+   "rgb": [
+    43,
+    105,
+    99
+   ]
+  }
+ ]
+}

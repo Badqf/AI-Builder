@@ -1,0 +1,56 @@
+# 暮色暖砂岩礼拜堂 —— 人字顶主堂与金肋穹顶钟塔的非对称组合
+# 主堂：东西巨幅尖拱长窗、北面蓝玻璃圆窗、南面红玫瑰窗；
+# 屋顶两小一大三只老虎窗，中间一只放大为带金顶的主老虎窗；
+# 南立面由玫瑰窗与尖拱门统领，北立面保持安静，整体庄重而不对称。
+script "暮色暖砂岩礼拜堂" version 1
+
+palette {
+    ground = grass
+    path = stone
+    wall = smooth_sandstone
+    trim = stone_bricks
+    accent = gold_block
+    floor = planks_oak
+    roof = planks_dark_oak
+    glass = glass_blue
+    rose = glass_red
+    lamp = glowstone
+    furniture = planks_dark_oak
+    bookshelf = bookshelf
+    cloth = wool_red
+    plant = leaves_oak
+}
+
+site 64 x 60 {
+    ground = ground
+    path from (40, 0, 59) to (40, 0, 48) width 3 material path
+}
+
+module hall chapel at (24, 0, 10) size (32, 18, 40) {
+    walls material wall thickness 2 plinth trim plinth_height 3 cornice trim cornice_height 2 quoins trim quoin_base trim
+    windows along east west every 24 width 7 height 9 material glass trim trim mullions arch hood accent
+    oculi along north every 8 size 5 at 9 material glass trim trim
+    door south center width 7 height 15 material trim arch
+    roof gable material roof height 16 ridge accent axis z eaves 3 rose rose bargeboard accent dormers 3 material roof glass glass crown
+    gable bands trim ring trim arches trim finial accent
+    stringcourse trim at 4
+    stringcourse accent at 13
+    buttresses along west east every 12 offset 13 material trim width 1 height 12 cap accent
+    pilasters along south every 12 offset 9 material trim width 1 height 15 base trim cap accent
+
+    bookshelves along east height 4 material bookshelf
+    benches rows 4 length 11 material furniture
+    chandeliers count 3 material lamp
+    planters along west count 3 material plant
+    tapestries along north count 2 material cloth
+}
+
+module tower belltower at (4, 0, 30) size (14, 34, 14) {
+    walls material wall thickness 2 plinth trim plinth_height 3 cornice trim cornice_height 2 quoins trim quoin_base trim
+    windows along south west every 10 width 3 height 5 material glass tiers 3 tier_spacing 10 trim trim mullions arch hood accent
+    oculi along east north every 10 size 5 at 22 material rose trim trim
+    stringcourse trim at 4
+    stringcourse accent at 13
+    pilasters along north south east west every 10 offset 1 material trim width 1 height 32 base trim cap accent
+    roof dome material roof height 12 finial accent ribs accent eaves 1
+}

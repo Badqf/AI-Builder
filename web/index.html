@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#edf3ee">
+  <title>AI-Builder 建筑工坊 · 把一句话筑成一座地标</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="frame">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="AI-Builder 建筑工坊">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M4.5 27V13.2C4.5 7.7 9.4 3.3 16 3.3s11.5 4.4 11.5 9.9V27" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M11 27V14.2c0-3 2.2-5.4 5-5.4s5 2.4 5 5.4V27" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M2.5 27h27M16 3.3V1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-word">AI-Builder <span>建筑工坊</span></span>
+      </a>
+      <div class="topbar-right">
+        <button id="saves-open-btn" class="saves-trigger" type="button" aria-haspopup="dialog" aria-controls="saves-dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4.3 7.6 12 12l7.7-4.4M12 12v8.7M8 5.2l8 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span>存档库</span>
+          <span id="saves-count" class="saves-badge" hidden>0</span>
+        </button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换至暗色模式" title="切换至暗色模式">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.3A8.6 8.6 0 0 1 9.7 3.6 8.6 8.6 0 1 0 20.4 14.3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.35 5.35l1.56 1.56M17.09 17.09l1.56 1.56M18.65 5.35l-1.56 1.56M6.91 17.09l-1.56 1.56" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span id="theme-toggle-label" class="theme-toggle-label">暗色模式</span>
+        </button>
+        <span class="local-note">本地运行 · 想法不出门</span>
+        <span id="model-status" class="status-chip" data-state="checking">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="model-status-text">正在连接本地模型</span>
+        </span>
+      </div>
+    </header>
+
+    <main id="main" class="sheet" tabindex="-1">
+      <aside class="intro" aria-labelledby="intro-title">
+        <div class="intro-copy">
+          <p class="kicker">From a sentence to a landmark</p>
+          <h1 id="intro-title">把一句话，<br><em>筑成</em>一座地标。</h1>
+          <p class="intro-lede">说出你想要的气质、配色与规模，也可以递上一张参考图。本地 AI 先把它整理成一张可反复修改的需求卡；你确认后，设计师落笔生成可预览的方案与成本估算，再由工程师逐块校验，把想象砌进一个全新的 Minecraft 存档。</p>
+        </div>
+
+        <div class="blueprint" aria-hidden="true">
+          <div class="blueprint-head"><span>图则 01</span><span>星穹圣殿 · 正立面</span></div>
+          <svg viewBox="0 0 420 292" role="presentation">
+            <defs>
+              <pattern id="bp-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path class="bp-grid-line" d="M20 0H0V20" fill="none" stroke="#3d7566" stroke-width=".55" opacity=".18"/>
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="420" height="292" fill="url(#bp-grid)"/>
+            <g class="bp-line" fill="none" stroke="#2f6658" stroke-linecap="round" stroke-linejoin="round">
+              <g opacity=".86" stroke-width="1.6">
+                <path d="M38 246h344M66 246v10M354 246v10"/>
+                <path d="M78 246v-64h264v64M70 182h280M88 170h244"/>
+                <path d="M92 246v-56M112 246v-56M132 246v-56M288 246v-56M308 246v-56M328 246v-56"/>
+                <path d="M86 190h16M106 190h16M126 190h16M282 190h16M302 190h16M322 190h16M86 236h16M106 236h16M126 236h16M282 236h16M302 236h16M322 236h16"/>
+                <path d="M146 246V196c0-11 10-19 24-19s24 8 24 19v50M232 246V196c0-11 10-19 24-19s24 8 24 19v50" opacity=".7"/>
+                <path d="M140 178c0-7 30-13 70-13s70 6 70 13"/>
+                <path d="M145 170C148 118 177 93 210 93s62 25 65 77"/>
+                <path d="M157 170c3-42 25-68 53-76M184 170c2-43 14-70 26-78M236 170c-2-43-14-70-26-78M263 170c-3-42-25-68-53-76"/>
+                <path d="M162 152h96M169 133h82M181 114h58M210 93V73M202 73h16M198 73v-7h24v7M203 66V55h14v11"/>
+                <path d="M197 54c0-5 6-9 13-9s13 4 13 9"/>
+              </g>
+              <g opacity=".5" stroke-width="1" stroke-dasharray="3 4">
+                <path d="M38 171V38h120M382 171V38H262M210 30v14M210 235v18"/>
+                <path d="M42 246V182M382 246V182"/>
+              </g>
+              <g opacity=".7" stroke-width="1">
+                <path d="M47 246V38h7M375 246V38h-7"/>
+                <path d="M38 45h10M38 170h10M374 45h10M374 170h10"/>
+              </g>
+            </g>
+            <g class="bp-brass-fill" fill="#b28655" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9" letter-spacing=".5">
+              <text x="24" y="112" transform="rotate(-90 24 112)">DOME · R8</text>
+              <text x="204" y="26" text-anchor="middle">LANTERN</text>
+              <text x="66" y="272">ENTRANCE · S</text>
+              <text x="354" y="272" text-anchor="end">SCALE 1:1</text>
+            </g>
+            <g class="bp-brass-stroke" stroke="#b28655" stroke-width="1.1" fill="none" opacity=".9">
+              <circle cx="210" cy="93" r="3"/><path d="M210 83v6M210 97v6M200 93h6M214 93h6"/>
+              <path d="M55 58h14M55 58v14M365 58h-14M365 58v14"/>
+            </g>
+          </svg>
+          <p class="blueprint-foot"><span>确定性编译</span><span>原版 1.12.2</span><span>离线写入</span></p>
+        </div>
+
+        <ol class="journey" aria-label="创作流程">
+          <li><span class="journey-num">01</span><div><strong>说出想法</strong><span>文字描述，或上传参考图并补充</span></div></li>
+          <li><span class="journey-num">02</span><div><strong>确认需求卡</strong><span>看清能实现什么、不能实现什么，可多次修改</span></div></li>
+          <li><span class="journey-num">03</span><div><strong>预览方案与估算</strong><span>先看效果、方块数、材料与耗时</span></div></li>
+          <li><span class="journey-num">04</span><div><strong>落成新存档</strong><span>确认后才施工，不覆盖旧世界</span></div></li>
+        </ol>
+      </aside>
+
+      <div class="workspace">
+        <!-- 01 · describe -->
+        <section id="compose-view" class="view compose-view" aria-labelledby="compose-title">
+          <header class="view-head">
+            <p class="eyebrow"><span>01</span> 描述你想要的建筑</p>
+            <h2 id="compose-title" tabindex="-1">今天，想建一座怎样的建筑？</h2>
+            <p class="view-lede">像跟设计师聊天一样写下你的想法。不必懂方块名称，说清楚你希望它是什么气质就好；也可以切到“图片参考＋补充”，让一张图帮你表达配色与氛围。</p>
+          </header>
+
+          <div class="mode-tabs" role="tablist" aria-label="选择描述方式">
+            <button id="tab-text" class="mode-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-text" tabindex="0" data-mode="text">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5h12M4 10h12M4 14.5h7.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span>纯文字描述</span>
+            </button>
+            <button id="tab-image" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-image" tabindex="-1" data-mode="image">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.4" cy="8.3" r="1.3" fill="currentColor"/><path d="m4.2 14.3 3.6-3.4 2.7 2.4 2-1.7 3.3 2.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>图片参考＋补充</span>
+            </button>
+          </div>
+          <p class="compose-privacy">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.4c0 4.4 3.1 8.2 7.5 9.6 4.4-1.4 7.5-5.2 7.5-9.6V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.6 11.8 2.3 2.3 4.5-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>全程在本机完成：文字、补充与参考图只交给这台电脑上的工坊服务，不会上传到外部网络。</span>
+          </p>
+
+          <div id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+            <form id="wish-form" novalidate>
+              <div class="field-head">
+                <label for="wish">你的建筑想法 <span class="required-mark" aria-hidden="true">*</span></label>
+                <span id="char-count" class="char-count" aria-hidden="true">0 / 1000</span>
+              </div>
+              <textarea id="wish" name="wish" rows="7" maxlength="1000" required aria-required="true"
+                aria-describedby="wish-hint wish-error" autocomplete="off" spellcheck="false"
+                placeholder="比如：想要一座月影观星台，深蓝屋顶配银白墙体，夜里灯光明亮，花园里有喷泉……"></textarea>
+              <p id="wish-hint" class="hint">可以写风格、配色、氛围、大小和想要的细节；越具体，需求卡越贴近你的想象。</p>
+              <p id="wish-error" class="field-error" role="alert" hidden></p>
+
+              <div class="examples" aria-label="灵感示例">
+                <span class="examples-label">没有头绪？试试</span>
+                <div class="example-list">
+                  <button type="button" class="example-chip" data-example="月影观星台">月夜观星台</button>
+                  <button type="button" class="example-chip" data-example="森语圣所">林间小圣所</button>
+                  <button type="button" class="example-chip" data-example="王庭大教堂">王庭大教堂</button>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button id="parse-btn" class="btn btn-primary" type="submit">
+                  <span class="btn-label">整理成需求卡</span>
+                  <svg class="btn-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <p class="next-note">下一步只是确认需求卡，<strong>不会立刻开工</strong>。</p>
+              </div>
+            </form>
+          </div>
+
+          <div id="panel-image" role="tabpanel" aria-labelledby="tab-image" hidden>
+            <form id="image-form" class="image-form" novalidate>
+              <fieldset class="ref-upload">
+                <legend class="ref-upload-legend">参考图 <span class="required-mark" aria-hidden="true">*</span></legend>
+                <label for="ref-file" id="ref-drop" class="ref-drop">
+                  <input id="ref-file" class="visually-hidden" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="ref-file-hint">
+                  <span class="ref-drop-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.4" cy="9.6" r="1.5" fill="currentColor"/><path d="m5 16.8 4.6-4.3 3.4 3 2.6-2.2 4.1 3.4M12 2.5v4M10 4.5l2-2 2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="ref-drop-title">点击选择参考图，或拖到这里</span>
+                  <span id="ref-file-hint" class="ref-drop-sub">支持 PNG / JPEG / WebP · 原始文件不超过 20MB · 在本机自动压缩为最长边不超过 1600 的 JPEG</span>
+                </label>
+                <div id="ref-preview" class="ref-preview" hidden>
+                  <img id="ref-thumb" class="ref-thumb" alt="" width="84" height="84">
+                  <div class="ref-file-copy">
+                    <strong id="ref-file-name"></strong>
+                    <span id="ref-file-meta"></span>
+                  </div>
+                  <div class="ref-file-actions">
+                    <label for="ref-file" class="ref-replace-btn">更换</label>
+                    <button id="ref-remove-btn" class="ref-remove-btn" type="button">移除</button>
+                  </div>
+                </div>
+                <p id="ref-processing" class="ref-processing" role="status" hidden>正在本机压缩参考图…</p>
+              </fieldset>
+
+              <fieldset class="ref-levels">
+                <legend>参考程度 <span class="ref-levels-hint">三选一 · 决定参考图影响设计的哪一面</span></legend>
+                <div class="ref-level-list">
+                  <label class="ref-level-option is-checked" for="ref-level-mood">
+                    <input type="radio" id="ref-level-mood" name="reference-level" value="mood" checked>
+                    <span class="ref-level-radio" aria-hidden="true"></span>
+                    <span class="ref-level-copy">
+                      <span class="ref-level-title">配色与氛围 <span class="ref-level-tag">默认推荐</span></span>
+                      <span class="ref-level-desc">只借主色、明暗和气质，建筑形制自由发挥。</span>
+                    </span>
+                  </label>
+                  <label class="ref-level-option" for="ref-level-style">
+                    <input type="radio" id="ref-level-style" name="reference-level" value="style">
+                    <span class="ref-level-radio" aria-hidden="true"></span>
+                    <span class="ref-level-copy">
+                      <span class="ref-level-title">风格与母题</span>
+                      <span class="ref-level-desc">借鉴风格、轮廓、装饰纹样与材料感觉，不照搬布局。</span>
+                    </span>
+                  </label>
+                  <label class="ref-level-option" for="ref-level-layout">
+                    <input type="radio" id="ref-level-layout" name="reference-level" value="layout">
+                    <span class="ref-level-radio" aria-hidden="true"></span>
+                    <span class="ref-level-copy">
+                      <span class="ref-level-title">体量与布局</span>
+                      <span class="ref-level-desc">尽量参考大轮廓、体块关系和前后层次；不是逐块复刻或精确施工图。</span>
+                    </span>
+                  </label>
+                </div>
+                <p class="ref-level-note">参考图辅助设计，不是把像素直接变成方块，也不能保证逐块还原。</p>
+              </fieldset>
+
+              <div class="field-head">
+                <label for="image-wish">补充描述 <span class="optional-mark">选填</span></label>
+                <span id="image-char-count" class="char-count" aria-hidden="true">0 / 1000</span>
+              </div>
+              <textarea id="image-wish" name="image-wish" rows="4" maxlength="1000" aria-describedby="image-hint image-wish-error"
+                autocomplete="off" spellcheck="false"
+                placeholder="可以补充：想保留哪些元素、希望建多大、配色偏冷还是偏暖、花园里想要什么……"></textarea>
+              <p id="image-hint" class="hint">不写也可以，本地视觉分析会先观察参考图。图片只在本机压缩与分析，不会上传到外部网络。</p>
+              <p id="image-wish-error" class="field-error" role="alert" hidden></p>
+
+              <div class="form-actions">
+                <button id="image-parse-btn" class="btn btn-primary" type="submit">
+                  <span class="btn-label">用参考图整理需求卡</span>
+                  <svg class="btn-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <p class="next-note">下一步只是确认需求卡，<strong>不会立刻开工</strong>。</p>
+              </div>
+            </form>
+          </div>
+
+          <section class="scope-preview" aria-labelledby="scope-preview-title">
+            <div class="scope-preview-head">
+              <h3 id="scope-preview-title">这座工坊擅长什么</h3>
+              <span>参数化地标 · 四种风格</span>
+            </div>
+            <ul class="style-list">
+              <li><span class="swatch swatch-celestial" aria-hidden="true"></span><div><strong>星穹圣殿</strong><span>明亮圣洁的古典穹顶</span></div></li>
+              <li><span class="swatch swatch-forest" aria-hidden="true"></span><div><strong>森语圣所</strong><span>白墙青绿，清新自然</span></div></li>
+              <li><span class="swatch swatch-royal" aria-hidden="true"></span><div><strong>王庭大教堂</strong><span>双塔尖顶，庄严肃穆</span></div></li>
+              <li><span class="swatch swatch-moonlit" aria-hidden="true"></span><div><strong>月影观星台</strong><span>深蓝银白，神秘梦幻</span></div></li>
+            </ul>
+          </section>
+        </section>
+
+        <!-- 02 · confirm requirement card -->
+        <section id="review-view" class="view review-view" aria-labelledby="review-title" hidden>
+          <header class="view-head review-head">
+            <div>
+              <p class="eyebrow"><span>02</span> 确认需求卡</p>
+              <h2 id="review-title" tabindex="-1">这是你要的那座建筑吗？</h2>
+            </div>
+            <span class="pending-badge"><span aria-hidden="true"></span>待确认 · 尚未开工</span>
+          </header>
+
+          <article class="req-card" aria-labelledby="card-title">
+            <header class="req-hero">
+              <div class="req-hero-copy">
+                <p class="req-overline">AI 需求卡 <span aria-hidden="true">/</span> <span id="card-original-tag">由你的描述整理</span></p>
+                <h3 id="card-title"></h3>
+                <p id="card-summary" class="req-summary"></p>
+                <div class="req-badges" aria-label="需求卡版本与参考图分析来源">
+                  <span id="card-version-badge" class="req-badge req-badge-version">第 1 版</span>
+                  <span id="card-provider-badge" class="req-badge req-badge-provider" hidden></span>
+                </div>
+              </div>
+              <div class="req-stamp" aria-hidden="true"><span>已理解</span><small>AI · BRIEF</small></div>
+            </header>
+
+            <section id="card-revision" class="revision-block" aria-labelledby="card-revision-title" hidden>
+              <div class="revision-head">
+                <h4 id="card-revision-title">本次修改</h4>
+                <span id="card-revision-range" class="revision-range" hidden></span>
+              </div>
+              <blockquote id="card-revision-feedback-wrap" class="revision-feedback" hidden>
+                <span class="revision-caption">你的反馈</span>
+                <p id="card-revision-feedback"></p>
+              </blockquote>
+              <div id="card-revision-changes-wrap" class="revision-changes-wrap">
+                <h5>修改前 → 修改后</h5>
+                <ul id="card-revision-changes" class="revision-changes"></ul>
+              </div>
+              <div id="card-revision-notes-wrap" class="revision-notes-wrap" hidden>
+                <h5>模型对反馈的理解</h5>
+                <ul id="card-revision-notes"></ul>
+              </div>
+            </section>
+
+            <section id="card-reference" class="ref-block" aria-labelledby="card-reference-title" hidden>
+              <div class="ref-block-head">
+                <h4 id="card-reference-title">参考图观察</h4>
+                <span class="ref-mode-chip"><span>参考程度</span><strong id="card-ref-level"></strong></span>
+              </div>
+              <div class="ref-block-body">
+                <figure id="card-ref-figure" class="ref-block-thumb" hidden>
+                  <img id="card-ref-thumb" alt="" width="124" height="124">
+                  <figcaption id="card-ref-name"></figcaption>
+                </figure>
+                <div class="ref-block-copy">
+                  <p id="card-ref-summary" class="ref-summary"></p>
+                  <div id="card-ref-tags-wrap" class="ref-row" hidden>
+                    <span class="ref-row-label">风格标签</span>
+                    <div id="card-ref-tags" class="ref-chips"></div>
+                  </div>
+                  <div id="card-ref-palette-wrap" class="ref-row" hidden>
+                    <span class="ref-row-label">主色</span>
+                    <div id="card-ref-palette" class="ref-palette"></div>
+                  </div>
+                  <div id="card-ref-motifs-wrap" class="ref-row" hidden>
+                    <span class="ref-row-label">母题</span>
+                    <div id="card-ref-motifs" class="ref-chips"></div>
+                  </div>
+                </div>
+              </div>
+              <dl id="card-ref-details" class="ref-details" hidden></dl>
+              <div id="card-ref-uncertain-wrap" class="ref-uncertain" hidden>
+                <h5>不确定项 · 这些地方模型没有把握，建议你重点核对</h5>
+                <ul id="card-ref-uncertain"></ul>
+              </div>
+              <div id="card-ref-notes-wrap" class="ref-notes-wrap" hidden>
+                <h5>补充观察</h5>
+                <ul id="card-ref-notes"></ul>
+              </div>
+              <p class="ref-caveat">参考图辅助设计，不是把像素直接变成方块，也不能保证逐块还原。</p>
+            </section>
+
+            <dl class="meta-grid">
+              <div>
+                <dt>建筑风格</dt>
+                <dd id="card-style"></dd>
+                <p id="card-style-note"></p>
+              </div>
+              <div>
+                <dt>屋顶形制</dt>
+                <dd id="card-roof"></dd>
+                <p id="card-roof-note"></p>
+              </div>
+              <div>
+                <dt>建筑规模</dt>
+                <dd id="card-scale"></dd>
+                <p id="card-scale-note"></p>
+              </div>
+            </dl>
+
+            <blockquote class="vision-card">
+              <span class="vision-label">整体意象</span>
+              <p id="card-vision"></p>
+            </blockquote>
+
+            <div class="card-columns">
+              <section class="card-block" aria-labelledby="card-palette-title">
+                <h4 id="card-palette-title">配色方向</h4>
+                <p id="card-palette"></p>
+                <h4 class="spaced-title">设计亮点</h4>
+                <ul id="card-highlights" class="highlight-list"></ul>
+              </section>
+              <section class="card-block card-block-tinted" aria-labelledby="card-features-title">
+                <h4 id="card-features-title">将为你实现</h4>
+                <p id="card-garden" class="garden-note"></p>
+                <div id="card-features" class="feature-tags"></div>
+                <p id="card-counts" class="garden-counts"></p>
+              </section>
+            </div>
+
+            <div id="card-assumptions-wrap" class="card-note" hidden>
+              <h4>设计师替你做的默认选择</h4>
+              <ul id="card-assumptions"></ul>
+            </div>
+
+            <div id="card-unsupported-wrap" class="boundary-note" hidden>
+              <div class="boundary-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><path d="M10 2.8 18 17H2L10 2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 7.5v4.6M10 14.5v.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <h4>这些愿望，这次不会实现</h4>
+                <p>你的描述里有超出当前工坊能力的部分。先坦诚告诉你，不假装做到：</p>
+                <ul id="card-unsupported"></ul>
+              </div>
+            </div>
+
+            <footer class="req-scope">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.4c0 4.4 3.1 8.2 7.5 9.6 4.4-1.4 7.5-5.2 7.5-9.6V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 8v4.5M12 15.6v.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <div><strong>本次施工范围</strong><p id="card-scope"></p></div>
+            </footer>
+          </article>
+
+          <section id="revise-box" class="revise-box" aria-labelledby="revise-title">
+            <div class="revise-head">
+              <h3 id="revise-title">想补充或调整？</h3>
+              <span>可多次修改 · 每次生成新一版 · 不会重置为初始版本</span>
+            </div>
+            <label class="visually-hidden" for="review-feedback">补充或修改需求</label>
+            <textarea id="review-feedback" name="review-feedback" rows="3" maxlength="500" autocomplete="off" spellcheck="false"
+              placeholder="想补充或调整？例如：屋顶改尖顶山墙、去掉喷泉、室内灯再暖一些…" aria-describedby="revise-hint"></textarea>
+            <div class="revise-foot">
+              <p id="revise-hint" class="hint">写完后点击“更新需求卡”，本地模型会基于当前这张卡生成新的一版，再由你确认。</p>
+              <button id="revise-btn" class="btn btn-secondary" type="button">
+                <span>更新需求卡</span>
+              </button>
+            </div>
+          </section>
+
+          <div id="build-error" class="build-error" role="alert" tabindex="-1" hidden></div>
+
+          <div class="review-actions">
+            <button id="edit-wish-btn" class="btn btn-secondary" type="button">
+              <svg class="btn-back" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9.5 5.5 5 10l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>返回修改想法</span>
+            </button>
+            <button id="confirm-btn" class="btn btn-primary" type="button">
+              <span class="btn-label">确认需求，生成方案预览</span>
+              <svg class="btn-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <p class="save-assurance">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.4c0 4.4 3.1 8.2 7.5 9.6 4.4-1.4 7.5-5.2 7.5-9.6V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.6 11.8 2.3 2.3 4.5-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>确认需求只会生成方案预览；点击“确认方案并开始施工”后，才会写入一个<strong>全新的存档</strong>，不会覆盖、也不会改动已有存档。</span>
+          </p>
+        </section>
+
+        <!-- working -->
+        <section id="progress-view" class="view progress-view" aria-labelledby="progress-title" hidden>
+          <p class="eyebrow"><span>IN PROGRESS</span> 本地创作中</p>
+          <h2 id="progress-title" tabindex="-1">正在把想法变成图纸…</h2>
+          <p id="progress-lead" class="progress-lead"></p>
+
+          <div class="progress-card">
+            <div class="progress-top">
+              <span id="progress-stage" class="progress-stage" aria-live="polite">准备中</span>
+              <span id="progress-percent" class="progress-percent" aria-hidden="true">0%</span>
+            </div>
+            <progress id="progress-bar" max="100" value="0" aria-label="工坊任务进度">0%</progress>
+            <ol id="progress-steps" class="progress-steps"></ol>
+          </div>
+
+          <p class="progress-foot">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            全部在你的电脑上完成。请保持页面开启，大型蓝图需要一点时间。
+          </p>
+        </section>
+
+        <!-- 03 · plan preview & estimate -->
+        <section id="plan-view" class="view plan-view" aria-labelledby="plan-title" hidden>
+          <header class="view-head plan-head">
+            <div class="plan-head-copy">
+              <p class="eyebrow"><span>03</span> 方案预览与估算</p>
+              <h2 id="plan-title" tabindex="-1"><span id="plan-design-name"></span></h2>
+              <p id="plan-title-alt" class="plan-title-alt" hidden></p>
+              <div class="plan-meta-row">
+                <span id="plan-style-chip" class="plan-meta-chip" hidden></span>
+                <span id="plan-roof-chip" class="plan-meta-chip" hidden></span>
+                <span id="plan-scale-chip" class="plan-meta-chip" hidden></span>
+                <span id="plan-version-chip" class="plan-version-chip" hidden></span>
+              </div>
+            </div>
+            <span class="pending-badge plan-badge"><span aria-hidden="true"></span>待确认 · 尚未施工</span>
+          </header>
+
+          <p class="plan-notice">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8 18 17H2L10 2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 7.5v4.6M10 14.5v.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span><strong>方案预览与估算，尚未写入游戏；确认后才施工。</strong> 下面的预览图、方块数与耗时都是动工前的预估；确认后会写入一个全新的存档，不覆盖旧存档。</span>
+          </p>
+
+          <div class="plan-overview">
+            <figure id="plan-figure" class="result-art plan-art">
+              <img id="plan-preview" alt="" width="1064" height="772">
+              <figcaption><span id="plan-preview-caption">方案预览</span><span>等轴测预览 · AI-Builder</span></figcaption>
+            </figure>
+            <div class="plan-side">
+              <section class="plan-concept" aria-labelledby="plan-concept-title">
+                <h3 id="plan-concept-title">设计概念</h3>
+                <p id="plan-concept"></p>
+              </section>
+              <section id="plan-highlights-wrap" class="plan-highlights-wrap" aria-labelledby="plan-highlights-title">
+                <h3 id="plan-highlights-title">设计亮点</h3>
+                <ul id="plan-highlights" class="highlight-list"></ul>
+              </section>
+              <p id="plan-palette-wrap" class="plan-palette">
+                <span class="plan-palette-label">配色方向</span>
+                <span id="plan-palette"></span>
+              </p>
+            </div>
+          </div>
+
+          <section class="plan-cost" aria-labelledby="plan-cost-title">
+            <header class="plan-cost-head">
+              <div>
+                <p class="plan-cost-kicker">Cost &amp; Scale Estimate</p>
+                <h3 id="plan-cost-title">成本与规模预估</h3>
+              </div>
+              <span class="plan-cost-flag">估算值 · 尚未施工</span>
+            </header>
+            <dl class="plan-cost-grid">
+              <div class="plan-cost-main">
+                <dt>预计方块数</dt>
+                <dd id="plan-cost-blocks">—</dd>
+                <small>预计写入世界的方块总数</small>
+              </div>
+              <div>
+                <dt>材料种类</dt>
+                <dd id="plan-cost-materials">—</dd>
+                <small>种不同材料</small>
+              </div>
+              <div>
+                <dt>占地</dt>
+                <dd id="plan-cost-footprint">—</dd>
+                <small>建筑在地面的范围</small>
+              </div>
+              <div>
+                <dt>高度</dt>
+                <dd id="plan-cost-height">—</dd>
+                <small>从地基到最高点</small>
+              </div>
+              <div>
+                <dt>预计离线施工时间</dt>
+                <dd id="plan-cost-time">—</dd>
+                <small>在本机写入存档的估算耗时</small>
+              </div>
+              <div id="plan-cost-mod-tile">
+                <dt>模组方块数量</dt>
+                <dd id="plan-cost-mod">—</dd>
+                <small>个 · 原版以外的方块</small>
+              </div>
+            </dl>
+            <p id="plan-mod-warning" class="plan-mod-warning" hidden></p>
+            <div class="plan-materials">
+              <h4>主要材料清单</h4>
+              <ul id="plan-materials" class="plan-materials-list"></ul>
+            </div>
+            <p id="plan-cost-note" class="plan-cost-note"></p>
+          </section>
+
+          <div class="plan-details">
+            <section class="plan-detail-card plan-detail-wide" aria-labelledby="plan-layout-title">
+              <h3 id="plan-layout-title">布局摘要</h3>
+              <p id="plan-layout-summary"></p>
+            </section>
+            <section class="plan-detail-card" aria-labelledby="plan-space-title">
+              <h3 id="plan-space-title">室内 · 地下 · 花园</h3>
+              <div class="plan-param-group">
+                <span class="plan-param-label">室内配置</span>
+                <div id="plan-interior" class="plan-chip-list"></div>
+              </div>
+              <div class="plan-param-group">
+                <span class="plan-param-label">地下空间</span>
+                <p id="plan-crypt" class="plan-param-text"></p>
+              </div>
+              <div class="plan-param-group">
+                <span class="plan-param-label">花园配置</span>
+                <div id="plan-garden" class="plan-chip-list"></div>
+              </div>
+            </section>
+            <section id="plan-features-wrap" class="plan-detail-card" aria-labelledby="plan-features-title">
+              <h3 id="plan-features-title">将为你实现</h3>
+              <div id="plan-features" class="feature-tags"></div>
+            </section>
+          </div>
+
+          <div id="plan-warnings-wrap" class="boundary-note plan-warnings" hidden>
+            <div class="boundary-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20"><path d="M10 2.8 18 17H2L10 2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 7.5v4.6M10 14.5v.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h4>开工前请留意</h4>
+              <ul id="plan-warnings"></ul>
+            </div>
+          </div>
+
+          <div id="plan-error" class="build-error" role="alert" tabindex="-1" hidden></div>
+
+          <div class="plan-actions">
+            <button id="plan-back-btn" class="btn btn-secondary" type="button">
+              <svg class="btn-back" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9.5 5.5 5 10l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>返回修改需求</span>
+            </button>
+            <button id="plan-confirm-btn" class="btn btn-primary" type="button">
+              <span class="btn-label">确认方案并开始施工</span>
+              <svg class="btn-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <p class="save-assurance">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.4c0 4.4 3.1 8.2 7.5 9.6 4.4-1.4 7.5-5.2 7.5-9.6V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.6 11.8 2.3 2.3 4.5-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>点击“确认方案并开始施工”后才会写入一个<strong>全新的存档</strong>；不会覆盖、也不会改动已有存档。</span>
+          </p>
+        </section>
+
+        <!-- 04 · result -->
+        <section id="result-view" class="view result-view" aria-labelledby="result-title" hidden>
+          <header class="view-head result-head">
+            <p class="eyebrow"><span>04</span> 新存档已落成</p>
+            <h2 id="result-title" tabindex="-1">落成了，<span id="result-title-name"></span>。</h2>
+            <p id="result-summary" class="view-lede"></p>
+          </header>
+
+          <div class="result-grid">
+            <figure class="result-art">
+              <img id="result-preview" alt="" width="1064" height="772">
+              <figcaption><span id="result-caption"></span><span>等轴测预览 · AI-Builder</span></figcaption>
+            </figure>
+            <div class="result-side">
+              <div class="success-banner">
+                <span class="success-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="m6.5 12.4 3.6 3.6 7.4-7.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div><strong>已写入一个全新的存档</strong><p>没有覆盖、也没有改动任何原有存档。</p></div>
+              </div>
+
+              <dl class="result-facts">
+                <div><dt>新存档名称</dt><dd id="result-world-name"></dd></div>
+                <div><dt>建筑方案</dt><dd id="result-style-line"></dd></div>
+                <div><dt>配色方向</dt><dd id="result-palette-line"></dd></div>
+                <div id="result-mod-line" hidden><dt>异天庄模组方块</dt><dd id="result-mod-text"></dd></div>
+              </dl>
+
+              <div class="result-stats" aria-label="建筑数据">
+                <div><strong id="result-blocks"></strong><span>个方块</span></div>
+                <div><strong id="result-materials"></strong><span>种材料</span></div>
+                <div><strong id="result-time"></strong><span>本次用时</span></div>
+              </div>
+
+              <div class="result-actions">
+                <a id="result-preview-link" class="btn btn-primary" href="#" target="_blank" rel="noopener">
+                  <span>查看高清预览</span>
+                  <svg class="btn-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a id="result-showcase-link" class="btn btn-secondary" href="#" target="_blank" rel="noopener">打开设计展板</a>
+              </div>
+
+              <p class="result-path"><span>存档位置</span><code id="result-path"></code></p>
+            </div>
+          </div>
+
+          <section class="result-revise" aria-labelledby="result-revise-title">
+            <h3 id="result-revise-title">再改一版</h3>
+            <p class="result-revise-lede">对刚落成的方案还有想法？写下想调整的地方，本地模型会在这张需求卡上生成新的一版，再由你确认新的方案预览与施工。不会自动开始修改，也不会改动刚完成的存档。</p>
+            <label class="visually-hidden" for="result-feedback">修改反馈</label>
+            <textarea id="result-feedback" name="result-feedback" rows="3" maxlength="500" autocomplete="off" spellcheck="false"
+              placeholder="例如：屋顶再高一点、颜色再亮一些、去掉喷泉…" aria-describedby="result-revise-hint result-error"></textarea>
+            <div id="result-error" class="build-error" role="alert" tabindex="-1" hidden></div>
+            <div class="result-revise-foot">
+              <p id="result-revise-hint" class="hint">提交后只会更新需求卡并回到确认页，展示本次修改的前后对比；再次确认才会生成新方案、新存档。</p>
+              <button id="result-revise-btn" class="btn btn-primary" type="button">
+                <span>提交修改，生成新版需求卡</span>
+                <svg class="btn-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <div class="result-next">
+            <button id="again-btn" class="btn btn-primary" type="button">再建一座</button>
+            <button id="revise-done-btn" class="btn btn-secondary" type="button" aria-controls="result-feedback">在这张需求卡上改一改</button>
+            <p>在游戏里选择新存档即可参观；原存档保持原样。</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-foot">
+      <span>AI-Builder · 本地 AI 建筑工坊</span>
+      <span>先确认，再动工。每一次落成，都是一个新的开始。</span>
+    </footer>
+  </div>
+  <div id="sr-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog id="saves-dialog" class="vault-dialog" aria-labelledby="vault-title">
+    <div class="vault-shell">
+      <header class="vault-head">
+        <div>
+          <p class="vault-kicker">SAVE LIBRARY · 工坊存档库</p>
+          <h2 id="vault-title">选一座存档，看看怎么改。</h2>
+          <p class="vault-lede">这里只列出带有工坊标记的 AI-Builder 存档。点击任意一张卡片进入存档工作台：可以取回需求卡修改建筑、改名或删除。你自己的世界不会出现在这里，也不会被读取、改名或删除。</p>
+          <ol class="vault-steps" aria-label="从存档库修改建筑的方法">
+            <li><span class="vault-step-num" aria-hidden="true">1</span>点选一张存档卡</li>
+            <li><span class="vault-step-num" aria-hidden="true">2</span>选择「修改这座建筑」</li>
+            <li><span class="vault-step-num" aria-hidden="true">3</span>改需求，确认后落成新存档</li>
+          </ol>
+        </div>
+        <button id="vault-close-btn" class="vault-close" type="button" aria-label="关闭存档库">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div id="vault-error" class="vault-error" role="alert" hidden></div>
+      <div id="vault-loading" class="vault-loading">正在读取工坊存档…</div>
+      <div id="vault-empty" class="vault-empty" hidden>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 22 32 10l20 12v24L32 56 12 46V22Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m12.5 22.3 19.5 11 19.5-11M32 33.3V56M23 15l19 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <h3>还没有工坊落成的存档</h3>
+        <p>先完成一次设计并确认施工，新存档就会带着工坊标记出现在这里。</p>
+        <button id="vault-empty-close-btn" class="btn btn-primary" type="button">去建第一座</button>
+      </div>
+      <ul id="vault-list" class="vault-list" aria-label="工坊存档列表：点击任意存档查看详情与修改选项"></ul>
+      <footer class="vault-foot">
+        <p><strong id="vault-count">0</strong> 座工坊存档 · 只管理 AI-Builder 写入的世界</p>
+        <button id="vault-refresh-btn" class="btn btn-secondary vault-refresh" type="button">刷新列表</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog id="vault-detail-dialog" class="vault-dialog vault-detail-dialog" aria-labelledby="vault-detail-title" aria-describedby="vault-detail-summary">
+    <div class="vault-detail-shell">
+      <header class="vault-detail-head">
+        <div class="vault-detail-heading">
+          <p class="vault-detail-position"><span class="vault-kicker">SAVE WORKBENCH</span><span aria-hidden="true">·</span><span id="vault-detail-position">已选存档</span></p>
+          <h2 id="vault-detail-title"></h2>
+          <p id="vault-detail-origin" class="vault-detail-origin" hidden></p>
+        </div>
+        <button id="vault-detail-close-btn" class="vault-close" type="button" aria-label="关闭存档详情">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="vault-detail-scroll">
+        <div class="vault-detail-hero">
+          <figure id="vault-detail-preview" class="vault-detail-preview">
+            <img id="vault-detail-preview-img" alt="" width="1064" height="772">
+            <span id="vault-detail-preview-empty" class="vault-detail-preview-empty" hidden>暂无预览</span>
+          </figure>
+          <div class="vault-detail-info">
+            <p class="vault-detail-label">关于这座建筑</p>
+            <p id="vault-detail-summary" class="vault-detail-summary"></p>
+            <div id="vault-detail-facts" class="vault-facts vault-detail-facts"></div>
+            <p id="vault-detail-date" class="vault-detail-date"></p>
+            <p id="vault-detail-palette" class="vault-detail-palette" hidden></p>
+            <p id="vault-detail-mods" class="vault-detail-mods" hidden></p>
+          </div>
+        </div>
+        <section class="vault-detail-actions" aria-labelledby="vault-detail-actions-title">
+          <div class="vault-detail-actions-head">
+            <h3 id="vault-detail-actions-title">要对这座存档做什么？</h3>
+            <p id="vault-detail-lock-note" class="vault-detail-lock-note" role="status" hidden>工坊正在处理任务，完成后再来整理存档。</p>
+          </div>
+          <div class="vault-ops">
+            <button id="vault-op-modify" class="vault-op vault-op-primary" type="button">
+              <span class="vault-op-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4l10.6-10.6a2.12 2.12 0 0 0-3-3L5 17v3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m13.6 7.4 3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <span class="vault-op-copy">
+                <span class="vault-op-title"><span id="vault-op-modify-title">修改这座建筑</span><span id="vault-op-modify-badge" class="vault-op-badge">推荐</span></span>
+                <span id="vault-op-modify-desc" class="vault-op-desc">取回需求卡到工作台；补充或修改要求并确认后，会生成新方案并施工成新存档，原存档不会被覆盖。</span>
+                <span class="vault-op-cta"><span id="vault-op-modify-cta">取回需求卡，去修改</span><span class="vault-op-arrow" aria-hidden="true">→</span></span>
+              </span>
+            </button>
+            <div class="vault-op-row">
+              <button id="vault-op-rename" class="vault-op vault-op-secondary" type="button">
+                <span class="vault-op-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.2 13.2 13.2 20.2 4 11V4h7l9.2 9.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8.1" cy="8.1" r="1.25" fill="currentColor"/></svg></span>
+                <span class="vault-op-copy">
+                  <span class="vault-op-title">只改存档名</span>
+                  <span class="vault-op-desc">同步修改文件夹名与游戏内世界名，建筑本身不会变动。</span>
+                  <span class="vault-op-cta">给存档改名 <span class="vault-op-arrow" aria-hidden="true">→</span></span>
+                </span>
+              </button>
+              <button id="vault-op-delete" class="vault-op vault-op-secondary vault-op-danger" type="button">
+                <span class="vault-op-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M9.2 7V4.2h5.6V7M6.8 7l1 12.8h8.4l1-12.8M10 10.8v5.8M14 10.8v5.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="vault-op-copy">
+                  <span class="vault-op-title">删除这座存档</span>
+                  <span class="vault-op-desc">从磁盘永久移除这个工坊存档和里面的建筑，无法撤销。</span>
+                  <span class="vault-op-cta">删除存档 <span class="vault-op-arrow" aria-hidden="true">→</span></span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="vault-confirm-dialog" class="vault-dialog vault-confirm-dialog" aria-labelledby="vault-confirm-title" aria-describedby="vault-confirm-message">
+    <form id="vault-confirm-form" class="vault-confirm-shell" novalidate>
+      <p id="vault-confirm-kicker" class="vault-kicker">确认操作</p>
+      <h2 id="vault-confirm-title"></h2>
+      <p id="vault-confirm-message" class="vault-confirm-message"></p>
+      <div id="vault-rename-field" class="vault-rename-field" hidden>
+        <label for="vault-rename-input">新的存档名</label>
+        <input id="vault-rename-input" type="text" maxlength="64" autocomplete="off" spellcheck="false">
+        <p class="hint">最多 64 个字符；不能包含 \ / : * ? " &lt; &gt; |。游戏里的世界名也会同步修改。</p>
+      </div>
+      <p id="vault-confirm-error" class="field-error" role="alert" hidden></p>
+      <div class="vault-confirm-actions">
+        <button id="vault-confirm-cancel" class="btn btn-secondary" type="button">先不操作</button>
+        <button id="vault-confirm-submit" class="btn btn-primary" type="submit">确认</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

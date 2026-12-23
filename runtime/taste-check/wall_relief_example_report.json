@@ -1,0 +1,522 @@
+{
+  "schema": "mc-builder.blueprint-dsl-report/1",
+  "dsl_version": 1,
+  "script": {
+    "name": "赤枫礼拜堂·暮钟版"
+  },
+  "budgets": {
+    "max_script_chars": 65536,
+    "max_statements": 600,
+    "max_site_width": 96,
+    "max_site_depth": 96,
+    "max_modules": 8,
+    "max_paths": 4,
+    "max_non_air": 60000,
+    "max_hall_width": 64,
+    "max_hall_depth": 64,
+    "max_wall_height": 24,
+    "max_tower_width": 24,
+    "max_tower_height": 48,
+    "world_max_y": 255
+  },
+  "blueprint": {
+    "size": [
+      60,
+      47,
+      58
+    ],
+    "y_min": 0,
+    "non_air": 26954,
+    "bounds": [
+      0,
+      0,
+      0,
+      59,
+      46,
+      57
+    ]
+  },
+  "site": {
+    "width": 60,
+    "depth": 58,
+    "ground": "ground",
+    "paths": [
+      {
+        "from": [
+          37,
+          0,
+          57
+        ],
+        "to": [
+          37,
+          0,
+          46
+        ],
+        "width": 3,
+        "material": "path"
+      }
+    ]
+  },
+  "palette": {
+    "ground": {
+      "material": "grass",
+      "display": "草方块",
+      "category": "structural"
+    },
+    "path": {
+      "material": "stone",
+      "display": "石头",
+      "category": "structural"
+    },
+    "wall": {
+      "material": "smooth_sandstone",
+      "display": "平滑砂岩",
+      "category": "structural"
+    },
+    "trim": {
+      "material": "stone_bricks",
+      "display": "石砖",
+      "category": "structural"
+    },
+    "accent": {
+      "material": "gold_block",
+      "display": "金块",
+      "category": "structural"
+    },
+    "floor": {
+      "material": "planks_oak",
+      "display": "橡木木板",
+      "category": "structural"
+    },
+    "roof": {
+      "material": "planks_dark_oak",
+      "display": "深色橡木木板",
+      "category": "structural"
+    },
+    "glass": {
+      "material": "glass_blue",
+      "display": "蓝色染色玻璃",
+      "category": "glass"
+    },
+    "rose": {
+      "material": "glass_red",
+      "display": "红色染色玻璃",
+      "category": "glass"
+    },
+    "lamp": {
+      "material": "glowstone",
+      "display": "荧石",
+      "category": "light"
+    },
+    "furniture": {
+      "material": "planks_dark_oak",
+      "display": "深色橡木木板",
+      "category": "furniture"
+    },
+    "bookshelf": {
+      "material": "bookshelf",
+      "display": "书架",
+      "category": "furniture"
+    },
+    "cloth": {
+      "material": "wool_red",
+      "display": "wool_red",
+      "category": "cloth"
+    },
+    "plant": {
+      "material": "leaves_oak",
+      "display": "橡树树叶",
+      "category": "plant"
+    }
+  },
+  "modules": [
+    {
+      "id": "chapel",
+      "kind": "hall",
+      "at": [
+        22,
+        0,
+        10
+      ],
+      "size": [
+        30,
+        18,
+        36
+      ],
+      "roof": "gable",
+      "roof_axis": "z",
+      "top_y": 34,
+      "interior": {
+        "x": [
+          24,
+          49
+        ],
+        "y": [
+          1,
+          18
+        ],
+        "z": [
+          12,
+          43
+        ]
+      },
+      "decor": {
+        "bookshelves_columns": 32,
+        "tables": 0,
+        "benches_rows": 4,
+        "chandeliers": 3,
+        "planters": 3,
+        "tapestries": 2
+      },
+      "ornaments": {
+        "buttresses": 4,
+        "buttresses_skipped": 0,
+        "cornice_height": 2,
+        "quoins": true,
+        "window_trim": true,
+        "window_arches": true,
+        "window_hoods": 4,
+        "oculi": 3,
+        "door_arch": true,
+        "roof_eaves": 3,
+        "rose": true,
+        "bargeboard": true,
+        "dormers": 6,
+        "dormer_crown": true,
+        "stringcourse": true,
+        "stringcourse_level": 4,
+        "stringcourses": 2,
+        "stringcourse_levels": [
+          4,
+          13
+        ],
+        "pilasters": 2,
+        "pilasters_skipped": 0
+      },
+      "specs": {
+        "walls": {
+          "role": "wall",
+          "thickness": 2,
+          "plinth_role": "trim",
+          "plinth_height": 3,
+          "cornice_role": "trim",
+          "cornice_height": 2,
+          "quoin_role": "trim",
+          "stringcourse_role": "trim",
+          "stringcourse_level": 4,
+          "stringcourses": [
+            {
+              "role": "trim",
+              "level": 4
+            },
+            {
+              "role": "accent",
+              "level": 13
+            }
+          ]
+        },
+        "windows": {
+          "sides": [
+            "east",
+            "west"
+          ],
+          "spacing": 24,
+          "width": 7,
+          "height": 9,
+          "role": "glass",
+          "tiers": 1,
+          "tier_spacing": 0,
+          "trim_role": "trim",
+          "mullions": true,
+          "arch": true,
+          "hood_role": "accent"
+        },
+        "oculi": {
+          "sides": [
+            "north"
+          ],
+          "spacing": 8,
+          "size": 5,
+          "at": 9,
+          "role": "glass",
+          "trim_role": "trim",
+          "count": 3
+        },
+        "door": {
+          "side": "south",
+          "width": 7,
+          "height": 15,
+          "role": "trim",
+          "arch": true
+        },
+        "roof": {
+          "kind": "gable",
+          "role": "roof",
+          "height": 16,
+          "accent_role": "accent",
+          "axis": "z",
+          "eaves": 3,
+          "rose_role": "rose",
+          "ribs_role": null,
+          "bargeboard_role": "accent",
+          "dormers": 3,
+          "dormer_role": "roof",
+          "dormer_glass_role": "glass",
+          "dormer_crown": true
+        },
+        "buttresses": [
+          {
+            "sides": [
+              "west",
+              "east"
+            ],
+            "spacing": 14,
+            "offset": 10,
+            "role": "trim",
+            "width": 1,
+            "height": 12,
+            "cap_role": "accent"
+          }
+        ],
+        "pilasters": [
+          {
+            "sides": [
+              "south"
+            ],
+            "spacing": 12,
+            "offset": 8,
+            "role": "trim",
+            "width": 1,
+            "height": 15,
+            "base_role": "trim",
+            "cap_role": "accent"
+          }
+        ],
+        "interior": {
+          "bookshelves": [
+            {
+              "side": "east",
+              "height": 4,
+              "role": "bookshelf"
+            }
+          ],
+          "tables": null,
+          "benches": {
+            "rows": 4,
+            "length": 11,
+            "role": "furniture"
+          },
+          "chandeliers": {
+            "count": 3,
+            "role": "lamp"
+          },
+          "planters": [
+            {
+              "side": "west",
+              "count": 3,
+              "role": "plant"
+            }
+          ],
+          "tapestries": [
+            {
+              "side": "north",
+              "count": 2,
+              "role": "cloth"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "belltower",
+      "kind": "tower",
+      "at": [
+        4,
+        0,
+        30
+      ],
+      "size": [
+        14,
+        34,
+        14
+      ],
+      "roof": "dome",
+      "roof_axis": null,
+      "top_y": 46,
+      "ornaments": {
+        "buttresses": 0,
+        "buttresses_skipped": 0,
+        "cornice_height": 2,
+        "quoins": true,
+        "window_trim": true,
+        "window_arches": true,
+        "window_hoods": 6,
+        "oculi": 2,
+        "door_arch": false,
+        "roof_eaves": 1,
+        "ribs": true,
+        "stringcourse": true,
+        "stringcourse_level": 4,
+        "stringcourses": 2,
+        "stringcourse_levels": [
+          4,
+          13
+        ],
+        "pilasters": 8,
+        "pilasters_skipped": 0
+      },
+      "specs": {
+        "walls": {
+          "role": "wall",
+          "thickness": 2,
+          "plinth_role": "trim",
+          "plinth_height": 3,
+          "cornice_role": "trim",
+          "cornice_height": 2,
+          "quoin_role": "trim",
+          "stringcourse_role": "trim",
+          "stringcourse_level": 4,
+          "stringcourses": [
+            {
+              "role": "trim",
+              "level": 4
+            },
+            {
+              "role": "accent",
+              "level": 13
+            }
+          ]
+        },
+        "windows": {
+          "sides": [
+            "south",
+            "west"
+          ],
+          "spacing": 10,
+          "width": 3,
+          "height": 5,
+          "role": "glass",
+          "tiers": 3,
+          "tier_spacing": 10,
+          "trim_role": "trim",
+          "mullions": true,
+          "arch": true,
+          "hood_role": "accent"
+        },
+        "oculi": {
+          "sides": [
+            "east",
+            "north"
+          ],
+          "spacing": 10,
+          "size": 5,
+          "at": 22,
+          "role": "rose",
+          "trim_role": "trim",
+          "count": 2
+        },
+        "door": null,
+        "roof": {
+          "kind": "dome",
+          "role": "roof",
+          "height": 12,
+          "accent_role": "accent",
+          "axis": null,
+          "eaves": 1,
+          "rose_role": null,
+          "ribs_role": "accent",
+          "bargeboard_role": null,
+          "dormers": 0,
+          "dormer_role": null,
+          "dormer_glass_role": null,
+          "dormer_crown": false
+        },
+        "buttresses": [],
+        "pilasters": [
+          {
+            "sides": [
+              "north",
+              "south",
+              "east",
+              "west"
+            ],
+            "spacing": 10,
+            "offset": 1,
+            "role": "trim",
+            "width": 1,
+            "height": 32,
+            "base_role": "trim",
+            "cap_role": "accent"
+          }
+        ]
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "planks_dark_oak",
+      "display": "深色橡木木板",
+      "count": 12534
+    },
+    {
+      "name": "smooth_sandstone",
+      "display": "平滑砂岩",
+      "count": 4859
+    },
+    {
+      "name": "stone_bricks",
+      "display": "石砖",
+      "count": 3648
+    },
+    {
+      "name": "grass",
+      "display": "草方块",
+      "count": 2168
+    },
+    {
+      "name": "planks_oak",
+      "display": "橡木木板",
+      "count": 1276
+    },
+    {
+      "name": "gold_block",
+      "display": "金块",
+      "count": 1185
+    },
+    {
+      "name": "glass_blue",
+      "display": "蓝色染色玻璃",
+      "count": 1024
+    },
+    {
+      "name": "bookshelf",
+      "display": "书架",
+      "count": 128
+    },
+    {
+      "name": "glass_red",
+      "display": "红色染色玻璃",
+      "count": 84
+    },
+    {
+      "name": "stone",
+      "display": "石头",
+      "count": 36
+    },
+    {
+      "name": "wool_red",
+      "display": "wool_red",
+      "count": 6
+    },
+    {
+      "name": "glowstone",
+      "display": "荧石",
+      "count": 3
+    },
+    {
+      "name": "leaves_oak",
+      "display": "橡树树叶",
+      "count": 3
+    }
+  ]
+}

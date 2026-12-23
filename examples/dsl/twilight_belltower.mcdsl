@@ -1,0 +1,68 @@
+# 赤枫礼拜堂·暮钟版（评审修订：低矮通长侧廊、细金脊、暗色上层腰线、圆盘玫瑰）
+# 主厅：东西两面巨幅尖拱长窗、北面三扇蓝圆窗、南面红玫瑰圆盘；
+# 屋顶两小一大三只老虎窗，中间一只放大为带金顶的主老虎窗，金色屋脊收窄为细线。
+# 墙面：主厅与钟塔双道腰线（石砖下层、深木上层），扶壁/壁柱与窗顶山花分层；
+# 钟塔以四向壁柱、灰石窗眉、金帽与金肋穹顶收束；东/北高处红圆窗呼应主堂玫瑰。
+# 侧廊：与主厅等长的低矮廊殿，把西南钟塔与主厅连接为连续体量。
+script "赤枫礼拜堂·暮钟版" version 1
+
+palette {
+    ground = grass
+    path = stone
+    wall = smooth_sandstone
+    trim = stone_bricks
+    accent = gold_block
+    floor = planks_oak
+    roof = planks_dark_oak
+    glass = glass_blue
+    rose = glass_red
+    lamp = glowstone
+    furniture = planks_dark_oak
+    bookshelf = bookshelf
+    cloth = wool_red
+    plant = leaves_oak
+}
+
+site 70 x 60 {
+    ground = ground
+    path from (48, 0, 59) to (48, 0, 50) width 3 material path
+}
+
+# 主堂偏东：高屋脊只留 2 格宽的细金线，灰封檐板收住两端山墙
+module hall chapel at (32, 0, 10) size (32, 18, 40) {
+    walls material wall thickness 2 plinth trim plinth_height 3 cornice trim cornice_height 2 quoins trim quoin_base trim
+    windows along east west every 24 width 7 height 9 material glass trim trim mullions arch hood accent
+    oculi along north every 8 size 5 at 9 material glass trim trim
+    door south center width 7 height 15 material trim arch
+    roof gable material roof height 19 ridge accent axis z eaves 3 rose rose bargeboard trim dormers 3 material roof glass glass crown
+    gable bands trim ring trim arches trim finial accent
+    stringcourse trim at 4
+    stringcourse roof at 13
+    buttresses along west east every 12 offset 13 material trim width 1 height 12 cap accent
+    pilasters along south every 12 offset 9 material trim width 1 height 15 base trim cap accent
+
+    bookshelves along east height 4 material bookshelf
+    benches rows 4 length 11 material furniture
+    chandeliers count 3 material lamp
+    planters along west count 3 material plant
+    tapestries along north count 2 material cloth
+}
+
+# 西南钟塔：南/西三层叠窗配灰石山花，上层腰线改深木色，金色只留给柱帽、顶饰和细肋
+module tower belltower at (4, 0, 30) size (14, 34, 14) {
+    walls material wall thickness 2 plinth trim plinth_height 3 cornice trim cornice_height 2 quoins trim quoin_base trim
+    windows along south west every 10 width 3 height 5 material glass tiers 3 tier_spacing 10 trim trim mullions arch hood trim
+    oculi along east north every 10 size 5 at 22 material rose trim trim
+    stringcourse trim at 4
+    stringcourse roof at 13
+    pilasters along north south east west every 10 offset 1 material trim width 1 height 32 base trim cap accent
+    roof dome material roof height 12 finial accent ribs accent eaves 1
+}
+
+# 低矮通长侧廊：14×10×40，檐口低于主厅檐口，连续的深木坡顶把两座塔/厅建筑接起来
+module hall gallery at (18, 0, 10) size (14, 10, 40) {
+    walls material wall thickness 2 plinth trim plinth_height 2 cornice trim cornice_height 1 quoins trim
+    windows along south north every 6 width 3 height 4 material glass trim trim mullions arch
+    windows along west every 11 width 3 height 5 material glass trim trim arch
+    roof gable material roof height 6 axis x eaves 0
+}

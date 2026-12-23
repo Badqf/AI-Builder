@@ -1,0 +1,820 @@
+{
+  "schema": "mc-builder.generation-run/0",
+  "brief": "一座暮色中的暖砂岩礼拜堂：主堂是人字顶，山墙中央要有红色玫瑰窗、金色菱形顶饰与两侧尖拱盲拱，墙面有层次分明的壁柱和腰线；配一座偏置的高钟塔与金肋穹顶，整体庄重但不过分对称。",
+  "status": "compiled",
+  "attempts_used": 2,
+  "max_attempts": 4,
+  "temperature": 0.45,
+  "fallback_used": false,
+  "fallback_note": null,
+  "script": "# 暮色暖砂岩礼拜堂 —— 人字顶主堂与金肋穹顶钟塔的非对称组合\n# 主堂：东西巨幅尖拱长窗、北面蓝玻璃圆窗、南面红玫瑰窗；\n# 屋顶两小一大三只老虎窗，中间一只放大为带金顶的主老虎窗；\n# 南立面由玫瑰窗与尖拱门统领，北立面保持安静，整体庄重而不对称。\nscript \"暮色暖砂岩礼拜堂\" version 1\n\npalette {\n    ground = grass\n    path = stone\n    wall = smooth_sandstone\n    trim = stone_bricks\n    accent = gold_block\n    floor = planks_oak\n    roof = planks_dark_oak\n    glass = glass_blue\n    rose = glass_red\n    lamp = glowstone\n    furniture = planks_dark_oak\n    bookshelf = bookshelf\n    cloth = wool_red\n    plant = leaves_oak\n}\n\nsite 64 x 60 {\n    ground = ground\n    path from (40, 0, 59) to (40, 0, 48) width 3 material path\n}\n\nmodule hall chapel at (24, 0, 10) size (32, 18, 40) {\n    walls material wall thickness 2 plinth trim plinth_height 3 cornice trim cornice_height 2 quoins trim quoin_base trim\n    windows along east west every 24 width 7 height 9 material glass trim trim mullions arch hood accent\n    oculi along north every 8 size 5 at 9 material glass trim trim\n    door south center width 7 height 15 material trim arch\n    roof gable material roof height 16 ridge accent axis z eaves 3 rose rose bargeboard accent dormers 3 material roof glass glass crown\n    gable bands trim ring trim arches trim finial accent\n    stringcourse trim at 4\n    stringcourse accent at 13\n    buttresses along west east every 12 offset 13 material trim width 1 height 12 cap accent\n    pilasters along south every 12 offset 9 material trim width 1 height 15 base trim cap accent\n\n    bookshelves along east height 4 material bookshelf\n    benches rows 4 length 11 material furniture\n    chandeliers count 3 material lamp\n    planters along west count 3 material plant\n    tapestries along north count 2 material cloth\n}\n\nmodule tower belltower at (4, 0, 30) size (14, 34, 14) {\n    walls material wall thickness 2 plinth trim plinth_height 3 cornice trim cornice_height 2 quoins trim quoin_base trim\n    windows along south west every 10 width 3 height 5 material glass tiers 3 tier_spacing 10 trim trim mullions arch hood accent\n    oculi along east north every 10 size 5 at 22 material rose trim trim\n    stringcourse trim at 4\n    stringcourse accent at 13\n    pilasters along north south east west every 10 offset 1 material trim width 1 height 32 base trim cap accent\n    roof dome material roof height 12 finial accent ribs accent eaves 1\n}\n",
+  "attempts": [
+    {
+      "number": 1,
+      "source": "# 暮色暖砂岩礼拜堂 —— 人字顶主堂与金肋穹顶钟塔的非对称组合\n# 主堂：东西巨幅尖拱长窗、北面蓝玻璃圆窗、南面红玫瑰窗；\n# 屋顶两小一大三只老虎窗，中间一只放大为带金顶的主老虎窗；\n# 南立面由玫瑰窗与尖拱门统领，北立面保持安静，整体庄重而不对称。\nscript \"暮色暖砂岩礼拜堂\" version 1\n\npalette {\n    ground = grass\n    path = stone\n    wall = smooth_sandstone\n    trim = stone_bricks\n    accent = gold_block\n    floor = planks_oak\n    roof = planks_dark_oak\n    glass = glass_blue\n    rose = glass_red\n    lamp = glowstone\n    furniture = planks_dark_oak\n    bookshelf = bookshelf\n    cloth = wool_red\n    plant = leaves_oak\n}\n\nsite 64 x 60 {\n    ground = ground\n    path from (40, 0, 59) to (40, 0, 48) width 3 material path\n}\n\nmodule hall chapel at (24, 0, 10) size (32, 18, 40) {\n    walls material wall thickness 2 plinth trim plinth_height 3 cornice trim cornice_height 2 quoins trim quoin_base trim\n    windows along east west every 24 width 7 height 9 material glass trim trim mullions arch hood accent\n    oculi along north every 8 size 5 at 9 material glass trim trim\n    door south center width 7 height 15 material trim arch\n    roof gable material roof height 16 ridge accent axis z eaves 3 rose rose bargeboard accent dormers 3 material roof glass glass crown\n    gable bands trim ring trim arches trim finial accent\n    stringcourse trim at 4\n    stringcourse accent at 13\n    buttresses along west east every 12 offset 11 material trim width 1 height 12 cap accent\n    pilasters along south every 12 offset 8 material trim width 1 height 15 base trim cap accent\n\n    bookshelves along east height 4 material bookshelf\n    benches rows 4 length 11 material furniture\n    chandeliers count 3 material lamp\n    planters along west count 3 material plant\n    tapestries along north count 2 material cloth\n}\n\nmodule tower belltower at (4, 0, 30) size (14, 34, 14) {\n    walls material wall thickness 2 plinth trim plinth_height 3 cornice trim cornice_height 2 quoins trim quoin_base trim\n    windows along south west every 10 width 3 height 5 material glass tiers 3 tier_spacing 10 trim trim mullions arch hood accent\n    oculi along east north every 10 size 5 at 22 material rose trim trim\n    stringcourse trim at 4\n    stringcourse accent at 13\n    pilasters along north south east west every 10 offset 1 material trim width 1 height 32 base trim cap accent\n    roof dome material roof height 12 finial accent ribs accent eaves 1\n}\n",
+      "compiled": true,
+      "diagnostics": [],
+      "review_notes": [
+        {
+          "code": "GEN_PILLAR_CLEARANCE",
+          "message": "模块 'chapel' 有 1 根壁柱、4 根扶壁 因碰到门窗轮廓或贴得太近，已被编译器整根跳过，成品里没有这些柱体。对 `pilasters along south` 保持 width 1、height 15 及材质/柱帽不变，可把间距与偏移改为 `every 12 offset 9`（保留 2 根、跳过 0 根）；或 `every 12 offset 21`（保留 1 根、跳过 0 根）。对 `buttresses along west east` 保持 width 1、height 12 及材质/柱帽不变，可把间距与偏移改为 `every 12 offset 13`（保留 6 根、跳过 0 根）；或 `every 12 offset 1`（保留 8 根、跳过 0 根）。柱体必须与同侧门窗、圆窗、窗框、窗楣、山花、门框、门楣之间至少留 1 格实墙（紧贴也跳过）；没有足够实墙就删掉该柱列，不要依赖编译器跳过。"
+        }
+      ],
+      "meta": {
+        "elapsed_s": 21.79,
+        "prompt_tokens": 6755,
+        "completion_tokens": 747,
+        "predicted_per_second": 46.635551293480155,
+        "finish_reason": "stop",
+        "model": "ornith-1.5-9b"
+      }
+    },
+    {
+      "number": 2,
+      "source": "# 暮色暖砂岩礼拜堂 —— 人字顶主堂与金肋穹顶钟塔的非对称组合\n# 主堂：东西巨幅尖拱长窗、北面蓝玻璃圆窗、南面红玫瑰窗；\n# 屋顶两小一大三只老虎窗，中间一只放大为带金顶的主老虎窗；\n# 南立面由玫瑰窗与尖拱门统领，北立面保持安静，整体庄重而不对称。\nscript \"暮色暖砂岩礼拜堂\" version 1\n\npalette {\n    ground = grass\n    path = stone\n    wall = smooth_sandstone\n    trim = stone_bricks\n    accent = gold_block\n    floor = planks_oak\n    roof = planks_dark_oak\n    glass = glass_blue\n    rose = glass_red\n    lamp = glowstone\n    furniture = planks_dark_oak\n    bookshelf = bookshelf\n    cloth = wool_red\n    plant = leaves_oak\n}\n\nsite 64 x 60 {\n    ground = ground\n    path from (40, 0, 59) to (40, 0, 48) width 3 material path\n}\n\nmodule hall chapel at (24, 0, 10) size (32, 18, 40) {\n    walls material wall thickness 2 plinth trim plinth_height 3 cornice trim cornice_height 2 quoins trim quoin_base trim\n    windows along east west every 24 width 7 height 9 material glass trim trim mullions arch hood accent\n    oculi along north every 8 size 5 at 9 material glass trim trim\n    door south center width 7 height 15 material trim arch\n    roof gable material roof height 16 ridge accent axis z eaves 3 rose rose bargeboard accent dormers 3 material roof glass glass crown\n    gable bands trim ring trim arches trim finial accent\n    stringcourse trim at 4\n    stringcourse accent at 13\n    buttresses along west east every 12 offset 13 material trim width 1 height 12 cap accent\n    pilasters along south every 12 offset 9 material trim width 1 height 15 base trim cap accent\n\n    bookshelves along east height 4 material bookshelf\n    benches rows 4 length 11 material furniture\n    chandeliers count 3 material lamp\n    planters along west count 3 material plant\n    tapestries along north count 2 material cloth\n}\n\nmodule tower belltower at (4, 0, 30) size (14, 34, 14) {\n    walls material wall thickness 2 plinth trim plinth_height 3 cornice trim cornice_height 2 quoins trim quoin_base trim\n    windows along south west every 10 width 3 height 5 material glass tiers 3 tier_spacing 10 trim trim mullions arch hood accent\n    oculi along east north every 10 size 5 at 22 material rose trim trim\n    stringcourse trim at 4\n    stringcourse accent at 13\n    pilasters along north south east west every 10 offset 1 material trim width 1 height 32 base trim cap accent\n    roof dome material roof height 12 finial accent ribs accent eaves 1\n}\n",
+      "compiled": true,
+      "diagnostics": [],
+      "review_notes": [],
+      "meta": {
+        "elapsed_s": 16.98,
+        "prompt_tokens": 7822,
+        "completion_tokens": 747,
+        "predicted_per_second": 46.82069293872401,
+        "finish_reason": "stop",
+        "model": "ornith-1.5-9b"
+      }
+    }
+  ],
+  "taste_report": {
+    "schema": "mc-builder.taste-report/0",
+    "measurement_version": "taste-v0.2",
+    "script": "暮色暖砂岩礼拜堂",
+    "calibrated": false,
+    "ranking_eligible": false,
+    "total": null,
+    "dims": {
+      "proportion": {
+        "diagnostic_score": 0.987,
+        "confidence": "uncalibrated_heuristic",
+        "measurements": {
+          "modules": [
+            {
+              "id": "chapel",
+              "kind": "hall",
+              "size": [
+                32,
+                18,
+                40
+              ],
+              "roof": "gable",
+              "roof_height": 16,
+              "total_height": 34,
+              "height_to_max_horizontal": 0.85,
+              "roof_to_wall_height": 0.889,
+              "slenderness_score": 1.0,
+              "roof_balance_score": 1.0
+            },
+            {
+              "id": "belltower",
+              "kind": "tower",
+              "size": [
+                14,
+                34,
+                14
+              ],
+              "roof": "dome",
+              "roof_height": 12,
+              "total_height": 46,
+              "height_to_max_horizontal": 3.286,
+              "roof_to_wall_height": 0.353,
+              "slenderness_score": 0.934,
+              "roof_balance_score": 1.0
+            }
+          ],
+          "tower_to_hall_height_ratio": 1.353,
+          "tower_to_hall_score": 1.0
+        },
+        "notes": []
+      },
+      "rhythm": {
+        "diagnostic_score": 0.743,
+        "confidence": "uncalibrated_heuristic",
+        "measurements": {
+          "window_groups": [
+            {
+              "module": "chapel",
+              "kind": "hall",
+              "sides": [
+                "east",
+                "west"
+              ],
+              "spacing": 24,
+              "width": 7,
+              "rhythm_unit_width": 9,
+              "framed": true,
+              "height": 9,
+              "tiers": 1,
+              "spacing_to_width": 2.667,
+              "tier_spacing_to_height": null,
+              "horizontal_score": 1.0,
+              "vertical_score": null
+            },
+            {
+              "module": "belltower",
+              "kind": "tower",
+              "sides": [
+                "south",
+                "west"
+              ],
+              "spacing": 10,
+              "width": 3,
+              "rhythm_unit_width": 5,
+              "framed": true,
+              "height": 5,
+              "tiers": 3,
+              "spacing_to_width": 2.0,
+              "tier_spacing_to_height": 2.0,
+              "horizontal_score": 1.0,
+              "vertical_score": 1.0
+            }
+          ],
+          "horizontal_ratio_cv": 0.143,
+          "uniformity_score": 0.714,
+          "buttress_alignment": [
+            {
+              "module": "chapel",
+              "sides": [
+                "east",
+                "west"
+              ],
+              "window_spacing": 24,
+              "buttress_spacing": 12,
+              "ratio": 0.5,
+              "alignment_score": 0.0
+            }
+          ],
+          "missing_specs": false
+        },
+        "notes": [
+          "hall 'chapel' 的窗间距 24 与扶壁间距 12 不同模数（比值 0.50）；可把扶壁 every 调到 24，或让窗间距对齐扶壁节奏。"
+        ]
+      },
+      "scale": {
+        "diagnostic_score": 1.0,
+        "confidence": "uncalibrated_heuristic",
+        "measurements": {
+          "modules": [
+            {
+              "module": "chapel",
+              "kind": "hall",
+              "wall_height": 18,
+              "door_height_to_wall_height": 0.833,
+              "door_score": 1.0,
+              "window_height_to_wall_height": 0.5,
+              "window_group_span": 9,
+              "window_coverage": 0.5,
+              "window_score": 1.0
+            },
+            {
+              "module": "belltower",
+              "kind": "tower",
+              "wall_height": 34,
+              "door_height_to_wall_height": null,
+              "door_score": null,
+              "window_height_to_wall_height": 0.147,
+              "window_group_span": 25,
+              "window_coverage": 0.735,
+              "window_score": 1.0
+            }
+          ],
+          "missing_specs": false
+        },
+        "notes": []
+      },
+      "ornamentation": {
+        "diagnostic_score": 0.722,
+        "confidence": "uncalibrated_heuristic",
+        "measurements": {
+          "ornament_types": [
+            "bargeboard",
+            "buttresses",
+            "cornice",
+            "dome_ribs",
+            "door_arch",
+            "dormer_crown",
+            "dormers",
+            "eaves",
+            "finial",
+            "mullions",
+            "oculi",
+            "pilasters",
+            "quoins",
+            "ridge",
+            "rose",
+            "stringcourse",
+            "window_arches",
+            "window_hoods",
+            "window_trim"
+          ],
+          "ornament_type_count": 19,
+          "buttress_count": 6,
+          "buttress_density_per_100_faces": 0.048,
+          "decorative_face_share": 0.561,
+          "glazing_face_share": 0.03,
+          "accent_face_share": 0.147,
+          "type_score": 1.0,
+          "density_score": 0.444,
+          "missing_specs": false
+        },
+        "notes": [
+          "饰面角色（线脚/金属/玻璃/植物等）占可见建筑外表面 56%，可能偏繁琐；可减少檐口/出檐层高或缩窄装饰带，让主墙留白更多。"
+        ]
+      },
+      "color": {
+        "diagnostic_score": 1.0,
+        "confidence": "uncalibrated_heuristic",
+        "measurements": {
+          "basis": "exterior-visible faces of blocks above local y=0 with room interiors sealed; hidden roof/wall volume excluded; shared materials attributed to their structural use",
+          "architecture_face_count": 12377,
+          "visible_material_count": 6,
+          "raw_material_count": 13,
+          "dominant_material_share": 0.389,
+          "top3_material_share": 0.827,
+          "accent_role_face_share": 0.147,
+          "mean_saturation": 0.322,
+          "mean_value": 0.58,
+          "high_chroma_saturation_threshold": 0.65,
+          "high_chroma_face_share": 0.173,
+          "warm_share": 0.586,
+          "cool_share": 0.026,
+          "neutral_share": 0.389,
+          "materials": [
+            {
+              "name": "stone_bricks",
+              "display": "石砖",
+              "rgb": [
+                126,
+                126,
+                126
+              ],
+              "architecture_faces": 4809,
+              "architecture_share": 0.3885,
+              "raw_voxel_share": 0.139,
+              "hsv": {
+                "h": 0.0,
+                "s": 0.0,
+                "v": 0.494
+              },
+              "hue_family": "neutral",
+              "high_chroma": false
+            },
+            {
+              "name": "planks_dark_oak",
+              "display": "深色橡木木板",
+              "rgb": [
+                78,
+                54,
+                34
+              ],
+              "architecture_faces": 3417,
+              "architecture_share": 0.2761,
+              "raw_voxel_share": 0.4887,
+              "hsv": {
+                "h": 27.3,
+                "s": 0.564,
+                "v": 0.306
+              },
+              "hue_family": "warm",
+              "high_chroma": false
+            },
+            {
+              "name": "smooth_sandstone",
+              "display": "平滑砂岩",
+              "rgb": [
+                226,
+                212,
+                158
+              ],
+              "architecture_faces": 2015,
+              "architecture_share": 0.1628,
+              "raw_voxel_share": 0.161,
+              "hsv": {
+                "h": 47.6,
+                "s": 0.301,
+                "v": 0.886
+              },
+              "hue_family": "warm",
+              "high_chroma": false
+            },
+            {
+              "name": "gold_block",
+              "display": "金块",
+              "rgb": [
+                248,
+                214,
+                82
+              ],
+              "architecture_faces": 1759,
+              "architecture_share": 0.1421,
+              "raw_voxel_share": 0.0449,
+              "hsv": {
+                "h": 47.7,
+                "s": 0.669,
+                "v": 0.973
+              },
+              "hue_family": "warm",
+              "high_chroma": true
+            },
+            {
+              "name": "glass_blue",
+              "display": "蓝色染色玻璃",
+              "rgb": [
+                52,
+                72,
+                178
+              ],
+              "architecture_faces": 319,
+              "architecture_share": 0.0258,
+              "raw_voxel_share": 0.0334,
+              "hsv": {
+                "h": 230.5,
+                "s": 0.708,
+                "v": 0.698
+              },
+              "hue_family": "cool",
+              "high_chroma": true
+            },
+            {
+              "name": "glass_red",
+              "display": "红色染色玻璃",
+              "rgb": [
+                176,
+                48,
+                42
+              ],
+              "architecture_faces": 58,
+              "architecture_share": 0.0047,
+              "raw_voxel_share": 0.0027,
+              "hsv": {
+                "h": 2.7,
+                "s": 0.761,
+                "v": 0.69
+              },
+              "hue_family": "warm",
+              "high_chroma": true
+            }
+          ],
+          "palette_count_score": 1.0,
+          "dominance_score": 1.0,
+          "accent_score": 1.0,
+          "saturation_restraint_score": 1.0
+        },
+        "notes": []
+      },
+      "unity": {
+        "diagnostic_score": 0.582,
+        "confidence": "uncalibrated_heuristic",
+        "measurements": {
+          "role_count": 14,
+          "distinct_materials": 13,
+          "reuse_ratio": 0.071,
+          "shared_materials": [
+            {
+              "material": "planks_dark_oak",
+              "roles": [
+                "furniture",
+                "roof"
+              ]
+            }
+          ],
+          "shared_material_count": 1,
+          "reuse_score": 1.0,
+          "parsimony_score": 0.165,
+          "roles_by_material": {
+            "bookshelf": [
+              "bookshelf"
+            ],
+            "glass_blue": [
+              "glass"
+            ],
+            "glass_red": [
+              "rose"
+            ],
+            "glowstone": [
+              "lamp"
+            ],
+            "gold_block": [
+              "accent"
+            ],
+            "grass": [
+              "ground"
+            ],
+            "leaves_oak": [
+              "plant"
+            ],
+            "planks_dark_oak": [
+              "furniture",
+              "roof"
+            ],
+            "planks_oak": [
+              "floor"
+            ],
+            "smooth_sandstone": [
+              "wall"
+            ],
+            "stone": [
+              "path"
+            ],
+            "stone_bricks": [
+              "trim"
+            ],
+            "wool_red": [
+              "cloth"
+            ]
+          }
+        },
+        "notes": [
+          "目前只有 1 种材料跨角色复用（planks_dark_oak：furniture, roof）；可再让家具与地板/屋面或线脚与门窗框共享材质，减少孤立配色。",
+          "14 个配色角色用了 13 种不同材料，独立材料比例偏高；可让线脚与墙材、或家具与地板/屋面共享材质，把独立颜色留给真正需要强调的部位。"
+        ]
+      },
+      "site": {
+        "diagnostic_score": 1.0,
+        "confidence": "uncalibrated_heuristic",
+        "measurements": {
+          "site_size": [
+            64,
+            60
+          ],
+          "module_bbox": [
+            4,
+            10,
+            55,
+            49
+          ],
+          "footprint_coverage": 0.542,
+          "margins": {
+            "west": 4,
+            "east": 8,
+            "north": 10,
+            "south": 10
+          },
+          "margin_balance": 0.4,
+          "path_count": 1,
+          "doors": [
+            {
+              "module": "chapel",
+              "kind": "hall",
+              "side": "south",
+              "door_center": 39.5,
+              "required_path_axis": "z",
+              "path_centers": [
+                40.0
+              ],
+              "aligned_path_centers": [
+                40.0
+              ],
+              "aligned": true
+            }
+          ],
+          "hall_door_alignment_rate": 1.0,
+          "tower_door_alignment_rate": null,
+          "coverage_score": 1.0,
+          "margin_score": 1.0
+        },
+        "notes": []
+      },
+      "interior": {
+        "diagnostic_score": 1.0,
+        "confidence": "uncalibrated_heuristic",
+        "measurements": {
+          "halls": [
+            {
+              "module": "chapel",
+              "interior_footprint": [
+                28,
+                36
+              ],
+              "interior_area": 1008,
+              "decor": {
+                "bookshelves_columns": 36,
+                "tables": 0,
+                "benches_rows": 4,
+                "chandeliers": 3,
+                "planters": 3,
+                "tapestries": 2
+              },
+              "decor_type_count": 5,
+              "decor_type_names": [
+                "bookshelves_columns",
+                "benches_rows",
+                "chandeliers",
+                "planters",
+                "tapestries"
+              ],
+              "furnishing_count": 48,
+              "furnishing_density_per_100_area": 4.762,
+              "chandeliers": 3,
+              "chandelier_spacing": 12.0,
+              "type_score": 1.0,
+              "chandelier_score": 1.0,
+              "density_score": 1.0
+            }
+          ]
+        },
+        "notes": []
+      }
+    },
+    "style_descriptors": {
+      "symmetry": "非对称布局",
+      "verticality": "均衡",
+      "ornamentation": "繁复装饰",
+      "temperature": "暖调",
+      "idiom": "古典纪念性"
+    },
+    "style_tags": [
+      "非对称布局",
+      "均衡",
+      "繁复装饰",
+      "暖调",
+      "古典纪念性"
+    ],
+    "style_bucket": "asymmetric/balanced/ornate/warm/classical",
+    "features": {
+      "brief": null,
+      "surface": {
+        "total_exposed_faces": 24710,
+        "exterior_visible_faces": 18801,
+        "enclosed_air_exposed_faces": 5909,
+        "architecture_exterior_faces": 12377,
+        "materials": [
+          {
+            "name": "stone_bricks",
+            "display": "石砖",
+            "raw": 4264,
+            "exposed": 5507,
+            "exterior": 4809,
+            "architecture": 4809,
+            "rgb": [
+              126,
+              126,
+              126
+            ],
+            "raw_share": 0.13897399126523693,
+            "exposed_share": 0.22286523674625658,
+            "exterior_share": 0.2557842667943194,
+            "architecture_share": 0.3885432657348307
+          },
+          {
+            "name": "planks_dark_oak",
+            "display": "深色橡木木板",
+            "raw": 14994,
+            "exposed": 4662,
+            "exterior": 3417,
+            "architecture": 3417,
+            "rgb": [
+              78,
+              54,
+              34
+            ],
+            "raw_share": 0.4886904373900007,
+            "exposed_share": 0.1886685552407932,
+            "exterior_share": 0.18174565182703048,
+            "architecture_share": 0.2760765936818292
+          },
+          {
+            "name": "smooth_sandstone",
+            "display": "平滑砂岩",
+            "raw": 4941,
+            "exposed": 4380,
+            "exterior": 2015,
+            "architecture": 2015,
+            "rgb": [
+              226,
+              212,
+              158
+            ],
+            "raw_share": 0.16103904569454403,
+            "exposed_share": 0.1772561715904492,
+            "exterior_share": 0.10717515025796501,
+            "architecture_share": 0.16280197139856184
+          },
+          {
+            "name": "gold_block",
+            "display": "金块",
+            "raw": 1379,
+            "exposed": 1759,
+            "exterior": 1759,
+            "architecture": 1759,
+            "rgb": [
+              248,
+              214,
+              82
+            ],
+            "raw_share": 0.044944918844925366,
+            "exposed_share": 0.07118575475515986,
+            "exterior_share": 0.09355885325248657,
+            "architecture_share": 0.14211844550375696
+          },
+          {
+            "name": "glass_blue",
+            "display": "蓝色染色玻璃",
+            "raw": 1024,
+            "exposed": 640,
+            "exterior": 319,
+            "architecture": 319,
+            "rgb": [
+              52,
+              72,
+              178
+            ],
+            "raw_share": 0.033374617039306435,
+            "exposed_share": 0.025900445163901255,
+            "exterior_share": 0.01696718259667039,
+            "architecture_share": 0.025773612345479518
+          },
+          {
+            "name": "glass_red",
+            "display": "红色染色玻璃",
+            "raw": 84,
+            "exposed": 84,
+            "exterior": 58,
+            "architecture": 58,
+            "rgb": [
+              176,
+              48,
+              42
+            ],
+            "raw_share": 0.0027377615540056057,
+            "exposed_share": 0.0033994334277620396,
+            "exterior_share": 0.003084942290303707,
+            "architecture_share": 0.0046861113355417304
+          },
+          {
+            "name": "grass",
+            "display": "草方块",
+            "raw": 2334,
+            "exposed": 4871,
+            "exterior": 4871,
+            "architecture": 0,
+            "rgb": [
+              116,
+              166,
+              74
+            ],
+            "raw_share": 0.0760706603220129,
+            "exposed_share": 0.1971266693646297,
+            "exterior_share": 0.25908196372533376,
+            "architecture_share": 0.0
+          },
+          {
+            "name": "planks_oak",
+            "display": "橡木木板",
+            "raw": 1476,
+            "exposed": 2515,
+            "exterior": 1490,
+            "architecture": 0,
+            "rgb": [
+              168,
+              132,
+              82
+            ],
+            "raw_share": 0.04810638159181279,
+            "exposed_share": 0.10178065560501821,
+            "exterior_share": 0.07925110366469869,
+            "architecture_share": 0.0
+          },
+          {
+            "name": "stone",
+            "display": "石头",
+            "raw": 30,
+            "exposed": 63,
+            "exterior": 63,
+            "architecture": 0,
+            "rgb": [
+              128,
+              128,
+              128
+            ],
+            "raw_share": 0.0009777719835734307,
+            "exposed_share": 0.0025495750708215297,
+            "exterior_share": 0.003350885591191958,
+            "architecture_share": 0.0
+          },
+          {
+            "name": "bookshelf",
+            "display": "书架",
+            "raw": 144,
+            "exposed": 180,
+            "exterior": 0,
+            "architecture": 0,
+            "rgb": [
+              154,
+              118,
+              76
+            ],
+            "raw_share": 0.004693305521152468,
+            "exposed_share": 0.007284500202347228,
+            "exterior_share": 0.0,
+            "architecture_share": 0.0
+          },
+          {
+            "name": "wool_red",
+            "display": "wool_red",
+            "raw": 6,
+            "exposed": 22,
+            "exterior": 0,
+            "architecture": 0,
+            "rgb": [
+              176,
+              48,
+              42
+            ],
+            "raw_share": 0.00019555439671468613,
+            "exposed_share": 0.0008903278025091056,
+            "exterior_share": 0.0,
+            "architecture_share": 0.0
+          },
+          {
+            "name": "glowstone",
+            "display": "荧石",
+            "raw": 3,
+            "exposed": 15,
+            "exterior": 0,
+            "architecture": 0,
+            "rgb": [
+              246,
+              210,
+              128
+            ],
+            "raw_share": 9.777719835734307e-05,
+            "exposed_share": 0.0006070416835289356,
+            "exterior_share": 0.0,
+            "architecture_share": 0.0
+          },
+          {
+            "name": "leaves_oak",
+            "display": "橡树树叶",
+            "raw": 3,
+            "exposed": 12,
+            "exterior": 0,
+            "architecture": 0,
+            "rgb": [
+              92,
+              138,
+              58
+            ],
+            "raw_share": 9.777719835734307e-05,
+            "exposed_share": 0.0004856333468231485,
+            "exterior_share": 0.0,
+            "architecture_share": 0.0
+          }
+        ]
+      },
+      "sealed_interior_regions": [
+        {
+          "module": "chapel",
+          "x": [
+            26,
+            53
+          ],
+          "y": [
+            1,
+            18
+          ],
+          "z": [
+            12,
+            47
+          ]
+        },
+        {
+          "module": "belltower",
+          "x": [
+            6,
+            15
+          ],
+          "y": [
+            1,
+            34
+          ],
+          "z": [
+            32,
+            41
+          ]
+        }
+      ]
+    },
+    "notes": [
+      "hall 'chapel' 的窗间距 24 与扶壁间距 12 不同模数（比值 0.50）；可把扶壁 every 调到 24，或让窗间距对齐扶壁节奏。",
+      "饰面角色（线脚/金属/玻璃/植物等）占可见建筑外表面 56%，可能偏繁琐；可减少檐口/出檐层高或缩窄装饰带，让主墙留白更多。",
+      "目前只有 1 种材料跨角色复用（planks_dark_oak：furniture, roof）；可再让家具与地板/屋面或线脚与门窗框共享材质，减少孤立配色。",
+      "14 个配色角色用了 13 种不同材料，独立材料比例偏高；可让线脚与墙材、或家具与地板/屋面共享材质，把独立颜色留给真正需要强调的部位。"
+    ],
+    "caveats": [
+      "v0 未用真实偏好校准：diagnostic_score 只是可复现的启发式测量，不是最终审美分，也不提供 total 排序。",
+      "风格尚未条件化：同一比例/疏密在不同目标风格下应有不同解释；当前只给出风格描述符，供后续分桶与校准使用。",
+      "色彩与饰面占比基于方块面统计：建筑外表面取封闭房间内腔后从外部可达空气所接触的面，不含真实纹理、光照、着色器或游戏内视角遮挡。",
+      "未读取模型偏好或在线服务；相同蓝图、报告与版本产生相同结果。"
+    ]
+  }
+}
