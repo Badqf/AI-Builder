@@ -1384,20 +1384,6 @@
     }
     setText("plan-cost-time", timeText);
 
-    const modBlocks = Number(cost.mod_blocks_total) || 0;
-    setText("plan-cost-mod", modBlocks.toLocaleString("zh-CN"));
-    const modWarning = $("plan-mod-warning");
-    const modTile = $("plan-cost-mod-tile");
-    if (modBlocks > 0) {
-      modWarning.hidden = false;
-      modWarning.textContent = `含 ${modBlocks.toLocaleString("zh-CN")} 个模组方块：需要已在游戏中安装对应模组，才能完整施工这些方块。`;
-      if (modTile) modTile.classList.add("is-mod-alert");
-    } else {
-      modWarning.hidden = true;
-      modWarning.textContent = "";
-      if (modTile) modTile.classList.remove("is-mod-alert");
-    }
-
     const materials = Array.isArray(plan.top_materials) ? plan.top_materials : [];
     const matList = $("plan-materials");
     matList.replaceChildren();
@@ -1546,15 +1532,6 @@
     setText("result-world-name", r.world_name);
     setText("result-style-line", `${r.style_label} · ${r.roof_style === "dome" ? "古典穹顶" : "尖顶山墙"} · ${r.scale_label}`);
     setText("result-palette-line", r.palette_direction);
-    const modMats = Array.isArray(r.mod_materials) ? r.mod_materials : [];
-    const modLine = $("result-mod-line");
-    if (modLine) {
-      modLine.hidden = modMats.length === 0;
-      if (modMats.length) {
-        const names = modMats.map((m) => m.zh || m.name).join("、");
-        setText("result-mod-text", `${Number(r.mod_blocks_total).toLocaleString("zh-CN")} 个方块 · ${modMats.length} 种材质（${names}）`);
-      }
-    }
     setText("result-blocks", Number(r.blocks_total).toLocaleString("zh-CN"));
     setText("result-materials", String(r.materials_count));
     setText("result-time", formatElapsed(r.elapsed_s));
@@ -1730,9 +1707,6 @@
       titleWrap.appendChild(makeEl("span", "vault-origin", `工坊原名：${save.original_name}`));
     }
     head.appendChild(titleWrap);
-    if (Array.isArray(save.requires_mods) && save.requires_mods.length) {
-      head.appendChild(makeEl("span", "vault-mod-tag", "需异天庄模组"));
-    }
     body.appendChild(head);
 
     body.appendChild(makeEl("span", "vault-summary", save.summary || "这座存档没有留下文字摘要。"));
@@ -1834,10 +1808,6 @@
     const paletteEl = $("vault-detail-palette");
     paletteEl.hidden = !palette;
     paletteEl.textContent = palette ? `配色方向：${palette}` : "";
-    const mods = Array.isArray(save.requires_mods) ? save.requires_mods.filter(Boolean) : [];
-    const modsEl = $("vault-detail-mods");
-    modsEl.hidden = mods.length === 0;
-    modsEl.textContent = mods.length ? `进入游戏所需模组：${mods.join("、")}` : "";
     updateVaultDetailControls();
   }
 

@@ -1,15 +1,10 @@
 """Minecraft 1.12.2 (pre-flattening) block palette used by the local AI builder.
 
 Every entry maps a symbolic, human-friendly material name to the legacy
-(numeric id, metadata) pair stored inside Anvil chunk Sections.  Besides the
-vanilla 1.12.2 palette, the optional TeamYtz Building Blocks mod contributes
-high-version full cubes and pillars.  Its registry ids can exceed 255, so the
-world writer stores their high bits in the Anvil ``Add`` nibble.
+(numeric id, metadata) pair stored inside Anvil chunk Sections.  The public
+palette is strictly the vanilla Minecraft Java 1.12.2 registry.
 """
 from __future__ import annotations
-
-import json
-from pathlib import Path
 
 COLORS = [
     "white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
@@ -121,23 +116,6 @@ for _c, _i in COLOR_INDEX.items():
     BLOCKS[f"concrete_{_c}"] = (251, _i)
     BLOCKS[f"concrete_powder_{_c}"] = (252, _i)
 
-# --- TeamYtz Building Blocks (异天庄的建筑方块) 0.2.4 ---------------------
-# Catalog generated from the installed jar's stone_set.json and Forge's own
-# registry snapshot.  Only full cubes and pillars are exposed as generic
-# building materials; stairs/slabs/doors/... need shaped placement and are not
-# advertised to the model as solid cubes.
-_MOD_CATALOG = json.loads((Path(__file__).with_name("mod_blocks.json")).read_text(encoding="utf-8"))
-MOD_META = {
-    "modid": _MOD_CATALOG["modid"], "name": _MOD_CATALOG["mod_name"],
-    "version": _MOD_CATALOG["version"], "mc": _MOD_CATALOG["mc"],
-}
-MOD_BLOCKS: dict[str, dict] = {b["name"]: b for b in _MOD_CATALOG["blocks"]}
-MOD_CUBES = frozenset(n for n, b in MOD_BLOCKS.items() if b["kind"] in ("block", "column"))
-MOD_RGB_BY_ID = {b["numeric_id"]: tuple(b["rgb"]) for b in MOD_BLOCKS.values()}
-for _name, _entry in MOD_BLOCKS.items():
-    BLOCKS[_name] = (_entry["numeric_id"], 0)
-
-
 def resolve(name: str) -> tuple[int, int]:
     if name not in BLOCKS:
         close = [k for k in sorted(BLOCKS) if name[:4] in k][:8]
@@ -224,8 +202,6 @@ def rgb(packed: int) -> tuple[int, int, int]:
     if packed == 0:
         return (0, 0, 0)
     bid, meta = packed >> 4, packed & 15
-    if bid in MOD_RGB_BY_ID:
-        return MOD_RGB_BY_ID[bid]
     if bid == 5:
         return _WOOD_RGB[WOODS[meta & 7]]
     if bid in (17, 162):
@@ -316,9 +292,7 @@ _LEAF_ZH = {"oak": "橡树", "spruce": "云杉", "birch": "白桦", "jungle": "�
 
 
 def display_name(name: str) -> str:
-    """Chinese label for a material id (vanilla or the optional mod catalog)."""
-    if name in MOD_BLOCKS:
-        return MOD_BLOCKS[name].get("zh") or name
+    """Chinese label for a vanilla material id."""
     if name in VANILLA_ZH:
         return VANILLA_ZH[name]
     if name.startswith("planks_") and name[7:] in _WOOD_ZH:

@@ -42,7 +42,7 @@ class SaveManagerTests(unittest.TestCase):
         self.stats = {"blocks_total": 1234, "materials": {"stone_bricks": 1000, "gold_block": 234}}
         self.report = {
             "world_dir": str(self.world), "world_name": self.world.name, "written_at": "2026-12-21T10:00:00+00:00",
-            "requires_mods": [], "building_world_bounds": [1, 2, 3, 4, 5, 6],
+            "building_world_bounds": [1, 2, 3, 4, 5, 6],
         }
         self.marker = sm.stamp_save(
             self.world, build_job=self.job_id, plan_id="111122223333", card=self.card, design=self.design,

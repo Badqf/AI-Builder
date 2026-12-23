@@ -66,7 +66,7 @@ class StyleBucketTests(unittest.TestCase):
     def test_bucket_key_is_deterministic_and_machine_readable(self):
         self.assertEqual(STYLE_BUCKET_ORDER, ("symmetry", "verticality", "ornamentation", "temperature", "idiom"))
         self.assertEqual(self.oak.style_bucket, "symmetric/horizontal/ornate/warm/classical")
-        self.assertEqual(self.star.style_bucket, "symmetric/horizontal/ornate/neutral/classical")
+        self.assertEqual(self.star.style_bucket, "symmetric/horizontal/ornate/cool/classical")
         self.assertEqual(score(compile_file(OAK_PATH)).style_bucket, self.oak.style_bucket)
         for axis in STYLE_BUCKET_ORDER:
             self.assertIn(self.oak.style_descriptors[axis], STYLE_BUCKET_LABELS[axis])

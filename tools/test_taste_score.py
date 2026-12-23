@@ -142,7 +142,7 @@ class SurfaceFeatureTests(unittest.TestCase):
         star_surface = score(star).features["surface"]
         for name in ("bookshelf", "wool_red", "glowstone", "leaves_oak"):
             self.assertEqual(_material(oak_surface, name)["architecture"], 0, name)
-        for name in ("cherry_planks", "bookshelf", "wool_red", "sea_lantern", "leaves_oak"):
+        for name in ("planks_jungle", "bookshelf", "wool_red", "sea_lantern", "leaves_oak"):
             self.assertEqual(_material(star_surface, name)["architecture"], 0, name)
         self.assertEqual(
             {m["name"] for m in oak_surface["materials"] if m["architecture"] > 0},
@@ -150,7 +150,7 @@ class SurfaceFeatureTests(unittest.TestCase):
         )
         self.assertEqual(
             {m["name"] for m in star_surface["materials"] if m["architecture"] > 0},
-            {"deepslate_bricks", "oxidized_copper", "calcite", "gold_block", "glass_cyan", "glass_red"},
+            {"dark_prismarine", "prismarine", "quartz", "gold_block", "glass_cyan", "glass_red"},
         )
         unsealed = extract_surface_features(oak.blueprint)
         self.assertGreater(unsealed["exterior_visible_faces"], oak_surface["exterior_visible_faces"])
@@ -225,7 +225,7 @@ class TasteReportTests(unittest.TestCase):
         )
         self.assertEqual(
             self.star_dict["style_tags"],
-            ["对称布局", "水平舒展", "繁复装饰", "中性色", "古典纪念性"],
+            ["对称布局", "水平舒展", "繁复装饰", "冷调", "古典纪念性"],
         )
 
     def test_oak_facade_measurements_and_scores(self):
@@ -272,8 +272,8 @@ class TasteReportTests(unittest.TestCase):
         self.assertEqual(col["visible_material_count"], 6)
         self.assertAlmostEqual(col["dominant_material_share"], 0.422, places=3)
         self.assertAlmostEqual(col["warm_share"], 0.028, places=3)
-        self.assertAlmostEqual(col["cool_share"], 0.334, places=3)
-        self.assertAlmostEqual(col["neutral_share"], 0.638, places=3)
+        self.assertAlmostEqual(col["cool_share"], 0.755, places=3)
+        self.assertAlmostEqual(col["neutral_share"], 0.216, places=3)
         self.assertTrue(any("不同模数" in n for n in dims["rhythm"]["notes"]))
         self.assertTrue(any("独立路径对齐" in n for n in dims["site"]["notes"]))
         self.assertTrue(any("独立材料比例偏高" in n for n in dims["unity"]["notes"]))

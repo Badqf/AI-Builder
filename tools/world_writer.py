@@ -1,7 +1,7 @@
 """Offline Minecraft Java Edition 1.12.2 world writer (Anvil region format).
 
 Writes a dedicated creative superflat save directly from an AI-Builder blueprint.
-No running game, mod, WorldEdit or RCON is required.  Above-ground saves use the
+No running game, WorldEdit or RCON is required.  Above-ground saves use the
 classic surface at y=3; a save with an underground crypt raises both the written
 terrain and the superflat generator layers to y=48.  BlockLight and SkyLight are
 computed by the writer, so the building and the surrounding land are readable
@@ -42,7 +42,6 @@ from nbtlib import (
 )
 
 import architect
-import palette
 from blueprint import Blueprint
 
 BASE_X, BASE_Y, BASE_Z = 96, 3, 96       # blueprint local (0,0,0) -> world (legacy, no basement)
@@ -74,19 +73,13 @@ def _section(y: int, blocks: np.ndarray, meta: np.ndarray,
     sky = np.zeros(4096, dtype=np.uint8) if skylight is None else skylight
     full = np.asarray(blocks, dtype=np.uint16)
     low = (full & 0xFF).astype(np.uint8)
-    add = ((full >> 8) & 0x0F).astype(np.uint8)
-    section = Compound({
+    return Compound({
         "Y": Byte(y),
         "Blocks": _bytearray(low),
         "Data": _nibbles(meta),
         "BlockLight": _nibbles(light),
         "SkyLight": _nibbles(sky),
     })
-    # Legacy Anvil stores ids >= 256 in a second nibble array.  Vanilla-only
-    # sections omit it, exactly like the game does; mod sections need it.
-    if np.any(add):
-        section["Add"] = _nibbles(add)
-    return section
 
 
 # Vanilla 1.12.2 blocks that actually emit light.  AI-Builder's palettes use
@@ -165,7 +158,7 @@ def _block_light_region(
         zero = np.zeros((16, 4096), dtype=np.uint8)
         return {coord: zero.copy() for coord in chunk_blocks}
 
-    # IDs >= 256 (modded cubes) are opaque here, matching the original writer.
+    # Pad sentinels (0xFFFF) are opaque here, matching the original writer.
     transparent = _LIGHT_TRANSPARENT_LUT[np.minimum(world, 4095)].ravel()
     del world
     queue: deque[int] = deque(seeds)
@@ -318,7 +311,7 @@ def _base_y(bp: Blueprint) -> int:
 
 def _chunk_arrays(bp: Blueprint, cx: int, cz: int, base_y: int,
                  base_x: int = BASE_X, base_z: int = BASE_Z) -> tuple[np.ndarray, np.ndarray]:
-    """Materialize full (possibly modded, >255) block IDs and metadata for one chunk.
+    """Materialize vanilla block IDs and metadata for one chunk.
 
     Only the slice of the dense blueprint that overlaps this chunk is inspected,
     instead of scanning every block of the blueprint once per chunk.  The world
@@ -709,12 +702,8 @@ def _fresh_player(spawn_y: int = SPAWN_Y, spawn_x: int = SPAWN_X,
     })
 
 
-FORGE_REGISTRY_TEMPLATE = Path(__file__).with_name("forge_world_registry.nbt")
-
-
 def _level_nbt(world_name: str, now_ms: int, spawn_y: int = SPAWN_Y, base_y: int = BASE_Y,
-               forge_snapshot: Path | None = None, spawn_x: int = SPAWN_X,
-               spawn_z: int = SPAWN_Z) -> nbtlib.File:
+               spawn_x: int = SPAWN_X, spawn_z: int = SPAWN_Z) -> nbtlib.File:
     gamerules = {
         "doTileDrops": "true", "doFireTick": "false", "gameLoopFunction": "-",
         "maxCommandChainLength": "65536", "reducedDebugInfo": "false", "naturalRegeneration": "true",
@@ -746,16 +735,7 @@ def _level_nbt(world_name: str, now_ms: int, spawn_y: int = SPAWN_Y, base_y: int
         "GameRules": Compound({k: String(v) for k, v in gamerules.items()}),
         "Player": _fresh_player(spawn_y, spawn_x, spawn_z),
     })
-    root = {"Data": data}
-    if forge_snapshot is not None:
-        # A save containing modded numeric block ids must carry Forge's world
-        # registry snapshot.  The template was exported by Forge itself from a
-        # world opened with the same five mods (see tools/refresh_mod_data.py).
-        snapshot = nbtlib.load(forge_snapshot)
-        root["FML"] = snapshot["FML"]
-        root["forge"] = snapshot["forge"]
-        data["ForgeDataVersion"] = Compound({"minecraft": Int(DATA_VERSION)})
-    return nbtlib.File(root, gzipped=True, root_name="")
+    return nbtlib.File({"Data": data}, gzipped=True, root_name="")
 
 
 def write_world(bp: Blueprint, out_dir: str | Path, world_name: str = "星穹圣殿-AI建筑",
@@ -787,13 +767,6 @@ def write_world(bp: Blueprint, out_dir: str | Path, world_name: str = "星穹圣
         shutil.rmtree(out)
     out.mkdir(parents=True)
     try:
-        counts = bp.counts()
-        mod_used = sorted(name for name in counts if name in palette.MOD_BLOCKS)
-        mod_blocks_used = sum(int(counts[name]) for name in mod_used)
-        if mod_used and not FORGE_REGISTRY_TEMPLATE.is_file():
-            raise FileNotFoundError(
-                f"This blueprint uses TeamYtz Building Blocks, but Forge registry template is missing: {FORGE_REGISTRY_TEMPLATE}"
-            )
         spawn_x = base_x + bp.sx // 2
         spawn_z = base_z + bp.sz + 8
         spawn_y = resolved_base_y + 1
@@ -804,7 +777,7 @@ def write_world(bp: Blueprint, out_dir: str | Path, world_name: str = "星穹圣
         now_ms = int(time.time() * 1000)
         _level_nbt(
             world_name, now_ms, spawn_y, resolved_base_y,
-            FORGE_REGISTRY_TEMPLATE if mod_used else None, spawn_x=spawn_x, spawn_z=spawn_z,
+            spawn_x=spawn_x, spawn_z=spawn_z,
         ).save(out / "level.dat")
     except Exception:
         # Never leave a half-written save that looks selectable in Minecraft.
@@ -819,9 +792,6 @@ def write_world(bp: Blueprint, out_dir: str | Path, world_name: str = "星穹圣
         "blocklight": "flood-filled across neighbouring written chunks; emitters use vanilla light levels",
         "spawn": [spawn_x + 0.5, float(spawn_y), spawn_z + 0.5], "spawn_yaw": 180.0,
         "blueprint_origin": [base_x, resolved_base_y, base_z], "building_world_bounds": None,
-        "mod_materials": [{"name": n, "zh": palette.MOD_BLOCKS[n]["zh"], "count": int(counts[n])} for n in mod_used],
-        "mod_blocks_total": mod_blocks_used,
-        "requires_mods": [f"{palette.MOD_META['modid']} {palette.MOD_META['version']} ({palette.MOD_META['name']})"] if mod_used else [],
         # Keep the historical single-region key for existing callers; it is
         # None only when the selected chunks genuinely span multiple regions.
         "region": region_info["regions"][0] if len(region_info["regions"]) == 1 else None,

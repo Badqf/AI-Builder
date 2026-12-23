@@ -46,8 +46,10 @@ import vision
 import world_writer
 
 WEB_DIR = PROJECT_DIR / "web"
-# PCL's isolated 1.12.2 profile keeps its saves inside the version folder.
-GAME_VERSION_DIR = PROJECT_DIR.parent / ".minecraft" / "versions" / "1.12.2-Forge_14.23.5.2847-OptiFine_G5"
+# Standard vanilla 1.12.2 game directory; set AI_BUILDER_GAME_DIR for a custom layout.
+GAME_VERSION_DIR = Path(os.environ.get(
+    "AI_BUILDER_GAME_DIR", str(PROJECT_DIR.parent / ".minecraft" / "versions" / "1.12.2")
+))
 BUILDS_DIR = Path(os.environ.get("AI_BUILDER_SAVES_DIR", str(GAME_VERSION_DIR / "saves")))
 JOBS_DIR = PROJECT_DIR / "runtime" / "web-jobs"
 DEFAULT_HOST = "127.0.0.1"
@@ -364,7 +366,6 @@ def _plan_object(jid: str, card: dict[str, Any], design: dict[str, Any], stats: 
     bounds = stats["bounds"]
     width, height, depth = bounds[3] - bounds[0] + 1, bounds[4] - bounds[1] + 1, bounds[5] - bounds[2] + 1
     materials: dict[str, int] = stats["materials"]
-    mod_total = sum(count for name, count in materials.items() if name in palette.MOD_BLOCKS)
     total = int(stats["blocks_total"])
     estimate = max(6, round(4 + total / 900))
     top = sorted(materials.items(), key=lambda item: (-item[1], item[0]))[:8]
@@ -397,7 +398,6 @@ def _plan_object(jid: str, card: dict[str, Any], design: dict[str, Any], stats: 
         "cost": {
             "blocks_total": total,
             "materials_count": len(materials),
-            "mod_blocks_total": int(mod_total),
             "footprint": f"{width} × {depth} 格",
             "height": f"{height} 格",
             "estimated_seconds": estimate,
@@ -507,9 +507,6 @@ def _work_build(jid: str, payload: dict[str, Any], job_dir: Path) -> dict[str, A
         "roof_style": card["roof_style"], "summary": card["summary"], "vision": card["vision"],
         "palette_direction": card["palette_direction"], "garden_theme": card["garden_theme"],
         "blocks_total": stats["blocks_total"], "materials_count": len(stats["materials"]),
-        "mod_materials": report.get("mod_materials", []),
-        "mod_blocks_total": report.get("mod_blocks_total", 0),
-        "requires_mods": report.get("requires_mods", []),
         "warnings": warnings, "bounds": report["building_world_bounds"],
         "card": card, "model": design_meta, "plan_id": plan_id,
         "preview_url": f"/api/jobs/{jid}/artifacts/preview.png",

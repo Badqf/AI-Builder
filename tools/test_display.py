@@ -24,10 +24,6 @@ class DisplayNameTests(unittest.TestCase):
         for name, label in expected.items():
             self.assertEqual(palette.display_name(name), label, name)
 
-    def test_mod_materials_keep_their_catalog_names(self):
-        self.assertEqual(palette.display_name("deepslate_tiles"), "深板岩瓦")
-        self.assertEqual(palette.display_name("tuff_bricks"), "凝灰岩砖")
-
     def test_unknown_name_falls_back_to_internal_id(self):
         self.assertEqual(palette.display_name("not_a_material"), "not_a_material")
 

@@ -1013,9 +1013,6 @@ textarea#image-wish[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px light-dar
 .plan-cost-grid dd { margin: 0; color: #fffdf7; font-family: "Segoe UI", var(--font-body); font-size: 22px; font-weight: 700; line-height: 1.32; letter-spacing: -.01em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .plan-cost-grid small { display: block; margin-top: 3px; color: #9db9ab; font-size: 11px; line-height: 1.55; }
 .plan-cost-main dd { color: #f8e7c4; font-size: 28px; }
-.plan-cost-grid > div.is-mod-alert { border-color: rgba(240, 196, 126, .5); background: rgba(240, 196, 126, .11); }
-.plan-mod-warning { display: flex; align-items: flex-start; gap: 8px; margin: 11px 0 0; padding: 9px 12px 10px; border: 1px solid rgba(240, 196, 126, .45); border-radius: 10px; background: rgba(240, 196, 126, .13); color: #ffe2b4; font-size: 12.4px; line-height: 1.72; }
-.plan-mod-warning::before { content: "!"; flex: none; display: grid; place-items: center; width: 17px; height: 17px; margin-top: 2px; border-radius: 50%; background: #e6b976; color: #3a2a12; font-family: var(--font-mono); font-size: 11px; font-weight: 800; line-height: 1; }
 .plan-materials { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .13); }
 .plan-materials h4 { margin: 0 0 7px; color: #d9e9df; font-size: 11.8px; font-weight: 700; letter-spacing: .09em; line-height: 1.6; }
 .plan-materials-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
@@ -1255,7 +1252,6 @@ textarea#image-wish[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px light-dar
 .vault-title-wrap { min-width: 0; }
 .vault-name { display: block; color: light-dark(#173f35, #e6efed); font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.42; letter-spacing: .02em; overflow-wrap: anywhere; }
 .vault-origin { display: block; margin: 3px 0 0; color: light-dark(#788d82, #9ba6a0); font-size: 11.1px; line-height: 1.5; overflow-wrap: anywhere; }
-.vault-mod-tag { flex: none; margin-top: 3px; padding: 2px 7px; border: 1px solid light-dark(#ead4ae, #6c5937); border-radius: 999px; background: var(--brass-soft); color: light-dark(#8a6235, #dcc4aa); font-size: 10.2px; font-weight: 700; line-height: 1.6; white-space: nowrap; }
 .vault-summary {
   display: -webkit-box;
   margin: 8px 0 0;
@@ -1311,10 +1307,9 @@ textarea#image-wish[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px light-dar
 .vault-detail-summary { margin: 0; color: light-dark(#223f35, #d5e2dd); font-family: var(--font-display); font-size: clamp(17px, 1.8vw, 20px); font-weight: 600; line-height: 1.75; letter-spacing: .015em; overflow-wrap: anywhere; }
 .vault-detail-facts { gap: 6px 7px; margin-top: 14px; }
 .vault-detail-facts .vault-fact { padding: 3px 9px; font-size: 11.3px; }
-.vault-detail-date, .vault-detail-palette, .vault-detail-mods { margin: 10px 0 0; color: light-dark(#5d766a, #9aa7a1); font-size: 12.3px; line-height: 1.78; overflow-wrap: anywhere; }
+.vault-detail-date, .vault-detail-palette { margin: 10px 0 0; color: light-dark(#5d766a, #9aa7a1); font-size: 12.3px; line-height: 1.78; overflow-wrap: anywhere; }
 .vault-detail-date { font-family: var(--font-mono); font-size: 11.4px; }
 .vault-detail-palette { padding-top: 10px; border-top: 1px solid light-dark(#e2ebe4, #39463c); color: light-dark(#486358, #b6c3be); }
-.vault-detail-mods { color: light-dark(#486358, #b6c3be); }
 .vault-detail-actions { margin-top: 24px; padding-top: 20px; border-top: 1px solid light-dark(#dce6df, #3a463d); }
 .vault-detail-actions-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 13px; }
 .vault-detail-actions-head h3 { margin: 0; color: light-dark(#173f35, #e6efed); font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1.45; letter-spacing: .02em; }

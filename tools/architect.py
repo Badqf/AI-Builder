@@ -53,21 +53,18 @@ _SOLID_CUBES = {
     if not k.startswith(_NON_CUBE_PREFIXES)
     and k not in _NOT_CUBE and k not in _FLOWERS and k not in _LEAVES and k not in _CARPETS
     and k not in _GLASS and k != "glass_pane"
-    # Mod stairs/slabs/doors/... are registered in the palette for rendering
-    # existing states, but only full cubes and pillars are generic materials.
-    and (k not in palette.MOD_BLOCKS or k in palette.MOD_CUBES)
 }
 _RECOMMENDED = {
-    "wall": "quartz, calcite, cherry_planks, pale_oak_planks, bamboo_planks, tuff_bricks, oxidized_copper, deepslate_bricks, sandstone, red_sandstone, stone_bricks, prismarine, nether_brick, brick_block, terracotta, purpur_block, concrete_white, wool_white, planks_spruce",
-    "pillar": "quartz_pillar, cherry_log, stripped_cherry_log, bamboo_block, stripped_bamboo_block, basalt, polished_basalt, deepslate, oxidized_copper, polished_andesite, stone_bricks, prismarine, purpur_pillar, log_dark_oak, log_oak, nether_brick, terracotta_cyan",
-    "roof": "oxidized_copper, weathered_copper, prismarine, dark_prismarine, deepslate_tiles, deepslate_bricks, blackstone, brick_block, nether_brick, stone_bricks, quartz, red_sandstone, purpur_block, terracotta_blue, concrete_cyan",
-    "roof_accent": "gold_block, gilded_blackstone, copper_block, cut_copper, quartz, quartz_bricks, quartz_pillar, sea_lantern, prismarine_bricks, redstone_block, lapis_block, iron_block",
-    "foundation": "deepslate_bricks, cobbled_deepslate, polished_deepslate, tuff_bricks, stone_bricks, cobblestone, mossy_stone_bricks, prismarine, brick_block, nether_brick",
-    "trim": "chiseled_tuff, chiseled_deepslate, chiseled_quartz, quartz_bricks, polished_tuff, tuff_bricks, stone_bricks, polished_andesite, chiseled_stone_bricks, quartz, prismarine_bricks",
-    "floor": "polished_tuff, polished_deepslate, smooth_quartz, quartz_bricks, cherry_planks, bamboo_mosaic, pale_oak_planks, smooth_sandstone, quartz, stone_bricks, polished_andesite, planks_dark_oak, planks_oak, prismarine_bricks",
-    "wall_accent": "chiseled_cinnabar, chiseled_tuff, chiseled_deepslate, chiseled_copper, chiseled_quartz, gold_block, lapis_block, redstone_block, emerald_block, prismarine_bricks, stone_bricks, terracotta_cyan",
-    "tower": "deepslate_bricks, tuff_bricks, cherry_planks, calcite, stone_bricks, quartz, prismarine, brick_block, sandstone, terracotta, nether_brick",
-    "path": "stone_bricks, polished_tuff, polished_andesite, deepslate_bricks, cobblestone, gravel, smooth_sandstone, quartz, prismarine_bricks",
+    "wall": "quartz, sandstone, red_sandstone, stone_bricks, prismarine, nether_brick, brick_block, terracotta, purpur_block, concrete_white, wool_white, planks_spruce, planks_birch, planks_jungle, planks_oak, planks_dark_oak",
+    "pillar": "quartz_pillar, polished_andesite, stone_bricks, prismarine, purpur_pillar, log_dark_oak, log_oak, log_spruce, log_birch, log_jungle, nether_brick, terracotta_cyan, coal_block",
+    "roof": "prismarine, dark_prismarine, brick_block, nether_brick, stone_bricks, quartz, red_sandstone, purpur_block, terracotta_blue, concrete_cyan, planks_dark_oak, planks_spruce, coal_block",
+    "roof_accent": "gold_block, quartz, quartz_pillar, sea_lantern, prismarine_bricks, redstone_block, lapis_block, iron_block, emerald_block, diamond_block",
+    "foundation": "stone_bricks, cobblestone, mossy_stone_bricks, prismarine, brick_block, nether_brick, stone, sandstone, red_sandstone",
+    "trim": "chiseled_quartz, polished_andesite, stone_bricks, prismarine_bricks, chiseled_stone_bricks, quartz, terracotta_cyan, dark_prismarine",
+    "floor": "smooth_sandstone, quartz, stone_bricks, polished_andesite, planks_dark_oak, planks_oak, planks_spruce, planks_jungle, prismarine_bricks, brick_block",
+    "wall_accent": "chiseled_quartz, gold_block, lapis_block, redstone_block, emerald_block, prismarine_bricks, stone_bricks, terracotta_cyan, coal_block",
+    "tower": "stone_bricks, quartz, prismarine, brick_block, sandstone, terracotta, nether_brick, dark_prismarine, planks_spruce",
+    "path": "stone_bricks, polished_andesite, cobblestone, gravel, smooth_sandstone, quartz, prismarine_bricks, stone",
     "garden_ground": "grass, podzol, coarse_dirt, dirt",
     "glass": "glass, glass_light_blue, glass_blue, glass_cyan, glass_purple, glass_magenta, glass_pink, glass_lime, glass_green, glass_red, glass_orange, glass_yellow, glass_white",
     "glass_accent": "glass_white, glass_yellow, glass_orange, glass_pink, glass_magenta, glass_purple, glass_lime, glass_light_blue, glass_cyan",

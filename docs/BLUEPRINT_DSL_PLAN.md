@@ -6,9 +6,10 @@
 ## 0. 实现进展（2026-12-22）
 
 - 已完成并实测：受约束文本 DSL 的解析器/AST、材料角色校验、`hall` 与 `tower` 两类模块、`gable`/`dome`/`flat` 屋顶、厚墙/勒脚、门窗/多层窗、书架/桌子/长椅/吊灯/花槽/挂毯、确定性 `Blueprint` 与报告、稳定诊断码、命令行预览/展板/新存档写入。
-- 已交付两个示例：[白橡小礼堂](../examples/dsl/oak_chapel.mcdsl)（40×14×54，6,620 个非空方块，纯原版材料）与 [星港双塔图书馆](../examples/dsl/starlight_library.mcdsl)（88×35×72，27,770 个非空方块，含异天庄模组材料）。两者均写入独立新存档并真实进入 Minecraft 1.12.2，外观实拍在 `docs/screenshots/dsl-*-ingame.png`。
-- 验证：DSL 专项 37 项通过，连同原项目回归共 117 项通过。细节与已知边界见规范第 12–13 节。
-- **尚未开始 / 未完成**：`room`、`corridor`、`stair`、`crypt`、`courtyard` 等更多积木，循环/变量/条件/旋转，通用连通性/照明验收，T2/T3 大型预算与分块渲染，本地 9B 模型自动写 DSL 与诊断修复闭环，网页实验开关。网页当前默认工坊路径没有切换到 DSL。
+- 已交付两个纯原版示例：[白橡小礼堂](../examples/dsl/oak_chapel.mcdsl)（40×30×54，18,241 个非空方块，13 种原版材料）与 [星港双塔图书馆](../examples/dsl/starlight_library.mcdsl)（88×43×72，45,472 个非空方块，13 种原版材料）。白橡小礼堂历史精装版本曾在 Minecraft Java 1.12.2 实际进入并实拍；星港在公开纯原版版中已重建为原版材料并完成确定性编译、出图与自动化回归，尚未重新写入游戏验收。公开版仅使用游戏原版内容。
+- 验证：公开纯原版版共 **11 个测试模块、207 项通过**，其中 DSL 专项 72 项。细节与已知边界见 [DSL v1 规范](DSL_V1_SPEC.md) 第 13 节。
+- **已实现的部分**：主厅/塔楼/低矮侧殿、圆窗与主次老虎窗、多道腰线、壁柱、窗顶山花、山墙浮雕、多组立面窗、柱体留缝避让与可执行重排建议、四向预览板、新存档写入，以及命令行有限次修复的本地模型生成实验。
+- **尚未开始 / 未完成**：`room`、`corridor`、`stair`、`crypt`、`courtyard` 等更多积木，循环/变量/条件/旋转，通用连通性/照明验收，T2/T3 大型预算与分块渲染，网页实验开关。网页当前默认工坊路径没有切换到 DSL。
 
 ## 原始规划正文
 
@@ -103,10 +104,10 @@
 script "霜月图书馆" version 1
 
 palette {
-  wall    = calcite
-  trim    = deepslate_bricks
-  roof    = oxidized_copper
-  floor   = cherry_planks
+  wall    = smooth_sandstone
+  trim    = stone_bricks
+  roof    = dark_prismarine
+  floor   = planks_jungle
   accent  = gold_block
   glazing = glass_cyan
   lamp    = sea_lantern

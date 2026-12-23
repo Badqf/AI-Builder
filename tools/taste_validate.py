@@ -69,13 +69,11 @@ def _oak_color_pileup() -> str:
 def _star_color_pileup() -> str:
     return _replace(
         _star(),
-        ("wall = calcite", "wall = lapis_block"),
-        ("trim = deepslate_bricks", "trim = redstone_block"),
-        ("roof = oxidized_copper", "roof = emerald_block"),
+        ("wall = quartz", "wall = lapis_block"),
+        ("trim = dark_prismarine", "trim = redstone_block"),
+        ("roof = prismarine", "roof = emerald_block"),
         ("glass = glass_cyan", "glass = glass_orange"),
         ("rose = glass_red", "rose = glass_lime"),
-        ("floor = cherry_planks", "floor = planks_jungle"),
-        ("furniture = cherry_planks", "furniture = planks_jungle"),
         ("cloth = wool_red", "cloth = wool_magenta"),
     )
 

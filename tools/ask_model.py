@@ -109,15 +109,11 @@ def _available_materials() -> str:
     return ", ".join(sorted(usable))
 
 
-def _mod_materials_note() -> str:
-    return "、".join(f"{b['name']}（{b['zh']}）" for b in palette.MOD_BLOCKS.values() if b["name"] in palette.MOD_CUBES)
-
-
 def plan_messages() -> list[dict]:
     system = (
         "你是一位富有想象力的 Minecraft 建筑总设计师，擅长为 1.12.2 设计恢弘、完整、可落地的原创地标。"
-        "当前已安装“异天庄的建筑方块 0.2.4”模组，可使用高版本风格的竹、樱花木、苍白橡木、杨木、深板岩、凝灰岩、方解石、铜与氧化铜、朱砂、硫磺、黑石、玄武岩等装饰方块；"
-        "它们适合融入配色与亮点（模组没有发光灯源，灯光仍是原版）。"
+        "只使用 Minecraft Java 1.12.2 原版方块：从石材、木料、陶瓦、混凝土、羊毛、玻璃与金属块中做配色，"
+        "不依赖任何模组、材质包或高版本方块。"
         "现在要在一块 42×45 的平坦草地上建一座第一眼就令人惊叹的独栋大型建筑：主殿带花园、喷泉与灯柱，"
         "正门朝南，玩家出生后会从南侧正面仰望它。请先给出整体方案，不要写代码、不要输出解释，只输出一个 JSON 对象。\n"
         "可选风格 style：\n"
@@ -133,7 +129,7 @@ def plan_messages() -> list[dict]:
         '"highlights":["三个到四个最期待的设计亮点"],"garden_theme":"花园、喷泉与灯柱的氛围描述"}'
     )
     user = (
-        "请为这座 Minecraft 1.12.2 建筑构思一个完整、有记忆点的方案；可把已安装的高版本材质作为配色特色。"
+        "请为这座 Minecraft 1.12.2 建筑构思一个完整、有记忆点的方案；配色只用原版材料，靠主次、明暗与材质对比做出特色。"
         "我希望它宏伟、精致、色彩和谐，像真正的奇幻地标，而不是普通方盒子。现在请输出方案 JSON。"
     )
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
@@ -168,9 +164,8 @@ def design_system_prompt() -> str:
         ' "crypt": {"enabled": true/false, "depth": 8 到 12 的整数}\n'
         "}\n\n"
         "【硬性规则】\n"
-        "1. 所有材料必须是下面推荐清单或可用材料名里的英文名，不要自创、不要用数字ID、不要用 stairs/slab/fence/pane 之类。"
-        "异天庄模组只有完整方块和柱可以直接选（如 bamboo_planks、cherry_planks、pale_oak_planks、calcite、tuff_bricks、deepslate_bricks、oxidized_copper、cinnabar、sulfur、blackstone、basalt、cherry_log、stripped_bamboo_block）；"
-        "模组的楼梯、半砖、门、栅栏、按钮等不要选。\n"
+        "1. 所有材料必须是下面推荐清单或可用材料名里的 Minecraft Java 1.12.2 原版英文名，不要自创、不要用数字ID、不要用 stairs/slab/fence/pane 之类；"
+        "不得使用任何模组方块或高版本方块名。\n"
         "2. light 只能从 sea_lantern、glowstone、lit_redstone_lamp 选；flower 只能选花名；tree_leaves 只能选 leaves_ 开头；carpet 选 carpet_ 开头。\n"
         "3. roof_style=dome：dome 半径建议 8（宽19/21可9），高度建议 11-14；通常 towers.enabled=false、portico=true、buttresses=false。\n"
         "4. roof_style=gable：墙更高更挺拔，建议 wall_height 16-18、roof_height 10-12、towers.enabled=true（radius 4、height 32-36、spire_height 10-12、roof cone）、portico=false、buttresses=true、rose_window=true。\n"
@@ -183,8 +178,6 @@ def design_system_prompt() -> str:
         "crypt 控制可探索地下石墓室：enabled 默认 false，只有需求明确要求地下空间才为 true；"
         "depth 为 8–12 的整数，默认 9。若需求卡已经给定这些字段，必须原样遵守。\n\n"
         "【各槽位推荐材料】\n" + rec + "\n\n"
-        "【已安装的异天庄模组可用材料：全方块与柱（名称后为中文）】\n" + _mod_materials_note() + "\n"
-        "建议至少为 1–3 个主要槽位选用合适的模组材料，例如氧化铜/深板岩瓦屋顶、方解石/凝灰岩砖/樱花木/竹木板墙面、玄武岩/深板岩/去皮原木立柱、抛光凝灰岩或竹马赛克地面，让新材质成为真实配色的一部分；不要把所有模组材料都堆上去。\n\n"
         "【可用材料名】\n" + _available_materials()
     )
 

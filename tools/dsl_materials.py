@@ -5,7 +5,7 @@ already exist in :mod:`palette`; this module narrows them further by purpose.
 """
 from __future__ import annotations
 
-from palette import BLOCKS, MOD_CUBES
+from palette import BLOCKS
 
 
 # Opaque, full-cube vanilla blocks that are safe as ordinary building blocks.
@@ -20,7 +20,7 @@ _STRUCTURAL_VANILLA_IDS = {
 STRUCTURAL_MATERIALS = frozenset(
     name
     for name, (block_id, _meta) in BLOCKS.items()
-    if block_id in _STRUCTURAL_VANILLA_IDS or name in MOD_CUBES
+    if block_id in _STRUCTURAL_VANILLA_IDS
 )
 GLASS_MATERIALS = frozenset(name for name, (block_id, _meta) in BLOCKS.items() if block_id in {20, 95})
 LIGHT_MATERIALS = frozenset({"sea_lantern", "glowstone", "lit_redstone_lamp"})

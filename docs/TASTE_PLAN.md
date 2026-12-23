@@ -34,11 +34,11 @@
 | 带行号/提示的诊断 | `Diagnostic(code, message, line, column, hint)`，`DSLCompileError.diagnostics` | 可直接喂回模型做定向修复 |
 | 预算闸门 | `DSLBudgets`：脚本 65,536 字符 / 600 语句 / 8 模块 / 60,000 非空方块 / 场地 96×96 / 厅 64×64×24 / 塔 24×24×48 | 生成规模有硬边界，评分器不必担心失控 |
 | 预览与展板渲染 | `tools/render_preview.py`：`render_preview()` 等轴预览、`render_showcase()` 带材料统计展板 | 视觉闭环的"眼睛"已存在 |
-| 材料真实 RGB | `palette.rgb(packed)`，模组走 `MOD_RGB_BY_ID` | **色彩维度可以真正计算**，不必只数材料种类 |
+| 材料真实 RGB | `palette.rgb(packed)`（纯原版材料目录） | **色彩维度可以真正计算**，不必只数材料种类 |
 | 本地视觉模型 | `models/Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf` + mmproj，`tools/vision.py` | 现成的看图能力 |
 | 本地文本模型 | `models/Ornith-1.5-9B-Q5_K_M.gguf`，`tools/ask_model.py` 封装 | 写 DSL 的候选 |
 | 需求卡链路 | `tools/requirements.py` + 网页工坊 | 审美偏好可从需求卡透传 |
-| 45 项 DSL 测试 + 117 项全量回归 | `tools/test_blueprint_dsl.py` 等 | 改动核心文件时有安全网 |
+| 72 项 DSL 测试 + 207 项全量回归（纯原版公开版） | `tools/test_blueprint_dsl.py` 等 | 改动核心文件时有安全网 |
 
 ### 1.2 报告里到底有什么（决定评分器能算什么）
 
